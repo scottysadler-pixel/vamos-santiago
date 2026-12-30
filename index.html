@@ -827,12 +827,27 @@
       </div>
       <div id="arena-snowboard" class="arena">
         <div class="snow-hud-overlay">
-          <div class="house-dist-pill" id="house-dist-pill">🏠 Cozy House ahead!</div>
+          <div class="house-dist-pill" id="house-dist-pill">🏠 House: 0%</div>
+          <div class="house-dist-pill" id="snow-boost-pill" style="display:none; background:linear-gradient(90deg,#ec407a,#ffb300,#00e676); color:#fff; border-color:#fff;">🚀 EXTRA BIG JUMPS!</div>
           <button class="pill-btn" style="pointer-events:auto; background:#43a047; border-color:#fff;" onclick="enterHouseChapter()">🏠 Go Inside Now</button>
         </div>
         <canvas id="snowboard-canvas"></canvas>
       </div>
     </section>
+
+    <!-- MOUNTAIN BOOST POP-UP MODAL (Sharing / Cough / Eat All Dinner -> Extra Big Jumps!) -->
+    <div id="mountain-boost-modal" class="modal-backdrop">
+      <div class="modal-card" style="max-width:650px;" onclick="event.stopPropagation()">
+        <h2 id="mb-title">💝 Sharing Time!</h2>
+        <p id="mb-prompt" style="font-size:15px; font-weight:800; color:#e1f5fe; margin:2px 0 10px;"></p>
+        <div id="mb-stage" class="treat-stage-row"></div>
+        <div id="mb-reward" style="display:none; margin-top:10px; padding:12px; border-radius:22px; background:rgba(255,213,79,0.2); border:3px solid #ffd54f;">
+          <div id="mb-reward-emo" style="font-size:44px;">🚀🌈</div>
+          <div id="mb-reward-text" style="font-weight:900; font-size:17px; color:#ffe082; margin:4px 0 10px;">EXTRA BIG JUMPS UNLOCKED!</div>
+          <button id="btn-claim-big-jumps" class="big-cta" onclick="claimMountainBigJumps()">🏂 Ride with Extra Big Jumps!</button>
+        </div>
+      </div>
+    </div>
 
     <!-- CHAPTER 2: INSIDE THE SANTIAGO HOUSE (PLAYER-SPECIFIC!) -->
     <section id="screen-house" class="screen">
@@ -1243,6 +1258,7 @@
     setInterval(() => {
       if (turnRosterMode === 'off' || turnPaused) return;
       const anyModal =
+        document.getElementById('mountain-boost-modal').classList.contains('open') ||
         document.getElementById('feed-rosie-modal').classList.contains('open') ||
         document.getElementById('win-modal').classList.contains('open') ||
         document.getElementById('foggy-overlay').classList.contains('active') ||
@@ -1328,18 +1344,154 @@
       startSnowboardChapter();
     }
 
-    const HOUSE_DIST = 4600; // ~25 seconds of calm cruising
+    const HOUSE_DIST = 6200;
     let snowScroll = 0;
     let snowSpeed = 3.0;
     let riderY = 0;
     let riderVY = 0;
     let riderOnGround = true;
+    let snowBigJumps = false;
+    let snowBoostQueue = [];
     let snowObstacles = [];
     let snowGoodies = [];
     let snowParticles = [];
 
     function getMountainY(worldX, H) {
       return H * 0.68 + Math.sin(worldX * 0.0042) * 32 + Math.sin(worldX * 0.0105) * 14;
+    }
+
+    function openMountainBoost(kind) {
+      const modal = document.getElementById('mountain-boost-modal');
+      const stage = document.getElementById('mb-stage');
+      const reward = document.getElementById('mb-reward');
+      reward.style.display = 'none';
+      stage.innerHTML = '';
+      modal.classList.add('open');
+      SFX.sparkle();
+
+      if (kind === 'share') {
+        document.getElementById('mb-title').textContent = '💝 Sharing Time on the Slope!';
+        document.getElementById('mb-prompt').textContent = 'Isla shares 3 toys with Luca to unlock Extra Big Snowboard Jumps!';
+        saySpanish('¡Vamos a compartir, Isla!', 'Share 3 toys with Luca for Extra Big Jumps!', true);
+        let shared = 0;
+        stage.innerHTML = `
+          <div class="treat-char-col"><img src="${ASSETS.isla}" alt="Isla" /><span class="name-tag">👑 Isla</span></div>
+          <div class="tappable-items-wrap" id="mb-share-box"></div>
+          <div class="treat-char-col"><img id="mb-luca-img" src="${ASSETS.luca}" alt="Luca" /><span class="name-tag" id="mb-luca-tag">🦖 Luca</span></div>`;
+        const box = document.getElementById('mb-share-box');
+        [['🦄', '¡Unicornio!'], ['🏎️', '¡Coche Barbie!'], ['🍪', '¡Galleta!'], ['👑', '¡Corona!']].forEach(([emo, es]) => {
+          const b = document.createElement('button');
+          b.className = 'tap-food-btn';
+          b.textContent = emo;
+          b.onclick = (ev) => {
+            if (b.classList.contains('done')) return;
+            b.classList.add('done');
+            shared++;
+            SFX.pop();
+            saySpanish(es, 'Sharing with Luca!');
+            spawnBurst(ev.clientX, ev.clientY, `${emo} ➡️ 💖`);
+            document.getElementById('mb-luca-tag').textContent = `💖 ¡Gracias! (${shared}/3)`;
+            if (shared >= 3) {
+              addStars(10, 'compartir');
+              showMountainBoostReward('🚀🦄', '¡Muy Bien, Isla! BONUS +10 ⭐ — EXTRA BIG JUMPS UNLOCKED!');
+            }
+          };
+          box.appendChild(b);
+        });
+      } else if (kind === 'cough') {
+        document.getElementById('mb-title').textContent = '😮‍💨 Quick Cough Check, Isla!';
+        document.getElementById('mb-prompt').textContent = 'Tap to cover Isla\'s cough 3 times into her elbow so Pop stays dry & unlock Mega Jumps!';
+        saySpanish('¡Cubre la tos, Isla!', 'Cover your cough 3 times for Mega Jumps!', true);
+        let covers = 0;
+        stage.innerHTML = `
+          <div class="treat-char-col"><img src="${ASSETS.isla}" alt="Isla" /><span class="name-tag" id="mb-cough-tag">😮‍💨 *Ahem!* (0/3)</span></div>
+          <button id="mb-elbow-btn" class="big-elbow-btn">💪 COVER INTO<br/>ELBOW!</button>
+          <div class="treat-char-col"><img src="${ASSETS.pop}" alt="Pop" /><span class="name-tag">😎 Pop</span></div>`;
+        document.getElementById('mb-elbow-btn').onclick = (ev) => {
+          covers++;
+          SFX.sparkle();
+          document.getElementById('mb-cough-tag').textContent = `💪 Covered! (${covers}/3)`;
+          spawnBurst(ev.clientX, ev.clientY, '💪 COVERED!');
+          if (covers >= 3) {
+            document.getElementById('mb-elbow-btn').style.display = 'none';
+            addStars(10, 'salud');
+            showMountainBoostReward('🌈👑', '¡Salud, Isla! BONUS +10 ⭐ — SUPER RAINBOW JUMPS UNLOCKED!');
+          }
+        };
+      } else if (kind === 'dinner') {
+        document.getElementById('mb-title').textContent = '🍽️ Dinner Pit-Stop! Eat All Your Dinner, Luca!';
+        document.getElementById('mb-prompt').textContent = 'Tap all 5 bites on Luca\'s plate so he gets Extra Big Dino Jumps down the mountain!';
+        saySpanish('¡Come toda la cena, Luca!', 'Eat all your dinner for Extra Big Dino Jumps!', true);
+        let eaten = 0;
+        stage.innerHTML = `
+          <div class="dinner-plate" id="mb-luca-plate"></div>
+          <div class="treat-char-col"><img src="${ASSETS.luca}" alt="Luca" /><span class="name-tag" id="mb-tummy-tag">😋 Yummy! (0/5)</span></div>`;
+        const plate = document.getElementById('mb-luca-plate');
+        [['🥑', '¡Aguacate!'], ['🥦', '¡Brócoli!'], ['🍗', '¡Pollo!'], ['🥕', '¡Zanahoria!'], ['🍚', '¡Arroz!']].forEach(([emo, es]) => {
+          const btn = document.createElement('button');
+          btn.className = 'plate-bite';
+          btn.textContent = emo;
+          btn.onclick = (ev) => {
+            btn.remove();
+            eaten++;
+            SFX.crunch();
+            saySpanish(es, 'Yum!');
+            spawnBurst(ev.clientX, ev.clientY, `${emo} YUM!`);
+            document.getElementById('mb-tummy-tag').textContent = eaten >= 5 ? '🌟 CLEAN PLATE!' : `😋 Ñam! (${eaten}/5)`;
+            if (eaten >= 5) {
+              plate.innerHTML = '<div style="font-size:40px;">✨🍽️✨</div><div style="color:#1b5e20;font-weight:900;font-size:13px;">ALL GONE!</div>';
+              addStars(10, 'cena');
+              showMountainBoostReward('🦖🚀', 'Clean Plate, Luca! BONUS +10 ⭐ — EXTRA BIG DINO JUMPS UNLOCKED!');
+            }
+          };
+          plate.appendChild(btn);
+        });
+      } else {
+        document.getElementById('mb-title').textContent = '☕ Pop\'s Mountain Cocoa Stop!';
+        document.getElementById('mb-prompt').textContent = 'Tap 3 cozy warm-ups for Extra Big Pop Jumps!';
+        saySpanish('¡Chocolate caliente, Pop!', 'Tap 3 warm-ups for Extra Big Jumps!', true);
+        let sips = 0;
+        stage.innerHTML = `
+          <div class="treat-char-col"><img src="${ASSETS.pop}" alt="Pop" /><span class="name-tag" id="mb-pop-tag">😎 Pop (0/3)</span></div>
+          <div class="tappable-items-wrap" id="mb-pop-box"></div>`;
+        const box = document.getElementById('mb-pop-box');
+        [['☕', '¡Chocolate!'], ['🧣', '¡Bufanda!'], ['🎄', '¡Estrella!'], ['🧤', '¡Guantes!']].forEach(([emo, es]) => {
+          const b = document.createElement('button');
+          b.className = 'tap-food-btn';
+          b.textContent = emo;
+          b.onclick = (ev) => {
+            if (b.classList.contains('done')) return;
+            b.classList.add('done');
+            sips++;
+            SFX.sparkle();
+            saySpanish(es, 'Cozy!');
+            document.getElementById('mb-pop-tag').textContent = `😎 Ready! (${sips}/3)`;
+            spawnBurst(ev.clientX, ev.clientY, `${emo} +2 ⭐`);
+            if (sips >= 3) {
+              addStars(10, 'hola');
+              showMountainBoostReward('🚀😎', '¡Vamos, Pop! BONUS +10 ⭐ — EXTRA BIG JUMPS UNLOCKED!');
+            }
+          };
+          box.appendChild(b);
+        });
+      }
+    }
+
+    function showMountainBoostReward(emo, msg) {
+      SFX.fanfare();
+      document.getElementById('mb-reward-emo').textContent = emo;
+      document.getElementById('mb-reward-text').textContent = msg;
+      document.getElementById('mb-reward').style.display = 'block';
+    }
+
+    function claimMountainBigJumps() {
+      SFX.jump();
+      document.getElementById('mountain-boost-modal').classList.remove('open');
+      snowBigJumps = true;
+      document.getElementById('snow-boost-pill').style.display = 'inline-block';
+      riderVY = -15.8;
+      riderOnGround = false;
+      saySpanish('¡Súper Saltos!', 'EXTRA BIG JUMPS ACTIVATED! 🚀', true);
     }
 
     function startSnowboardChapter() {
@@ -1359,6 +1511,8 @@
       window.addEventListener('resize', fit);
 
       snowScroll = 0;
+      snowBigJumps = false;
+      document.getElementById('snow-boost-pill').style.display = 'none';
       riderY = getMountainY(155, canvas.height);
       riderVY = 0;
       riderOnGround = true;
@@ -1366,25 +1520,35 @@
       snowGoodies = [];
       snowParticles = [];
 
-      // Well-spaced, calm rocks & ramps along the way to the house!
+      // Once-per-ride boost checkpoints matched strictly to activePlayer!
+      if (activePlayer === 'isla') {
+        snowBoostQueue = [{ at: 2050, kind: 'share', done: false }, { at: 4200, kind: 'cough', done: false }];
+      } else if (activePlayer === 'luca') {
+        snowBoostQueue = [{ at: 2600, kind: 'dinner', done: false }];
+      } else {
+        snowBoostQueue = [{ at: 2600, kind: 'pop', done: false }];
+      }
+
       const pool = activePlayer === 'luca'
         ? [{ emo: '🥑', es: '¡Aguacate!', en: 'Avocado!', st: 'aguacate' }, { emo: '🦖', es: '¡Dinosaurio!', en: 'Dino!', st: 'dino' }, { emo: '🛠️', es: '¡Herramientas!', en: 'Tools!', st: 'herramientas' }]
         : [{ emo: '🦄', es: '¡Unicornio!', en: 'Unicorn!', st: 'unicornio' }, { emo: '👑', es: '¡Princesa!', en: 'Princess!', st: 'hola' }, { emo: '🌟', es: '¡Estrella!', en: 'Star!', st: 'luces' }];
 
-      for (let wx = 780; wx < HOUSE_DIST - 450; wx += 820) {
-        const type = (wx % 1640 === 0) ? 'ramp' : (wx > 2200 && wx < 3100 ? 'rosie' : 'rock');
+      for (let wx = 780; wx < HOUSE_DIST - 450; wx += 840) {
+        const type = (wx % 1680 === 0) ? 'ramp' : (wx > 2500 && wx < 3500 ? 'rosie' : 'rock');
         snowObstacles.push({ wx, type, passed: false });
         const g = pool[Math.floor(Math.random() * pool.length)];
-        snowGoodies.push({ wx: wx + 10, alt: type === 'ramp' ? 120 : 90, ...g });
+        snowGoodies.push({ wx: wx + 10, alt: type === 'ramp' ? 125 : 92, ...g });
       }
 
       canvas.onpointerdown = (ev) => {
         ev.preventDefault();
+        if (document.getElementById('mountain-boost-modal').classList.contains('open')) return;
         if (riderOnGround) {
-          riderVY = -12.4;
+          riderVY = snowBigJumps ? -16.2 : -12.4;
           riderOnGround = false;
           SFX.jump();
           addStars(1, 'nieve');
+          if (snowBigJumps) spawnBurst(170, riderY - 70, '🚀 BIG JUMP!');
           for (let i = 0; i < 8; i++) {
             snowParticles.push({ x: 155, y: riderY, vx: -2 - Math.random() * 2, vy: -1 - Math.random() * 2, life: 22 });
           }
@@ -1397,14 +1561,24 @@
         const W = canvas.width;
         const H = canvas.height;
         const modalPaused =
+          document.getElementById('mountain-boost-modal').classList.contains('open') ||
           document.getElementById('pass-ipad-modal').classList.contains('open') ||
           document.getElementById('turn-settings-modal').classList.contains('open') ||
           document.getElementById('feed-rosie-modal').classList.contains('open');
 
         if (!modalPaused) {
-          snowScroll += snowSpeed;
+          snowScroll += (snowBigJumps ? 3.8 : snowSpeed);
           const pct = Math.min(100, Math.round((snowScroll / HOUSE_DIST) * 100));
           document.getElementById('house-dist-pill').textContent = `🏠 House: ${pct}%`;
+
+          // Check once-per-ride mountain boost checkpoint!
+          for (const cp of snowBoostQueue) {
+            if (!cp.done && snowScroll >= cp.at) {
+              cp.done = true;
+              openMountainBoost(cp.kind);
+              break;
+            }
+          }
 
           if (snowScroll >= HOUSE_DIST) {
             enterHouseChapter();
@@ -1414,7 +1588,7 @@
           const riderWorldX = snowScroll + 155;
           const groundY = getMountainY(riderWorldX, H);
           if (!riderOnGround) {
-            riderVY += 0.52;
+            riderVY += (snowBigJumps ? 0.46 : 0.52);
             riderY += riderVY;
             if (riderY >= groundY) { riderY = groundY; riderVY = 0; riderOnGround = true; }
           } else {
@@ -1427,10 +1601,10 @@
             const obY = getMountainY(ob.wx, H);
             if (Math.abs(dx) < 32) {
               if (ob.type === 'ramp') {
-                ob.passed = true; riderVY = -14.2; riderOnGround = false; SFX.jump(); addStars(2, 'nieve');
+                ob.passed = true; riderVY = snowBigJumps ? -17.5 : -14.2; riderOnGround = false; SFX.jump(); addStars(2, 'nieve');
               } else if (riderY > obY - 32) {
                 ob.passed = true;
-                riderVY = -8.5;
+                riderVY = snowBigJumps ? -13.0 : -8.5;
                 riderOnGround = false;
                 if (ob.type === 'rosie') SFX.meow(); else SFX.boing();
               }
@@ -1514,6 +1688,14 @@
           ctx.fillText(g.emo, gx, getMountainY(g.wx, H) - g.alt);
         }
 
+        // Rainbow trail when Extra Big Jumps are unlocked!
+        if (snowBigJumps) {
+          ['#ff4081', '#ffd54f', '#00e676', '#40c4ff'].forEach((c, idx) => {
+            ctx.strokeStyle = c; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.moveTo(96, riderY - 12 + idx * 4 + 8); ctx.lineTo(152, riderY - 12 + idx * 4); ctx.stroke();
+          });
+        }
+
         // Rider on Snowboard
         const rx = snowScroll + 155;
         const slope = riderOnGround ? Math.atan2(getMountainY(rx + 12, H) - getMountainY(rx - 12, H), 24) : Math.max(-0.3, Math.min(0.3, riderVY * 0.025));
@@ -1545,11 +1727,12 @@
     }
 
     // =========================================================================
-    // CHAPTER 2: INSIDE THE COZY HOUSE (ISLA vs LUCA vs POP!)
+    // CHAPTER 2: INSIDE THE COZY HOUSE (FRESH UNICORN/BARBIE vs NERF/4WD!)
     // =========================================================================
     let houseStep = 0;
     function enterHouseChapter() {
       stopChapterLoops();
+      document.getElementById('mountain-boost-modal').classList.remove('open');
       SFX.sparkle();
       houseStep = 0;
       showScreen('house');
@@ -1561,112 +1744,102 @@
       document.getElementById('house-fish-count').textContent = fishSkinsFed;
       const card = document.getElementById('house-card');
       const whoLabel = TURN_PLAYERS[activePlayer].label;
-      document.getElementById('house-header-title').textContent = `🏠 Welcome Inside, ${whoLabel}!`;
+      document.getElementById('house-header-title').textContent = `🏠 Inside the Cozy House — ${whoLabel}`;
 
       if (activePlayer === 'isla') {
         if (houseStep === 0) {
-          let shared = 0;
-          saySpanish('¡Vamos a compartir, Isla!', 'Tap 3 toys to share with Luca!', true);
+          let decos = 0;
+          saySpanish('¡Unicornio y Navidad, Isla!', 'Decorate the Christmas Tree with your Unicorn!', true);
           card.innerHTML = `
-            <h2>💝 Isla's Living Room — Sharing Time!</h2>
-            <p>Tap 3 toys to share with Luca before your treat!</p>
+            <h2>🦄 Isla's Unicorn &amp; Christmas Tree!</h2>
+            <p>Tap 4 magical decorations to make Isla's Princess Unicorn dance!</p>
             <div class="treat-stage-row">
+              <div class="treat-char-col" id="h-uni-col"><img src="${ASSETS.unicorn}" alt="Princess Unicorn" /><span class="name-tag" id="h-uni-tag">🦄 Tree (0/4)</span></div>
+              <div class="tappable-items-wrap" id="h-deco-box"></div>
               <div class="treat-char-col"><img src="${ASSETS.isla}" alt="Isla" /><span class="name-tag">👑 Isla</span></div>
-              <div class="tappable-items-wrap" id="h-share-box"></div>
-              <div class="treat-char-col"><img id="h-luca-img" src="${ASSETS.luca}" alt="Luca" /><span class="name-tag" id="h-luca-tag">🦖 Luca</span></div>
             </div>`;
-          const box = document.getElementById('h-share-box');
-          [['🦄', '¡Unicornio!'], ['🏎️', '¡Coche Barbie!'], ['🍪', '¡Galleta!'], ['👑', '¡Corona!']].forEach(([emo, es]) => {
+          const box = document.getElementById('h-deco-box');
+          [['🌟', '¡Estrella!'], ['👑', '¡Corona!'], ['🎀', '¡Lazo Rosa!'], ['🦄', '¡Unicornio!']].forEach(([emo, es]) => {
             const b = document.createElement('button');
             b.className = 'tap-food-btn';
+            b.style.background = 'linear-gradient(180deg, #f48fb1, #d81b60)';
             b.textContent = emo;
             b.onclick = (ev) => {
               if (b.classList.contains('done')) return;
               b.classList.add('done');
-              shared++;
-              SFX.pop();
-              saySpanish(es, 'Sharing with Luca!');
-              spawnBurst(ev.clientX, ev.clientY, `${emo} ➡️ 💖`);
-              document.getElementById('h-luca-tag').textContent = `💖 ¡Gracias! (${shared}/3)`;
-              if (shared >= 3) {
-                addStars(8, 'compartir');
-                SFX.sparkle();
-                setTimeout(() => { houseStep = 1; renderHouseChapter(); }, 700);
+              decos++;
+              SFX.sparkle();
+              saySpanish(es, 'Pretty Christmas decoration!');
+              const uCol = document.getElementById('h-uni-col');
+              uCol.classList.remove('bouncing'); void uCol.offsetWidth; uCol.classList.add('bouncing');
+              document.getElementById('h-uni-tag').textContent = `🎄 Shining! (${decos}/4)`;
+              spawnBurst(ev.clientX, ev.clientY, `${emo} +3 ⭐`);
+              addStars(3, 'unicornio');
+              if (decos >= 4) {
+                SFX.fanfare();
+                setTimeout(() => { houseStep = 1; renderHouseChapter(); }, 650);
               }
             };
             box.appendChild(b);
           });
         } else if (houseStep === 1) {
-          let covers = 0;
-          saySpanish('¡Cubre la tos, Isla!', 'Cover your cough 3 times for Pop!', true);
+          let prepped = 0;
+          saySpanish('¡Mi coche Barbie!', 'Get Isla\'s pink Barbie Car ready for Santiago!', true);
           card.innerHTML = `
-            <h2>😮‍💨 Uh-oh, Isla's Cough! Cover Up for Pop!</h2>
-            <p>Tap the Elbow Shield 3 times so Pop's glasses stay clean &amp; earn a Special Cupcake!</p>
+            <h2>💖 Tune Up Isla's Barbie Mobile!</h2>
+            <p>Tap all 3 sparkles to get Isla's pink Barbie Car ready to drive outside!</p>
             <div class="treat-stage-row">
-              <div class="treat-char-col"><img src="${ASSETS.isla}" alt="Isla" /><span class="name-tag" id="h-cough-tag">😮‍💨 *Ahem!* (0/3)</span></div>
-              <button id="h-elbow-btn" class="big-elbow-btn">💪 COVER INTO<br/>ELBOW!</button>
-              <div class="treat-char-col"><img src="${ASSETS.pop}" alt="Pop" /><span class="name-tag">😎 Pop</span></div>
+              <div class="treat-char-col" id="h-bcar-col"><img src="${ASSETS.isla_car}" alt="Isla Barbie Car" /><span class="name-tag" id="h-bcar-tag">💖 Barbie Car (0/3)</span></div>
+              <div class="nerf-shelf-row" id="h-bcar-btns"></div>
             </div>`;
-          document.getElementById('h-elbow-btn').onclick = (ev) => {
-            covers++;
-            SFX.sparkle();
-            document.getElementById('h-cough-tag').textContent = `💪 Covered! (${covers}/3)`;
-            spawnBurst(ev.clientX, ev.clientY, '💪 COVERED! +3 ⭐');
-            addStars(3, 'salud');
-            if (covers >= 3) {
-              SFX.fanfare();
-              saySpanish('¡Muy bien, Isla! ¡Salud!', 'Special Princess Cupcake Earned! 🧁', true);
-              houseStep = 2;
-              renderHouseChapter();
-            }
-          };
+          const btns = document.getElementById('h-bcar-btns');
+          [['✨', 'Polish!'], ['🎀', 'Ribbon!'], ['🔑', 'Start Car!']].forEach(([emo, lbl]) => {
+            const b = document.createElement('button');
+            b.className = 'tap-food-btn';
+            b.style.width = '88px';
+            b.style.fontSize = '14px';
+            b.style.fontWeight = '900';
+            b.style.flexDirection = 'column';
+            b.innerHTML = `<span style="font-size:28px;">${emo}</span><span>${lbl}</span>`;
+            b.onclick = (ev) => {
+              if (b.classList.contains('done')) return;
+              b.classList.add('done');
+              prepped++;
+              SFX.beep();
+              const cCol = document.getElementById('h-bcar-col');
+              cCol.classList.remove('bouncing'); void cCol.offsetWidth; cCol.classList.add('bouncing');
+              document.getElementById('h-bcar-tag').textContent = `✨ Ready! (${prepped}/3)`;
+              spawnBurst(ev.clientX, ev.clientY, `${emo} +3 ⭐`);
+              addStars(3, 'hola');
+              if (prepped >= 3) {
+                SFX.fanfare();
+                saySpanish('¡Lista, Isla!', 'Barbie Car is ready! Step outside!', true);
+                houseStep = 2;
+                renderHouseChapter();
+              }
+            };
+            btns.appendChild(b);
+          });
         } else {
           card.innerHTML = `
-            <div style="font-size:52px;">🧁🦄👑</div>
-            <h2>¡Muy Bien, Isla! Special Cupcake Bonus +10 ⭐!</h2>
-            <p>You shared with Luca and covered your cough! Tap below to drive your pink Barbie Car outside!</p>`;
-          addStars(10, 'salud');
+            <div style="font-size:52px;">🦄💖🎄</div>
+            <h2>¡Muy Bien, Isla! Barbie Car Ready! (+8 ⭐)</h2>
+            <p>You decorated the Unicorn Tree and tuned up your Barbie Mobile! Tap below to light up Santiago!</p>`;
+          addStars(8, 'unicornio');
         }
       } else if (activePlayer === 'luca') {
         if (houseStep === 0) {
-          let eaten = 0;
-          saySpanish('¡Come toda la cena, Luca!', 'Tap all 5 bites on your plate!', true);
-          card.innerHTML = `
-            <h2>🍽️ Luca's Kitchen — Eat Up All Your Dinner!</h2>
-            <p>Tap all 5 bites on Luca's plate to unlock his Special Dino Ice-Cream Treat!</p>
-            <div class="treat-stage-row">
-              <div class="dinner-plate" id="h-luca-plate"></div>
-              <div class="treat-char-col"><img src="${ASSETS.luca}" alt="Luca" /><span class="name-tag" id="h-tummy-tag">😋 Yummy! (0/5)</span></div>
-            </div>`;
-          const plate = document.getElementById('h-luca-plate');
-          [['🥑', '¡Aguacate!'], ['🥦', '¡Brócoli!'], ['🍗', '¡Pollo!'], ['🥕', '¡Zanahoria!'], ['🍚', '¡Arroz!']].forEach(([emo, es]) => {
-            const btn = document.createElement('button');
-            btn.className = 'plate-bite';
-            btn.textContent = emo;
-            btn.onclick = (ev) => {
-              btn.remove();
-              eaten++;
-              SFX.crunch();
-              saySpanish(es, 'Yum!');
-              spawnBurst(ev.clientX, ev.clientY, `${emo} YUM!`);
-              document.getElementById('h-tummy-tag').textContent = eaten >= 5 ? '🌟 CLEAN PLATE!' : `😋 Ñam! (${eaten}/5)`;
-              if (eaten >= 5) {
-                addStars(10, 'cena');
-                SFX.fanfare();
-                setTimeout(() => { houseStep = 1; renderHouseChapter(); }, 700);
-              }
-            };
-            plate.appendChild(btn);
-          });
-        } else if (houseStep === 1) {
           let hits = 0;
-          saySpanish('¡Muy bien, Luca! ¡A jugar!', 'Now tap the 4 foam-dart targets!', true);
+          saySpanish('¡Diana de Luca!', 'Blast the 4 foam-dart targets on Luca\'s shelf!', true);
           card.innerHTML = `
-            <h2>🎯 Luca's Special Treat &amp; Foam Dart Shelf!</h2>
-            <p>🍨 You earned Dino Ice-Cream (+10 ⭐)! Now tap the 4 toy targets on the shelf!</p>
-            <div class="nerf-shelf-row" id="h-nerf-row"></div>`;
+            <h2>🎯 Luca's Living Room Foam-Dart Shelf!</h2>
+            <p>Tap all 4 toy targets on the shelf to fire Luca's soft foam darts!</p>
+            <div class="treat-stage-row">
+              <div class="treat-char-col" id="h-luca-shooter"><img src="${ASSETS.luca}" alt="Luca" /><span class="name-tag" id="h-nerf-tag">🎯 Targets (0/4)</span></div>
+              <div class="nerf-shelf-row" id="h-nerf-row"></div>
+            </div>`;
           const row = document.getElementById('h-nerf-row');
-          [['🦖', '¡Dinosaurio!'], ['🛠️', '¡Herramientas!'], ['🥑', '¡Aguacate!'], ['🏎️', '¡Coche 4x4!']].forEach(([emo, es]) => {
+          [['🦖', '¡Dinosaurio!'], ['🛠️', '¡Herramientas!'], ['🥑', '¡Aguacate!'], ['🌟', '¡Estrella!']].forEach(([emo, es]) => {
             const b = document.createElement('button');
             b.className = 'shelf-target-btn';
             b.textContent = emo;
@@ -1677,26 +1850,64 @@
               SFX.thwip();
               addStars(3, 'dino');
               saySpanish(es, 'Bullseye!');
+              document.getElementById('h-nerf-tag').textContent = `🎯 Blasted! (${hits}/4)`;
               spawnBurst(ev.clientX, ev.clientY, `🎯 +3 ⭐`);
               if (hits >= 4) {
                 SFX.fanfare();
-                saySpanish('¡Campeón, Luca!', 'Ready to drive your Dino 4WD outside!', true);
-                houseStep = 2;
-                renderHouseChapter();
+                setTimeout(() => { houseStep = 1; renderHouseChapter(); }, 650);
               }
             };
             row.appendChild(b);
           });
+        } else if (houseStep === 1) {
+          let tuned = 0;
+          saySpanish('¡Coche Dinosaurio!', 'Tune up Luca\'s 4WD truck & dinosaur trailer!', true);
+          card.innerHTML = `
+            <h2>🦖 Tune Up Luca's 4WD Dinosaur Truck!</h2>
+            <p>Tap all 3 tools to load the dinosaur into the trailer before driving outside!</p>
+            <div class="treat-stage-row">
+              <div class="treat-char-col" id="h-lcar-col"><img src="${ASSETS.luca_car}" alt="Luca Dino 4WD" /><span class="name-tag" id="h-lcar-tag">🦖 4WD Truck (0/3)</span></div>
+              <div class="nerf-shelf-row" id="h-lcar-btns"></div>
+            </div>`;
+          const btns = document.getElementById('h-lcar-btns');
+          [['🔧', 'Wrench!'], ['🦖', 'Load Dino!'], ['🔑', 'Start 4WD!']].forEach(([emo, lbl]) => {
+            const b = document.createElement('button');
+            b.className = 'tap-food-btn';
+            b.style.width = '88px';
+            b.style.fontSize = '14px';
+            b.style.fontWeight = '900';
+            b.style.flexDirection = 'column';
+            b.innerHTML = `<span style="font-size:28px;">${emo}</span><span>${lbl}</span>`;
+            b.onclick = (ev) => {
+              if (b.classList.contains('done')) return;
+              b.classList.add('done');
+              tuned++;
+              SFX.beep();
+              const cCol = document.getElementById('h-lcar-col');
+              cCol.classList.remove('bouncing'); void cCol.offsetWidth; cCol.classList.add('bouncing');
+              document.getElementById('h-lcar-tag').textContent = `🛠️ Ready! (${tuned}/3)`;
+              spawnBurst(ev.clientX, ev.clientY, `${emo} +3 ⭐`);
+              addStars(3, 'herramientas');
+              if (tuned >= 3) {
+                SFX.fanfare();
+                saySpanish('¡Campeón, Luca!', '4WD Dino Truck is ready! Step outside!', true);
+                houseStep = 2;
+                renderHouseChapter();
+              }
+            };
+            btns.appendChild(b);
+          });
         } else {
           card.innerHTML = `
-            <div style="font-size:52px;">🍨🦖🛠️</div>
-            <h2>Clean Plate &amp; Sharpshooter, Luca!</h2>
-            <p>Ready to step outside and drive your 4WD Dinosaur Truck through Santiago's Christmas lights?</p>`;
+            <div style="font-size:52px;">🦖🛠️🏎️</div>
+            <h2>4WD Dinosaur Truck Ready, Luca! (+8 ⭐)</h2>
+            <p>Your foam-dart aim is sharp and the dinosaur is buckled in! Tap below to drive into Santiago!</p>`;
+          addStars(8, 'dino');
         }
       } else {
         if (houseStep === 0) {
           let packed = 0;
-          saySpanish('¡Regalos de Navidad, Pop!', 'Tap 3 Christmas gifts for the kids!', true);
+          saySpanish('¡Regalos de Navidad, Pop!', 'Tap 3 Christmas gifts for Isla, Luca & Rosie!', true);
           card.innerHTML = `
             <h2>🎁 Pop's Christmas Workshop!</h2>
             <p>Tap 3 surprises to pack for Isla, Luca &amp; Rosie before heading into Santiago!</p>
