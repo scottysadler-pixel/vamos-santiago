@@ -111,31 +111,31 @@
       to { transform: scale(1.05) rotate(2deg); }
     }
 
-    /* Quiet Spanish Word Pill */
+    /* Calm Readable Spanish Word Banner */
     .spanish-banner {
       position: absolute;
-      top: max(7px, env(safe-area-inset-top));
+      top: max(54px, calc(env(safe-area-inset-top) + 46px));
       left: 50%;
-      transform: translateX(-50%) scale(0.85);
+      transform: translateX(-50%) scale(0.9);
       opacity: 0;
-      z-index: 38;
+      z-index: 42;
       background: linear-gradient(180deg, #fffdf7, #ffefc2);
       color: #1f2947;
       border: 3px solid #ffb300;
       border-radius: 999px;
-      padding: 5px 16px;
+      padding: 6px 20px;
       text-align: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
       pointer-events: none;
-      transition: transform 0.22s, opacity 0.2s;
-      max-width: min(50vw, 420px);
+      transition: transform 0.24s, opacity 0.24s;
+      max-width: min(86vw, 560px);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .spanish-banner.visible { transform: translateX(-50%) scale(1); opacity: 1; }
-    .spanish-banner .es-word { font-size: clamp(16px, 2.6vw, 22px); font-weight: 900; color: #c62828; }
-    .spanish-banner .en-word { font-size: clamp(12px, 1.8vw, 14px); font-weight: 700; color: #394867; margin-left: 7px; }
+    .spanish-banner .es-word { font-size: clamp(17px, 2.8vw, 23px); font-weight: 900; color: #c62828; }
+    .spanish-banner .en-word { font-size: clamp(13px, 2vw, 16px); font-weight: 700; color: #394867; margin-left: 8px; }
 
     /* SCREENS */
     .screen {
@@ -560,8 +560,57 @@
       filter: drop-shadow(0 12px 14px rgba(0,0,0,0.55));
     }
     .rc-player.jumping { bottom: 102px; }
+    .rc-player.splashed { animation: gentleWiggle 0.16s 4 alternate; filter: drop-shadow(0 0 14px #4fc3f7); }
+    .rc-player.shielded::after {
+      content: "🔔✨";
+      position: absolute;
+      top: -18px;
+      right: -10px;
+      font-size: 24px;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6));
+    }
     .rc-player img { height: clamp(84px, 15.5vh, 130px); width: auto; pointer-events: none; transition: transform 0.15s ease; }
     .rc-player.facing-left img { transform: scaleX(-1); }
+
+    .plaza-drop {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      font-size: clamp(32px, 4.8vw, 42px);
+      z-index: 18;
+      cursor: pointer;
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,0.5));
+      user-select: none;
+    }
+    .plaza-drop.hazard {
+      filter: drop-shadow(0 0 10px rgba(79, 195, 247, 0.85));
+    }
+    .plaza-hud-pill {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      z-index: 24;
+      background: rgba(16, 26, 58, 0.88);
+      border: 2.5px solid #ffd54f;
+      border-radius: 18px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #ffe082;
+      pointer-events: none;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.45);
+    }
+    .rosie-bonus-banner {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255, 213, 79, 0.28), rgba(105, 240, 174, 0.22));
+      border: 3px solid #ffd54f;
+      color: #fff8e1;
+      font-weight: 900;
+      font-size: 15px;
+    }
+    .rosie-bonus-banner.show { display: block; }
 
     .rosie-plaza {
       position: absolute;
@@ -812,7 +861,7 @@
     <!-- CHAPTER 3: SANTIAGO CHRISTMAS LIGHTS & RC CAR PLAZA -->
     <section id="screen-plaza" class="screen">
       <div class="play-header">
-        <div class="play-title" id="plaza-header-title">🎄 Tap the Christmas Lights &amp; drive your RC Car!</div>
+        <div class="play-title" id="plaza-header-title">🎄 Light the bulbs, catch treats &amp; dodge puddles/snowballs!</div>
         <div class="journey-crumbs">
           <span class="crumb done">1. 🏂 Mountain</span>
           <span class="crumb done">2. 🏠 House</span>
@@ -820,6 +869,7 @@
         </div>
       </div>
       <div id="arena-plaza" class="arena" onpointerdown="steerPlazaCar(event)">
+        <div id="plaza-progress-pill" class="plaza-hud-pill">🎄 Lights: 0/8 &nbsp;|&nbsp; 🎁 Treats: 0/6</div>
         <div id="rc-player" class="rc-player" onpointerdown="event.stopPropagation(); hopPlazaCar()">
           <img id="img-rc-player" alt="RC Car" draggable="false" />
         </div>
@@ -845,10 +895,10 @@
     <!-- FEED ROSIE FISH SKINS MODAL -->
     <div id="feed-rosie-modal" class="modal-backdrop" onclick="closeFeedRosieModal()">
       <div class="modal-card" onclick="event.stopPropagation()">
-        <h2>🐟 Feed Rosie Some Fish Skins!</h2>
-        <p style="font-size:15px; font-weight:700; color:#e1f5fe; margin:2px 0 8px;">Tap the crispy fish skins to feed Rosie &amp; earn +2 ⭐ each!</p>
-        <div style="display:inline-block; background:rgba(255,213,79,0.2); border:2px solid #ffd54f; border-radius:999px; padding:5px 16px; font-weight:900; font-size:16px; color:#ffe082; margin-bottom:8px;">
-          🐱 Fish Skins Fed: <span id="modal-fish-count">0</span> 🐟
+        <h2>🐟 Feed Rosie 6 Fish Skins!</h2>
+        <p style="font-size:15px; font-weight:700; color:#e1f5fe; margin:2px 0 8px;">Feed all 6 crispy fish skins on the plate to unlock Rosie's Special Bonus!</p>
+        <div style="display:inline-block; background:rgba(255,213,79,0.2); border:2px solid #ffd54f; border-radius:999px; padding:5px 16px; font-weight:900; font-size:15px; color:#ffe082; margin-bottom:8px;">
+          🍽️ Plate: <span id="plate-fish-count">0</span>/6 &nbsp;|&nbsp; Total Fed: <span id="modal-fish-count">0</span> 🐟
         </div>
         <div class="treat-stage-row">
           <div class="treat-char-col" id="rosie-feed-actor">
@@ -857,8 +907,11 @@
           </div>
           <div id="fish-skins-grid" style="display:grid; grid-template-columns:repeat(3, 72px); gap:10px; justify-content:center;"></div>
         </div>
+        <div id="rosie-bonus-banner" class="rosie-bonus-banner">
+          🌟 ¡SEIS PESCADOS! ROSIE SPECIAL BONUS: +12 ⭐ &amp; Golden Bell Shield! 🔔✨
+        </div>
         <div class="big-cta-row">
-          <button class="big-cta" onclick="refillFishSkins()">🐟 More Fish Skins!</button>
+          <button class="big-cta" onclick="refillFishSkins()">🐟 New Plate of 6!</button>
           <button class="big-cta secondary" onclick="closeFeedRosieModal()">👍 Back to Game</button>
         </div>
       </div>
@@ -1047,7 +1100,7 @@
       const b = document.getElementById('spanish-banner');
       b.classList.add('visible');
       clearTimeout(bannerTimer);
-      bannerTimer = setTimeout(() => b.classList.remove('visible'), 2200);
+      bannerTimer = setTimeout(() => b.classList.remove('visible'), 4200);
 
       const now = Date.now();
       if (speakAloud && soundOn && window.speechSynthesis && now - lastSpokenAt > 1200) {
@@ -1057,8 +1110,8 @@
           const spoken = es.replace(/[¡!]/g, '').replace(/\bIsla\b/gi, 'Aila');
           const u = new SpeechSynthesisUtterance(spoken);
           u.lang = 'es-ES';
-          u.rate = 0.94;
-          u.pitch = 1.08;
+          u.rate = 0.9;
+          u.pitch = 1.06;
           const voices = window.speechSynthesis.getVoices();
           const esVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es-es')) ||
                           voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es'));
@@ -1251,8 +1304,18 @@
     }
 
     let snowAnimFrame = null;
-    function goHome() {
+    let plazaAnimFrame = null;
+    let plazaSpawnTimer = null;
+    let rosieShield = false;
+
+    function stopChapterLoops() {
       if (snowAnimFrame) { cancelAnimationFrame(snowAnimFrame); snowAnimFrame = null; }
+      if (plazaAnimFrame) { cancelAnimationFrame(plazaAnimFrame); plazaAnimFrame = null; }
+      if (plazaSpawnTimer) { clearInterval(plazaSpawnTimer); plazaSpawnTimer = null; }
+    }
+
+    function goHome() {
+      stopChapterLoops();
       showScreen('home');
       SFX.pop();
     }
@@ -1280,9 +1343,11 @@
     }
 
     function startSnowboardChapter() {
+      stopChapterLoops();
       showScreen('snowboard');
       const whoLabel = TURN_PLAYERS[activePlayer].label;
       document.getElementById('snow-header-title').textContent = `🏂 ${whoLabel} is riding to the Christmas House! Tap to jump!`;
+      saySpanish(`¡A la nieve, ${activePlayer === 'isla' ? 'Isla' : (activePlayer === 'luca' ? 'Luca' : 'Pop')}!`, 'Jump over rocks on your way to the house!', true);
 
       const canvas = document.getElementById('snowboard-canvas');
       const arena = document.getElementById('arena-snowboard');
@@ -1482,12 +1547,13 @@
     // =========================================================================
     // CHAPTER 2: INSIDE THE COZY HOUSE (ISLA vs LUCA vs POP!)
     // =========================================================================
-    let houseStep = 0; // Isla: 0 = Share, 1 = Cough-Cover, 2 = Done! | Luca: 0 = Eat Dinner, 1 = Nerf Shelf, 2 = Done!
+    let houseStep = 0;
     function enterHouseChapter() {
-      if (snowAnimFrame) { cancelAnimationFrame(snowAnimFrame); snowAnimFrame = null; }
+      stopChapterLoops();
       SFX.sparkle();
       houseStep = 0;
       showScreen('house');
+      saySpanish('¡Llegamos a casa!', 'Welcome inside the cozy Santiago house!', true);
       renderHouseChapter();
     }
 
@@ -1496,11 +1562,11 @@
       const card = document.getElementById('house-card');
       const whoLabel = TURN_PLAYERS[activePlayer].label;
       document.getElementById('house-header-title').textContent = `🏠 Welcome Inside, ${whoLabel}!`;
-      saySpanish('¡En Casa!', 'Inside the Cozy Santiago House!');
 
       if (activePlayer === 'isla') {
         if (houseStep === 0) {
           let shared = 0;
+          saySpanish('¡Vamos a compartir, Isla!', 'Tap 3 toys to share with Luca!', true);
           card.innerHTML = `
             <h2>💝 Isla's Living Room — Sharing Time!</h2>
             <p>Tap 3 toys to share with Luca before your treat!</p>
@@ -1525,13 +1591,14 @@
               if (shared >= 3) {
                 addStars(8, 'compartir');
                 SFX.sparkle();
-                setTimeout(() => { houseStep = 1; renderHouseChapter(); }, 650);
+                setTimeout(() => { houseStep = 1; renderHouseChapter(); }, 700);
               }
             };
             box.appendChild(b);
           });
         } else if (houseStep === 1) {
           let covers = 0;
+          saySpanish('¡Cubre la tos, Isla!', 'Cover your cough 3 times for Pop!', true);
           card.innerHTML = `
             <h2>😮‍💨 Uh-oh, Isla's Cough! Cover Up for Pop!</h2>
             <p>Tap the Elbow Shield 3 times so Pop's glasses stay clean &amp; earn a Special Cupcake!</p>
@@ -1548,7 +1615,7 @@
             addStars(3, 'salud');
             if (covers >= 3) {
               SFX.fanfare();
-              saySpanish('¡Muy bien, Isla!', 'Special Princess Cupcake Earned! 🧁');
+              saySpanish('¡Muy bien, Isla! ¡Salud!', 'Special Princess Cupcake Earned! 🧁', true);
               houseStep = 2;
               renderHouseChapter();
             }
@@ -1557,12 +1624,13 @@
           card.innerHTML = `
             <div style="font-size:52px;">🧁🦄👑</div>
             <h2>¡Muy Bien, Isla! Special Cupcake Bonus +10 ⭐!</h2>
-            <p>You shared with Luca and covered your cough! Ready to step outside and see the Christmas lights in your Barbie Car?</p>`;
+            <p>You shared with Luca and covered your cough! Tap below to drive your pink Barbie Car outside!</p>`;
           addStars(10, 'salud');
         }
       } else if (activePlayer === 'luca') {
         if (houseStep === 0) {
           let eaten = 0;
+          saySpanish('¡Come toda la cena, Luca!', 'Tap all 5 bites on your plate!', true);
           card.innerHTML = `
             <h2>🍽️ Luca's Kitchen — Eat Up All Your Dinner!</h2>
             <p>Tap all 5 bites on Luca's plate to unlock his Special Dino Ice-Cream Treat!</p>
@@ -1585,13 +1653,14 @@
               if (eaten >= 5) {
                 addStars(10, 'cena');
                 SFX.fanfare();
-                setTimeout(() => { houseStep = 1; renderHouseChapter(); }, 650);
+                setTimeout(() => { houseStep = 1; renderHouseChapter(); }, 700);
               }
             };
             plate.appendChild(btn);
           });
         } else if (houseStep === 1) {
           let hits = 0;
+          saySpanish('¡Muy bien, Luca! ¡A jugar!', 'Now tap the 4 foam-dart targets!', true);
           card.innerHTML = `
             <h2>🎯 Luca's Special Treat &amp; Foam Dart Shelf!</h2>
             <p>🍨 You earned Dino Ice-Cream (+10 ⭐)! Now tap the 4 toy targets on the shelf!</p>
@@ -1611,6 +1680,7 @@
               spawnBurst(ev.clientX, ev.clientY, `🎯 +3 ⭐`);
               if (hits >= 4) {
                 SFX.fanfare();
+                saySpanish('¡Campeón, Luca!', 'Ready to drive your Dino 4WD outside!', true);
                 houseStep = 2;
                 renderHouseChapter();
               }
@@ -1624,46 +1694,158 @@
             <p>Ready to step outside and drive your 4WD Dinosaur Truck through Santiago's Christmas lights?</p>`;
         }
       } else {
-        card.innerHTML = `
-          <div style="font-size:50px;">😎☕🎄</div>
-          <h2>Pop's Cozy Christmas Break!</h2>
-          <p>Tap 🐟 Feed Rosie Fish Skins below, or step outside to light up Santiago de Compostela!</p>`;
+        if (houseStep === 0) {
+          let packed = 0;
+          saySpanish('¡Regalos de Navidad, Pop!', 'Tap 3 Christmas gifts for the kids!', true);
+          card.innerHTML = `
+            <h2>🎁 Pop's Christmas Workshop!</h2>
+            <p>Tap 3 surprises to pack for Isla, Luca &amp; Rosie before heading into Santiago!</p>
+            <div class="treat-stage-row">
+              <div class="treat-char-col"><img src="${ASSETS.pop}" alt="Pop" /><span class="name-tag">😎 Pop</span></div>
+              <div class="tappable-items-wrap" id="h-pop-box"></div>
+              <div class="treat-char-col"><img src="${ASSETS.rosie}" alt="Rosie" /><span class="name-tag" id="h-pop-tag">🐱 Rosie</span></div>
+            </div>`;
+          const box = document.getElementById('h-pop-box');
+          [['🎁', '¡Regalo!'], ['🛠️', '¡Herramientas!'], ['🦄', '¡Unicornio!'], ['🐟', '¡Pescado!']].forEach(([emo, es]) => {
+            const b = document.createElement('button');
+            b.className = 'tap-food-btn';
+            b.textContent = emo;
+            b.onclick = (ev) => {
+              if (b.classList.contains('done')) return;
+              b.classList.add('done');
+              packed++;
+              SFX.sparkle();
+              saySpanish(es, 'Packed for Christmas!');
+              spawnBurst(ev.clientX, ev.clientY, `${emo} +3 ⭐`);
+              addStars(3, 'hola');
+              if (packed >= 3) {
+                SFX.fanfare();
+                houseStep = 1;
+                renderHouseChapter();
+              }
+            };
+            box.appendChild(b);
+          });
+        } else {
+          card.innerHTML = `
+            <div style="font-size:50px;">😎☕🎄</div>
+            <h2>Pop's Ready for Santiago! (+10 ⭐ Bonus!)</h2>
+            <p>Feed Rosie some fish skins if she's hungry, then step outside for the Christmas lights!</p>`;
+          addStars(10, 'hola');
+        }
       }
     }
 
     // =========================================================================
-    // CHAPTER 3: SANTIAGO CHRISTMAS LIGHTS & RC CAR DRIVE
+    // CHAPTER 3: SANTIAGO CHRISTMAS LIGHTS & RC CAR DODGE-AND-CATCH FINALE
     // =========================================================================
     let plazaLit = 0;
+    let plazaTreats = 0;
+    const PLAZA_TREAT_GOAL = 6;
     const PLAZA_BULBS = [
-      { x: 18, y: 20, emo: '🌟', c: '#ffd54f', es: '¡Estrella!', en: 'Christmas Star!' },
-      { x: 38, y: 15, emo: '🎄', c: '#66bb6a', es: '¡Árbol!', en: 'Christmas Tree!' },
-      { x: 62, y: 15, emo: '🔔', c: '#ffb300', es: '¡Campana!', en: 'Cathedral Bell!' },
-      { x: 82, y: 20, emo: '❄️', c: '#4fc3f7', es: '¡Nieve!', en: 'Snowflake!' },
-      { x: 26, y: 44, emo: '🦄', c: '#f48fb1', es: '¡Unicornio!', en: 'Unicorn Light!' },
-      { x: 50, y: 38, emo: '🦖', c: '#81c784', es: '¡Dinosaurio!', en: 'Dino Light!' },
-      { x: 74, y: 44, emo: '🥑', c: '#9ccc65', es: '¡Aguacate!', en: 'Avocado Light!' },
-      { x: 50, y: 64, emo: '👑', c: '#ffd54f', es: '¡Luces de Santiago!', en: 'Santiago Lights!' }
+      { x: 16, y: 18, emo: '🌟', c: '#ffd54f', es: '¡Estrella!', en: 'Christmas Star!' },
+      { x: 37, y: 13, emo: '🎄', c: '#66bb6a', es: '¡Árbol!', en: 'Christmas Tree!' },
+      { x: 63, y: 13, emo: '🔔', c: '#ffb300', es: '¡Campana!', en: 'Cathedral Bell!' },
+      { x: 84, y: 18, emo: '❄️', c: '#4fc3f7', es: '¡Nieve!', en: 'Snowflake!' },
+      { x: 24, y: 36, emo: '🦄', c: '#f48fb1', es: '¡Unicornio!', en: 'Unicorn Light!' },
+      { x: 50, y: 30, emo: '🦖', c: '#81c784', es: '¡Dinosaurio!', en: 'Dino Light!' },
+      { x: 76, y: 36, emo: '🥑', c: '#9ccc65', es: '¡Aguacate!', en: 'Avocado Light!' },
+      { x: 50, y: 50, emo: '👑', c: '#ffd54f', es: '¡Luces de Santiago!', en: 'Santiago Lights!' }
     ];
     let rcX = 50;
+    let rcHopping = false;
+    let plazaDrops = [];
+    let plazaWon = false;
 
     function syncPlazaCar() {
       const carImg = document.getElementById('img-rc-player');
       carImg.src = activePlayer === 'isla' ? ASSETS.isla_car : ASSETS.luca_car;
+      document.getElementById('rc-player').classList.toggle('shielded', rosieShield);
+    }
+
+    function updatePlazaPill() {
+      const pill = document.getElementById('plaza-progress-pill');
+      if (pill) pill.textContent = `🎄 Lights: ${plazaLit}/${PLAZA_BULBS.length}  |  🎁 Treats: ${plazaTreats}/${PLAZA_TREAT_GOAL}`;
+    }
+
+    function spawnPlazaDrop(forcedX = null, forceGood = false) {
+      const arena = document.getElementById('arena-plaza');
+      if (!arena || plazaDrops.length >= 5) return;
+      const isHazard = !forceGood && Math.random() < 0.36;
+      const goodPool = activePlayer === 'luca'
+        ? [{ emo: '🥑', es: '¡Aguacate!', en: 'Avocado!', st: 'aguacate' }, { emo: '🦖', es: '¡Dinosaurio!', en: 'Dino!', st: 'dino' }, { emo: '🛠️', es: '¡Herramientas!', en: 'Tools!', st: 'herramientas' }]
+        : [{ emo: '🦄', es: '¡Unicornio!', en: 'Unicorn!', st: 'unicornio' }, { emo: '👑', es: '¡Princesa!', en: 'Crown!', st: 'hola' }, { emo: '💖', es: '¡Barbie!', en: 'Heart!', st: 'luces' }];
+      const hazardPool = [
+        { emo: '⛄', es: '¡Cuidado! ¡Nieve!', en: 'Hop over the snowball!' },
+        { emo: '💦', es: '¡Charco!', en: 'Hop over the rain puddle!' }
+      ];
+      const item = isHazard
+        ? hazardPool[Math.floor(Math.random() * hazardPool.length)]
+        : goodPool[Math.floor(Math.random() * goodPool.length)];
+
+      const el = document.createElement('div');
+      el.className = 'plaza-drop' + (isHazard ? ' hazard' : '');
+      const x = forcedX !== null ? forcedX : (15 + Math.random() * 68);
+      el.style.left = `${x}%`;
+      el.style.top = '10%';
+      el.textContent = item.emo;
+      const drop = { el, x, y: 10, speed: isHazard ? 0.25 : 0.27, isHazard, item };
+
+      el.onpointerdown = (ev) => {
+        ev.stopPropagation();
+        if (drop.isHazard) {
+          hopPlazaCar();
+        } else {
+          // Tapping a falling treat zooms the RC car right under it!
+          const pl = document.getElementById('rc-player');
+          if (drop.x < rcX - 2) pl.classList.add('facing-left');
+          else if (drop.x > rcX + 2) pl.classList.remove('facing-left');
+          rcX = drop.x;
+          pl.style.left = `${rcX}%`;
+        }
+      };
+
+      arena.appendChild(el);
+      plazaDrops.push(drop);
+    }
+
+    function checkPlazaWin() {
+      if (plazaWon) return;
+      if (plazaLit >= PLAZA_BULBS.length && plazaTreats >= PLAZA_TREAT_GOAL) {
+        plazaWon = true;
+        stopChapterLoops();
+        setTimeout(() => {
+          SFX.fanfare();
+          saySpanish('¡Feliz Navidad, Santiago!', 'You completed the whole Christmas adventure!', true);
+          document.getElementById('modal-emoji').textContent = '🎄🌟🏎️';
+          document.getElementById('modal-title').textContent = '¡Feliz Navidad, Santiago!';
+          document.getElementById('modal-msg').textContent = `${TURN_PLAYERS[activePlayer].label} snowboarded down the mountain, visited the Christmas House, caught all the treats, and lit up Santiago de Compostela!`;
+          document.getElementById('sticker-book-container').style.display = 'none';
+          document.getElementById('btn-play-again').style.display = 'inline-block';
+          document.getElementById('win-modal').classList.add('open');
+        }, 450);
+      }
     }
 
     function goOutsideToPlaza() {
+      stopChapterLoops();
       SFX.pop();
       showScreen('plaza');
       syncPlazaCar();
       plazaLit = 0;
+      plazaTreats = 0;
+      plazaWon = false;
+      plazaDrops = [];
       rcX = 50;
+      rcHopping = false;
       document.getElementById('rc-player').style.left = '50%';
+      updatePlazaPill();
       const whoLabel = TURN_PLAYERS[activePlayer].label;
-      document.getElementById('plaza-header-title').textContent = `🎄 Tap the lights & drive ${whoLabel}'s RC Car!`;
+      document.getElementById('plaza-header-title').textContent = `🎄 Light the 8 bulbs, catch 6 treats & hop over snowballs (${whoLabel})!`;
+      saySpanish('¡Las luces de Santiago!', 'Light the bulbs, catch treats & dodge puddles!', true);
 
       const arena = document.getElementById('arena-plaza');
-      arena.querySelectorAll('.bulb-node').forEach(b => b.remove());
+      arena.querySelectorAll('.bulb-node, .plaza-drop').forEach(b => b.remove());
 
       PLAZA_BULBS.forEach(item => {
         const b = document.createElement('div');
@@ -1678,24 +1860,74 @@
           b.style.background = item.c;
           b.style.boxShadow = `0 0 26px ${item.c}`;
           plazaLit++;
+          updatePlazaPill();
           playTone(380 + plazaLit * 45, 'triangle', 0.22, 0.18);
           addStars(2, 'luces');
           saySpanish(item.es, item.en);
           spawnBurst(ev.clientX, ev.clientY, `${item.emo} +2 ⭐`);
-          if (plazaLit >= PLAZA_BULBS.length) {
-            setTimeout(() => {
-              SFX.fanfare();
-              document.getElementById('modal-emoji').textContent = '🎄🌟🏎️';
-              document.getElementById('modal-title').textContent = '¡Feliz Navidad, Santiago!';
-              document.getElementById('modal-msg').textContent = `${TURN_PLAYERS[activePlayer].label} rode down the mountain, visited the Christmas House, and lit up all of Santiago de Compostela!`;
-              document.getElementById('sticker-book-container').style.display = 'none';
-              document.getElementById('btn-play-again').style.display = 'inline-block';
-              document.getElementById('win-modal').classList.add('open');
-            }, 500);
-          }
+          // Lighting a bulb drops a treat toward the street for your RC car!
+          spawnPlazaDrop(item.x, true);
+          checkPlazaWin();
         };
         arena.appendChild(b);
       });
+
+      // Calm falling drops & hazards
+      plazaSpawnTimer = setInterval(() => {
+        if (currentScreen !== 'plaza' || plazaWon) return;
+        const paused =
+          document.getElementById('feed-rosie-modal').classList.contains('open') ||
+          document.getElementById('pass-ipad-modal').classList.contains('open') ||
+          document.getElementById('turn-settings-modal').classList.contains('open');
+        if (!paused) spawnPlazaDrop();
+      }, 1750);
+
+      function plazaLoop() {
+        if (currentScreen !== 'plaza') return;
+        const paused =
+          document.getElementById('feed-rosie-modal').classList.contains('open') ||
+          document.getElementById('pass-ipad-modal').classList.contains('open') ||
+          document.getElementById('turn-settings-modal').classList.contains('open');
+
+        if (!paused && !plazaWon) {
+          for (let i = plazaDrops.length - 1; i >= 0; i--) {
+            const d = plazaDrops[i];
+            d.y += d.speed;
+            d.el.style.top = `${d.y}%`;
+            if (d.y >= 74 && d.y <= 92 && Math.abs(d.x - rcX) < 14 && !rcHopping) {
+              const r = d.el.getBoundingClientRect();
+              d.el.remove();
+              plazaDrops.splice(i, 1);
+              if (d.isHazard) {
+                if (rosieShield) {
+                  SFX.sparkle();
+                  spawnBurst(r.left + 14, r.top, '🔔✨ ROSIE SHIELD!');
+                } else {
+                  SFX.boing();
+                  const pl = document.getElementById('rc-player');
+                  pl.classList.add('splashed');
+                  setTimeout(() => pl.classList.remove('splashed'), 650);
+                  saySpanish(d.item.es, d.item.en);
+                  spawnBurst(r.left + 14, r.top, `${d.item.emo} SPLASH!`);
+                }
+              } else {
+                SFX.sparkle();
+                plazaTreats = Math.min(PLAZA_TREAT_GOAL, plazaTreats + 1);
+                updatePlazaPill();
+                addStars(2, d.item.st);
+                saySpanish(d.item.es, d.item.en);
+                spawnBurst(r.left + 14, r.top, `${d.item.emo} +2 ⭐`);
+                checkPlazaWin();
+              }
+            } else if (d.y >= 97) {
+              d.el.remove();
+              plazaDrops.splice(i, 1);
+            }
+          }
+        }
+        plazaAnimFrame = requestAnimationFrame(plazaLoop);
+      }
+      plazaAnimFrame = requestAnimationFrame(plazaLoop);
     }
 
     function steerPlazaCar(ev) {
@@ -1706,27 +1938,36 @@
       else if (targetPct > rcX + 2) pl.classList.remove('facing-left');
       rcX = targetPct;
       pl.style.left = `${rcX}%`;
-      SFX.pop();
     }
 
     function hopPlazaCar() {
+      if (rcHopping) return;
+      rcHopping = true;
       SFX.beep();
       const pl = document.getElementById('rc-player');
       pl.classList.add('jumping');
-      setTimeout(() => pl.classList.remove('jumping'), 550);
+      setTimeout(() => {
+        pl.classList.remove('jumping');
+        rcHopping = false;
+      }, 620);
     }
 
-    // FEED ROSIE FISH SKINS
+    // FEED ROSIE 6 FISH SKINS FOR SPECIAL BONUS
+    let plateFedCount = 0;
     function openFeedRosieModal() {
       turnPaused = true;
       SFX.meow();
       document.getElementById('modal-fish-count').textContent = fishSkinsFed;
-      document.getElementById('rosie-feed-tag').textContent = '🐱 ¡Miau! Crispy Fish Skins!';
+      document.getElementById('rosie-feed-tag').textContent = '🐱 ¡Miau! Feed 6 Fish Skins!';
       refillFishSkins(true);
       document.getElementById('feed-rosie-modal').classList.add('open');
+      saySpanish('¡Pescado para Rosie!', 'Feed Rosie 6 fish skins for a Special Bonus!', true);
     }
     function refillFishSkins(silent = false) {
       if (!silent) SFX.pop();
+      plateFedCount = 0;
+      document.getElementById('plate-fish-count').textContent = '0';
+      document.getElementById('rosie-bonus-banner').classList.remove('show');
       const grid = document.getElementById('fish-skins-grid');
       grid.innerHTML = '';
       for (let i = 0; i < 6; i++) {
@@ -1737,7 +1978,9 @@
         btn.onclick = (ev) => {
           if (btn.classList.contains('done')) return;
           btn.classList.add('done');
+          plateFedCount++;
           fishSkinsFed++;
+          document.getElementById('plate-fish-count').textContent = plateFedCount;
           document.getElementById('fish-skin-count').textContent = fishSkinsFed;
           document.getElementById('modal-fish-count').textContent = fishSkinsFed;
           const hf = document.getElementById('house-fish-count');
@@ -1748,9 +1991,21 @@
           addStars(2, 'rosie');
           const rCol = document.getElementById('rosie-feed-actor');
           rCol.classList.remove('bouncing'); void rCol.offsetWidth; rCol.classList.add('bouncing');
-          document.getElementById('rosie-feed-tag').textContent = `😻 ¡Ñam! (${fishSkinsFed} fed!)`;
-          saySpanish('¡Pescado para Rosie!', `Rosie ate ${fishSkinsFed} fish skins!`);
-          spawnBurst(ev.clientX, ev.clientY, '🐟 +2 ⭐');
+
+          if (plateFedCount >= 6) {
+            rosieShield = true;
+            syncPlazaCar();
+            addStars(12, 'rosie');
+            SFX.fanfare();
+            document.getElementById('rosie-feed-tag').textContent = '😻 ¡Seis Pescados! BONUS!';
+            document.getElementById('rosie-bonus-banner').classList.add('show');
+            saySpanish('¡Seis pescados para Rosie!', 'Rosie Special Bonus +12 ⭐ & Golden Bell Shield!', true);
+            spawnBurst(ev.clientX, ev.clientY, '🌟 +12 ⭐ ROSIE BONUS!');
+          } else {
+            document.getElementById('rosie-feed-tag').textContent = `😻 ¡Ñam! (${plateFedCount}/6)`;
+            saySpanish('¡Pescado para Rosie!', `Rosie ate ${plateFedCount} of 6 fish skins!`);
+            spawnBurst(ev.clientX, ev.clientY, '🐟 +2 ⭐');
+          }
         };
         grid.appendChild(btn);
       }
