@@ -137,7 +137,7 @@
     .spanish-banner.bottom-mode {
       top: auto;
       bottom: max(18px, calc(env(safe-area-inset-bottom) + 14px));
-      max-width: min(64vw, 480px);
+      max-width: min(72vw, 560px);
     }
     .spanish-banner.visible { transform: translateX(-50%) scale(1); opacity: 1; }
     .spanish-banner .es-word { font-size: clamp(16px, 2.4vw, 21px); font-weight: 900; color: #c62828; }
@@ -2909,7 +2909,7 @@
         const favs = activePlayer === 'luca' ? '🥑🦖🛠️' : (activePlayer === 'pop' ? '☕🎁🌟' : '🦄👑💖');
         guideEl.textContent = `✅ Catch ${favs}   |   ❌ Avoid 💦`;
       }
-      saySpanish('¡Vamos a Santiago!', 'Catch favorites & dodge rain!', true, true);
+      saySpanish('¡Vamos a Santiago!', 'Fill your bucket! 🚗', true, true);
       updateRoadHud();
 
       const ctx = canvas.getContext('2d');
