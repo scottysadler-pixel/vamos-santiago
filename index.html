@@ -104,6 +104,7 @@
     .pill-btn.home-btn { background: linear-gradient(180deg, #ff7043, #e64a19); border-color: #ffe0b2; }
     .pill-btn.star-pill { background: linear-gradient(180deg, #ffb300, #f57c00); border-color: #fff8e1; color: #2b1400; font-size: 15px; }
     .pill-btn.fish-pill { background: linear-gradient(180deg, #26a69a, #00796b); border-color: #b2dfdb; }
+    .pill-btn.fish-pill.shield-on { background: linear-gradient(180deg, #ffd54f, #f57c00); border-color: #fffde7; color: #2b1400; box-shadow: 0 0 16px rgba(255, 213, 79, 0.7); }
     .pill-btn.turn-pill { background: linear-gradient(180deg, #00897b, #00695c); border-color: #b2dfdb; font-variant-numeric: tabular-nums; }
     .pill-btn.turn-pill.warning { background: linear-gradient(180deg, #ff7043, #d84315); border-color: #fff8e1; animation: gentleWiggle 0.45s infinite alternate ease-in-out; }
     @keyframes gentleWiggle {
@@ -278,22 +279,33 @@
     .player-pick-btn {
       appearance: none;
       border: 3px solid rgba(255, 255, 255, 0.5);
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       color: #fff;
-      border-radius: 20px;
-      padding: 9px 18px;
-      font-size: clamp(15px, 2.2vw, 18px);
+      border-radius: 999px;
+      padding: 6px 20px 6px 8px;
+      font-size: clamp(16px, 2.3vw, 19px);
       font-weight: 900;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
       transition: transform 0.14s;
+    }
+    .player-pick-btn img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      pointer-events: none;
     }
     .player-pick-btn:active { transform: scale(0.94); }
     .player-pick-btn.selected {
       background: linear-gradient(180deg, #ffd54f, #ffb300);
       color: #241200;
       border-color: #fffde7;
-      transform: scale(1.05);
-      box-shadow: 0 0 16px rgba(255, 213, 79, 0.55);
+      transform: scale(1.06);
+      box-shadow: 0 0 18px rgba(255, 213, 79, 0.6);
     }
     .start-adventure-btn {
       appearance: none;
@@ -989,6 +1001,55 @@
       box-shadow: 0 6px 16px rgba(0,0,0,0.4);
     }
     .big-cta.secondary { background: linear-gradient(180deg, #4fc3f7, #0288d1); color: #fff; }
+    .modal-close-x {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close-x:active { transform: scale(0.9); }
+    .pass-where-pill {
+      display: inline-block;
+      margin: 4px auto 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 213, 79, 0.22);
+      border: 2.5px solid #ffd54f;
+      color: #ffe082;
+      font-weight: 900;
+      font-size: 16px;
+    }
+    .nan-tap-stage {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 8px 18px;
+      border-radius: 26px;
+      background: rgba(255, 224, 130, 0.1);
+      border: 2.5px dashed rgba(255, 224, 130, 0.55);
+      transition: transform 0.16s;
+    }
+    .nan-tap-stage:active { transform: scale(0.94); }
+    .nan-tap-stage img {
+      height: clamp(128px, 23vh, 178px);
+      width: auto;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.48));
+      animation: charBreathe 3.0s ease-in-out infinite;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
@@ -1000,11 +1061,11 @@
     <header class="hud-bar">
       <div class="hud-left">
         <button id="btn-home" class="pill-btn home-btn" style="display:none;" onclick="goHome()">🏠 Start</button>
-        <button id="btn-stickers" class="pill-btn star-pill" onclick="openStickers()">⭐ <span id="star-count">0</span> &nbsp;🇪🇸 Words</button>
-        <button id="btn-feed-rosie" class="pill-btn fish-pill" onclick="openFeedRosieModal()">🐟 Rosie: <span id="fish-skin-count">0</span></button>
+        <button id="btn-stickers" class="pill-btn star-pill" onclick="openStickers()">⭐ <span id="star-count">0</span> &nbsp;🇪🇸</button>
+        <button id="btn-feed-rosie" class="pill-btn fish-pill" onclick="openFeedRosieModal()">🐟 Rosie</button>
       </div>
       <div class="hud-right">
-        <button id="btn-turn-timer" class="pill-btn turn-pill" onclick="openTurnSettings()">⏱️ 👑 Isla · 1:00</button>
+        <button id="btn-turn-timer" class="pill-btn turn-pill" onclick="openTurnSettings()">⏱️ 👑 Isla · 2:00</button>
         <button id="btn-sound" class="pill-btn" onclick="toggleSound()">🔊 Sound</button>
       </div>
     </header>
@@ -1061,10 +1122,13 @@
       </div>
 
       <div class="start-card">
-        <div style="font-size:14px; font-weight:900; color:#ffe082;">WHO IS RIDING FIRST?</div>
         <div class="player-pick-row">
-          <button id="pick-player-isla" class="player-pick-btn selected" onclick="choosePlayer('isla')">👑 Isla</button>
-          <button id="pick-player-luca" class="player-pick-btn" onclick="choosePlayer('luca')">🦖 Luca</button>
+          <button id="pick-player-isla" class="player-pick-btn selected" onclick="choosePlayer('isla')">
+            <img id="img-pick-isla" alt="" />👑 Isla
+          </button>
+          <button id="pick-player-luca" class="player-pick-btn" onclick="choosePlayer('luca')">
+            <img id="img-pick-luca" alt="" />🦖 Luca
+          </button>
         </div>
         <button id="btn-start-adventure" class="start-adventure-btn cta-pulse" onclick="startAdventure()">🏂 Let's Go! ▶</button>
       </div>
@@ -1073,45 +1137,44 @@
     <!-- CHAPTER 1: CALM SNOWBOARD RIDE TO THE HOUSE -->
     <section id="screen-snowboard" class="screen">
       <div class="play-header">
-        <div class="play-title" id="snow-header-title">🏂 Tap to jump — glide to the Christmas House!</div>
+        <div class="play-title" id="snow-header-title">🏂 Tap anywhere to JUMP!</div>
         <div class="journey-crumbs">
-          <span class="crumb active">1. 🏂 Mountain</span>
-          <span class="crumb">2. 🏠 House</span>
-          <span class="crumb">3. 🎄 Lights</span>
+          <span class="crumb active">1. 🏂</span>
+          <span class="crumb">2. 🏠</span>
+          <span class="crumb">3. 🚗</span>
         </div>
       </div>
       <div id="arena-snowboard" class="arena">
         <div class="snow-hud-overlay">
-          <div class="house-dist-pill" id="house-dist-pill">🏠 House: 0%</div>
-          <div class="house-dist-pill" id="snow-boost-pill" style="display:none; background:linear-gradient(90deg,#ec407a,#ffb300,#00e676); color:#fff; border-color:#fff;">🚀 EXTRA BIG JUMPS!</div>
-          <button class="pill-btn" style="pointer-events:auto; background:#43a047; border-color:#fff;" onclick="enterHouseChapter()">🏠 Go Inside Now</button>
+          <div class="house-dist-pill" id="house-dist-pill">🏠 0%</div>
+          <div class="house-dist-pill" id="snow-boost-pill" style="display:none; background:linear-gradient(90deg,#ec407a,#ffb300,#00e676); color:#fff; border-color:#fff;">🚀 BIG JUMPS!</div>
         </div>
         <canvas id="snowboard-canvas"></canvas>
       </div>
     </section>
 
-    <!-- MOUNTAIN BOOST POP-UP MODAL (Sharing / Cough / Eat All Dinner -> Extra Big Jumps!) -->
+    <!-- MOUNTAIN BOOST POP-UP MODAL (Once per ride: Isla Cough / Luca Dinner -> Extra Big Jumps!) -->
     <div id="mountain-boost-modal" class="modal-backdrop">
       <div class="modal-card" style="max-width:650px;" onclick="event.stopPropagation()">
-        <h2 id="mb-title">💝 Sharing Time!</h2>
+        <h2 id="mb-title">😮‍💨 Cover Your Cough!</h2>
         <p id="mb-prompt" style="font-size:15px; font-weight:800; color:#e1f5fe; margin:2px 0 10px;"></p>
         <div id="mb-stage" class="treat-stage-row"></div>
         <div id="mb-reward" style="display:none; margin-top:10px; padding:12px; border-radius:22px; background:rgba(255,213,79,0.2); border:3px solid #ffd54f;">
           <div id="mb-reward-emo" style="font-size:44px;">🚀🌈</div>
-          <div id="mb-reward-text" style="font-weight:900; font-size:17px; color:#ffe082; margin:4px 0 10px;">EXTRA BIG JUMPS UNLOCKED!</div>
-          <button id="btn-claim-big-jumps" class="big-cta" onclick="claimMountainBigJumps()">🏂 Ride with Extra Big Jumps!</button>
+          <div id="mb-reward-text" style="font-weight:900; font-size:17px; color:#ffe082; margin:4px 0 10px;">EXTRA BIG JUMPS!</div>
+          <button id="btn-claim-big-jumps" class="big-cta cta-pulse" onclick="claimMountainBigJumps()">🚀 GO! BIG JUMPS! ▶</button>
         </div>
       </div>
     </div>
 
-    <!-- CHAPTER 2: INSIDE THE SANTIAGO HOUSE (PLAYER-SPECIFIC!) -->
+    <!-- CHAPTER 2: INSIDE THE SANTIAGO HOUSE (ONE CLEAR FOCUS PER STEP!) -->
     <section id="screen-house" class="screen">
       <div class="play-header">
-        <div class="play-title" id="house-header-title">🏠 Inside the Cozy Santiago House!</div>
+        <div class="play-title" id="house-header-title">🏠 Inside the House</div>
         <div class="journey-crumbs">
-          <span class="crumb done">1. 🏂 Mountain</span>
-          <span class="crumb active">2. 🏠 House</span>
-          <span class="crumb">3. 🎄 Lights</span>
+          <span class="crumb done">1. 🏂</span>
+          <span class="crumb active">2. 🏠</span>
+          <span class="crumb">3. 🚗</span>
         </div>
       </div>
       <div id="arena-house" class="arena">
@@ -1120,10 +1183,7 @@
         <div class="house-fireplace">🔥🧦🎄</div>
         <div class="house-content">
           <div id="house-card" class="house-activity-card"></div>
-          <div class="house-footer-bar">
-            <button id="btn-house-rosie" class="pill-btn fish-pill" onclick="openFeedRosieModal()">🐟 Feed Rosie Fish Skins (<span id="house-fish-count">0</span>)</button>
-            <button id="btn-go-outside" class="big-cta" onclick="goOutsideToPlaza()">🎄 Step Outside to Santiago Lights! ▶</button>
-          </div>
+          <div id="house-footer-bar" class="house-footer-bar"></div>
         </div>
       </div>
     </section>
@@ -1131,11 +1191,11 @@
     <!-- CHAPTER 3: TOP-DOWN SANTIAGO ROAD MAP & CHRISTMAS LIGHTS -->
     <section id="screen-plaza" class="screen">
       <div class="play-header">
-        <div class="play-title" id="plaza-header-title">🎄 Fill your Bucket &amp; Dodge Rain Puddles to Santiago Cathedral!</div>
+        <div class="play-title" id="plaza-header-title">🚗 Steer to Santiago Cathedral!</div>
         <div class="journey-crumbs">
-          <span class="crumb done">1. 🏂 Mountain</span>
-          <span class="crumb done">2. 🏠 House</span>
-          <span class="crumb active">3. 🎄 Lights</span>
+          <span class="crumb done">1. 🏂</span>
+          <span class="crumb done">2. 🏠</span>
+          <span class="crumb active">3. 🚗</span>
         </div>
       </div>
       <div id="arena-plaza" class="arena">
@@ -1143,16 +1203,13 @@
         <div class="road-hud-top">
           <div class="bucket-pill">
             <div style="display:flex; justify-content:space-between; gap:8px;">
-              <span id="bucket-label">🪣 Bucket: 0/8</span>
+              <span id="bucket-label">🪣 Bucket: 0/6</span>
               <span id="arches-label">🎄 0/5</span>
             </div>
             <div class="bucket-bar-wrap"><div id="bucket-bar-fill" class="bucket-bar-fill"></div></div>
             <div id="bucket-icons" style="font-size:15px; min-height:19px; letter-spacing:2px;"></div>
           </div>
-          <div id="road-guide-pill" class="road-guide-pill">✨ Catch Favorites &nbsp;|&nbsp; ⛈️ Dodge Rain!</div>
-        </div>
-        <div class="rosie-plaza" onclick="event.stopPropagation(); openFeedRosieModal()">
-          <img id="img-plaza-rosie" alt="Rosie" draggable="false" />
+          <div id="road-guide-pill" class="road-guide-pill">✅ Catch 🦄👑💖 &nbsp;|&nbsp; ❌ Avoid 💦</div>
         </div>
         <div class="road-steer-pad">
           <button class="road-steer-btn" id="btn-steer-left" onpointerdown="setSteerHold(-1)" onpointerup="setSteerHold(0)" onpointercancel="setSteerHold(0)" onpointerleave="setSteerHold(0)">⬅️</button>
@@ -1168,19 +1225,20 @@
           <img id="img-foggy-pop" alt="Pop with foggy glasses" draggable="false" />
           <div class="steam-cloud">💨👓💨</div>
         </div>
-        <h2 style="margin:6px 0 4px; color:#80deea;">¡Ay Caramba! Cough in Pop's Face! 😂</h2>
-        <p style="margin:0 0 12px; font-weight:800; font-size:15px; color:#fff9eb;">Pop's glasses steamed up! Tap to wipe them clean!</p>
-        <button class="big-cta" type="button">🧽 Wipe Pop's Glasses!</button>
+        <h2 style="margin:6px 0 4px; color:#80deea;">¡Ay Caramba! 😂</h2>
+        <p style="margin:0 0 12px; font-weight:800; font-size:15px; color:#fff9eb;">Tap to wipe Pop's glasses!</p>
+        <button class="big-cta cta-pulse" type="button">🧽 Wipe!</button>
       </div>
     </div>
 
-    <!-- FEED ROSIE FISH SKINS MODAL -->
+    <!-- FEED ROSIE 6 FISH SKINS MODAL (ONE PLATE ONLY — NO EXTRA OPTIONS!) -->
     <div id="feed-rosie-modal" class="modal-backdrop" onclick="closeFeedRosieModal()">
       <div class="modal-card" onclick="event.stopPropagation()">
-        <h2>🐟 Feed Rosie 6 Fish Skins!</h2>
-        <p style="font-size:15px; font-weight:700; color:#e1f5fe; margin:2px 0 8px;">Feed all 6 crispy fish skins on the plate to unlock Rosie's Special Bonus!</p>
+        <button class="modal-close-x" type="button" onclick="closeFeedRosieModal()" aria-label="Close">✕</button>
+        <h2>🐟 Feed Rosie!</h2>
+        <p id="rosie-modal-sub" style="font-size:15px; font-weight:700; color:#e1f5fe; margin:2px 0 8px;">Tap all 6 fish skins for Rosie's Bell Shield!</p>
         <div style="display:inline-block; background:rgba(255,213,79,0.2); border:2px solid #ffd54f; border-radius:999px; padding:5px 16px; font-weight:900; font-size:15px; color:#ffe082; margin-bottom:8px;">
-          🍽️ Plate: <span id="plate-fish-count">0</span>/6 &nbsp;|&nbsp; Total Fed: <span id="modal-fish-count">0</span> 🐟
+          🍽️ <span id="plate-fish-count">0</span> / 6 🐟
         </div>
         <div class="treat-stage-row">
           <div class="treat-char-col" id="rosie-feed-actor">
@@ -1190,35 +1248,34 @@
           <div id="fish-skins-grid" style="display:grid; grid-template-columns:repeat(3, 72px); gap:10px; justify-content:center;"></div>
         </div>
         <div id="rosie-bonus-banner" class="rosie-bonus-banner">
-          🌟 ¡SEIS PESCADOS! ROSIE SPECIAL BONUS: +12 ⭐ &amp; Golden Bell Shield! 🔔✨
+          🔔 +12 ⭐ Rosie's Golden Bell Shield is ON! ✨
         </div>
-        <div class="big-cta-row">
-          <button class="big-cta" onclick="refillFishSkins()">🐟 New Plate of 6!</button>
-          <button class="big-cta secondary" onclick="closeFeedRosieModal()">👍 Back to Game</button>
+        <div id="rosie-done-row" class="big-cta-row" style="display:none;">
+          <button class="big-cta cta-pulse" onclick="closeFeedRosieModal()">👍 Keep Playing! ▶</button>
         </div>
       </div>
     </div>
 
-    <!-- TURN TIMER SETTINGS MODAL -->
+    <!-- TURN TIMER SETTINGS MODAL (FOR POP) -->
     <div id="turn-settings-modal" class="modal-backdrop" onclick="closeTurnSettings()">
       <div class="modal-card" onclick="event.stopPropagation()">
         <div style="font-size:40px;">⏱️👨‍👧‍👦</div>
-        <h2>Pass-and-Play Turn Timer</h2>
-        <p style="font-size:14px; color:#e3f2fd; margin:2px 0 10px;">Set fair turns so everyone gets a go without arguing over the iPad!</p>
-        <div style="font-weight:900; color:#ffe082; font-size:13px;">WHO IS TAKING TURNS?</div>
+        <h2>Turn Timer</h2>
+        <p style="font-size:14px; color:#e3f2fd; margin:2px 0 10px;">Each kid picks up right where they left off when it's their turn!</p>
+        <div style="font-weight:900; color:#ffe082; font-size:13px;">TURNS</div>
         <div class="turn-setup-grid">
           <button id="tp-kids" class="turn-opt-btn selected" onclick="setTurnRoster('kids')">👑 Isla &amp; 🦖 Luca</button>
           <button id="tp-off" class="turn-opt-btn" onclick="setTurnRoster('off')">⏸️ Timer Off</button>
         </div>
-        <div style="font-weight:900; color:#ffe082; font-size:13px;">HOW LONG PER TURN?</div>
+        <div style="font-weight:900; color:#ffe082; font-size:13px;">TIME PER TURN</div>
         <div class="turn-setup-grid">
-          <button id="td-30" class="turn-opt-btn" onclick="setTurnDuration(30)">30 sec</button>
-          <button id="td-60" class="turn-opt-btn selected" onclick="setTurnDuration(60)">1 min</button>
-          <button id="td-120" class="turn-opt-btn" onclick="setTurnDuration(120)">2 min</button>
+          <button id="td-60" class="turn-opt-btn" onclick="setTurnDuration(60)">1 min</button>
+          <button id="td-120" class="turn-opt-btn selected" onclick="setTurnDuration(120)">2 min</button>
+          <button id="td-180" class="turn-opt-btn" onclick="setTurnDuration(180)">3 min</button>
         </div>
         <div class="big-cta-row">
           <button class="big-cta" onclick="passTurnEarly()">🔄 Pass Turn Now</button>
-          <button class="big-cta secondary" onclick="closeTurnSettings()">▶ Back to Game</button>
+          <button class="big-cta secondary" onclick="closeTurnSettings()">▶ Back</button>
         </div>
       </div>
     </div>
@@ -1226,12 +1283,13 @@
     <!-- PASS THE IPAD MODAL -->
     <div id="pass-ipad-modal" class="modal-backdrop">
       <div class="modal-card">
-        <div style="font-size:42px;">⏰🎉</div>
-        <h2 id="pass-title">Time's Up! Pass the iPad!</h2>
-        <img id="pass-next-img" alt="Next Player" style="height:145px; width:auto; margin:6px auto; filter:drop-shadow(0 8px 14px rgba(0,0,0,0.5));" />
-        <p id="pass-msg" style="font-size:17px; font-weight:800; color:#fff9eb; margin:4px 0 12px;"></p>
+        <div style="font-size:40px;">⏰🎉</div>
+        <h2 id="pass-title">Pass the iPad!</h2>
+        <img id="pass-next-img" alt="Next Player" style="height:145px; width:auto; margin:4px auto; filter:drop-shadow(0 8px 14px rgba(0,0,0,0.5));" />
+        <div><span id="pass-where-pill" class="pass-where-pill">🏂 Snowboarding!</span></div>
+        <p id="pass-msg" style="font-size:16px; font-weight:800; color:#fff9eb; margin:2px 0 12px;"></p>
         <div class="big-cta-row">
-          <button id="btn-start-next-turn" class="big-cta" onclick="startNextTurn()">👍 Ready! Start Turn!</button>
+          <button id="btn-start-next-turn" class="big-cta cta-pulse" onclick="startNextTurn()">👍 Go! ▶</button>
         </div>
       </div>
     </div>
@@ -1239,16 +1297,17 @@
     <!-- CELEBRATION / SPANISH WORDS MODAL -->
     <div id="win-modal" class="modal-backdrop" onclick="closeModal()">
       <div class="modal-card" onclick="event.stopPropagation()">
+        <button class="modal-close-x" type="button" onclick="closeModal()" aria-label="Close">✕</button>
         <div style="font-size:44px;" id="modal-emoji">🎉🎄🌟</div>
         <h2 id="modal-title">¡Feliz Navidad, Santiago!</h2>
         <p id="modal-msg" style="font-size:15px; font-weight:700; color:#e3f2fd; margin:4px 0 10px;"></p>
         <div id="sticker-book-container" style="display:none;">
-          <p style="font-size:13px; color:#ffe082; margin:0 0 6px; font-weight:800;">Tap any Spanish word to hear it aloud!</p>
+          <p style="font-size:13px; color:#ffe082; margin:0 0 6px; font-weight:800;">Tap any Spanish word to hear it!</p>
           <div id="sticker-grid" class="sticker-grid"></div>
         </div>
         <div class="big-cta-row">
-          <button id="btn-play-again" class="big-cta" onclick="closeModal(); startAdventure();">🏂 Ride Again!</button>
-          <button class="big-cta secondary" onclick="closeModalAndHome()">🏠 Start Screen</button>
+          <button id="btn-play-again" class="big-cta cta-pulse" onclick="closeModal(); startAdventure();">🏂 Play Again! ▶</button>
+          <button id="btn-modal-close" class="big-cta secondary" style="display:none;" onclick="closeModal()">👍 Back</button>
         </div>
       </div>
     </div>
@@ -1272,7 +1331,8 @@
         'img-home-luca': 'luca',
         'img-home-lottie': 'lottie_smile',
         'img-home-rosie': 'rosie',
-        'img-plaza-rosie': 'rosie',
+        'img-pick-isla': 'isla',
+        'img-pick-luca': 'luca',
         'img-foggy-pop': 'pop',
         'img-feed-rosie': 'rosie'
       };
@@ -1482,7 +1542,7 @@
     }
     drawSnow();
 
-    // PASS-AND-PLAY TURN TIMER
+    // PASS-AND-PLAY TURN TIMER & PER-KID SAVED PROGRESS
     const TURN_PLAYERS = {
       isla: { key: 'isla', label: '👑 Isla', es: '¡Tu turno, Isla!', img: 'isla' },
       luca: { key: 'luca', label: '🦖 Luca', es: '¡Tu turno, Luca!', img: 'luca' },
@@ -1491,9 +1551,108 @@
     let turnRosterMode = 'kids';
     let turnRosterList = ['isla', 'luca'];
     let turnIdx = 0;
-    let turnDurationSec = 60;
-    let turnSecondsLeft = 60;
+    let turnDurationSec = 120;
+    let turnSecondsLeft = 120;
     let turnPaused = false;
+
+    function makeFreshProgress() {
+      return {
+        screen: 'snowboard',
+        snowScroll: 0,
+        snowBigJumps: false,
+        snowBoostDone: false,
+        houseStep: 0,
+        roadDist: 0,
+        roadBucket: [],
+        roadCarNormX: 0
+      };
+    }
+
+    const playerProgress = {
+      isla: makeFreshProgress(),
+      luca: makeFreshProgress(),
+      pop: makeFreshProgress()
+    };
+
+    try {
+      const savedProg = localStorage.getItem('santiago_progress_v1');
+      if (savedProg) {
+        const parsed = JSON.parse(savedProg);
+        ['isla', 'luca', 'pop'].forEach(k => {
+          if (parsed && parsed[k] && typeof parsed[k] === 'object') {
+            const p = parsed[k];
+            const validScreen = ['snowboard', 'house', 'plaza'].includes(p.screen) ? p.screen : 'snowboard';
+            playerProgress[k] = {
+              ...makeFreshProgress(),
+              screen: validScreen,
+              snowScroll: Math.max(0, Number(p.snowScroll) || 0),
+              snowBigJumps: !!p.snowBigJumps,
+              snowBoostDone: !!p.snowBoostDone,
+              houseStep: Math.max(0, Math.min(3, Number(p.houseStep) || 0)),
+              roadDist: Math.max(0, Number(p.roadDist) || 0),
+              roadBucket: Array.isArray(p.roadBucket) ? p.roadBucket.slice(0, 6) : [],
+              roadCarNormX: Math.max(-0.82, Math.min(0.82, Number(p.roadCarNormX) || 0))
+            };
+          }
+        });
+      }
+    } catch (e) {}
+
+    function persistPlayerProgress() {
+      try { localStorage.setItem('santiago_progress_v1', JSON.stringify(playerProgress)); } catch (e) {}
+    }
+
+    function saveCurrentPlayerProgress() {
+      if (!playerProgress[activePlayer]) playerProgress[activePlayer] = makeFreshProgress();
+      const p = playerProgress[activePlayer];
+      if (currentScreen === 'snowboard') {
+        p.screen = 'snowboard';
+        p.snowScroll = snowScroll;
+        p.snowBigJumps = snowBigJumps;
+        p.snowBoostDone = snowBoostQueue.length > 0 && snowBoostQueue.every(c => c.done);
+      } else if (currentScreen === 'house') {
+        p.screen = 'house';
+        p.houseStep = houseStep;
+      } else if (currentScreen === 'plaza') {
+        p.screen = 'plaza';
+        p.roadDist = roadDist;
+        p.roadBucket = roadBucket.slice(0, BUCKET_GOAL);
+        p.roadCarNormX = roadCarNormX;
+      } else {
+        return;
+      }
+      persistPlayerProgress();
+    }
+
+    function resetPlayerProgress(key) {
+      playerProgress[key] = makeFreshProgress();
+      persistPlayerProgress();
+    }
+
+    function describePlayerProgress(key) {
+      const p = playerProgress[key] || makeFreshProgress();
+      if (p.screen === 'house') return { pill: '🏠 Back Inside the House!', cta: '🏠 Back to House! ▶' };
+      if (p.screen === 'plaza') return { pill: '🚗 Back to Driving to Santiago!', cta: '🚗 Keep Driving! ▶' };
+      if (p.snowScroll > 350) return { pill: '🏂 Back to Snowboarding!', cta: '🏂 Keep Riding! ▶' };
+      return { pill: '🏂 Snowboarding Time!', cta: '🏂 Let\'s Go! ▶' };
+    }
+
+    function updateStartButtonLabel() {
+      const btn = document.getElementById('btn-start-adventure');
+      if (!btn) return;
+      btn.textContent = describePlayerProgress(activePlayer).cta;
+    }
+
+    function resumePlayerAdventure(key) {
+      const p = playerProgress[key] || makeFreshProgress();
+      if (p.screen === 'house') {
+        enterHouseChapter(p.houseStep);
+      } else if (p.screen === 'plaza') {
+        goOutsideToPlaza(p);
+      } else {
+        startSnowboardChapter(p);
+      }
+    }
 
     function formatTime(sec) {
       const m = Math.floor(sec / 60);
@@ -1533,7 +1692,10 @@
       SFX.pop();
       turnDurationSec = sec;
       turnSecondsLeft = sec;
-      [30, 60, 120].forEach(d => document.getElementById(`td-${d}`).classList.toggle('selected', d === sec));
+      [60, 120, 180].forEach(d => {
+        const el = document.getElementById(`td-${d}`);
+        if (el) el.classList.toggle('selected', d === sec);
+      });
       updateTurnPill();
     }
     function passTurnEarly() {
@@ -1541,15 +1703,23 @@
       triggerPassIpadModal();
     }
     function triggerPassIpadModal() {
+      saveCurrentPlayerProgress();
+      stopChapterLoops();
+      document.getElementById('mountain-boost-modal').classList.remove('open');
+      document.getElementById('feed-rosie-modal').classList.remove('open');
+      document.getElementById('foggy-overlay').classList.remove('active');
       turnPaused = true;
       SFX.fanfare();
       turnIdx = (turnIdx + 1) % turnRosterList.length;
       const next = TURN_PLAYERS[turnRosterList[turnIdx]];
-      document.getElementById('pass-title').textContent = `⏰ Time's Up! Pass to ${next.label}!`;
+      const where = describePlayerProgress(next.key);
+      document.getElementById('pass-title').textContent = `⏰ Pass to ${next.label}!`;
       document.getElementById('pass-next-img').src = ASSETS[next.img];
-      document.getElementById('pass-msg').textContent = `Hand the iPad to ${next.label} and tap Ready!`;
-      document.getElementById('btn-start-next-turn').textContent = `👍 Ready! Start ${next.label}'s Turn!`;
+      document.getElementById('pass-where-pill').textContent = where.pill;
+      document.getElementById('pass-msg').textContent = `Hand the iPad to ${next.label}!`;
+      document.getElementById('btn-start-next-turn').textContent = `👍 Go, ${next.label}! ▶`;
       document.getElementById('pass-ipad-modal').classList.add('open');
+      saySpanish(next.es, `Pass to ${next.label}!`, true, true);
     }
     function startNextTurn() {
       SFX.sparkle();
@@ -1561,13 +1731,13 @@
       turnPaused = false;
       const nextKey = turnRosterList[turnIdx % turnRosterList.length];
       choosePlayer(nextKey, true);
-      // Always start the new player's turn on Chapter 1: Snowboarding!
-      startSnowboardChapter();
+      // Pick up right where this kid left off (or start Snowboarding on their first/fresh turn)!
+      resumePlayerAdventure(nextKey);
       updateTurnPill();
     }
 
     setInterval(() => {
-      if (turnRosterMode === 'off' || turnPaused) return;
+      if (turnRosterMode === 'off' || turnPaused || currentScreen === 'home') return;
       const anyModal =
         document.getElementById('mountain-boost-modal').classList.contains('open') ||
         document.getElementById('feed-rosie-modal').classList.contains('open') ||
@@ -1625,6 +1795,7 @@
         turnIdx = turnRosterList.indexOf(who);
       }
       updateTurnPill();
+      updateStartButtonLabel();
       if (!silent) SFX.pop();
     }
 
@@ -1634,8 +1805,6 @@
       document.getElementById('btn-home').style.display = name === 'home' ? 'none' : 'inline-flex';
       const banner = document.getElementById('spanish-banner');
       if (banner) banner.classList.toggle('bottom-mode', name === 'snowboard' || name === 'plaza');
-      const goOutBtn = document.getElementById('btn-go-outside');
-      if (goOutBtn) goOutBtn.classList.remove('cta-pulse');
       currentScreen = name;
     }
 
@@ -1645,6 +1814,13 @@
     let houseQuietTimer = null;
     let rosieShield = false;
 
+    function updateRosieHud() {
+      const btn = document.getElementById('btn-feed-rosie');
+      if (!btn) return;
+      btn.classList.toggle('shield-on', rosieShield);
+      btn.textContent = rosieShield ? '🔔 Rosie Shield!' : '🐟 Rosie';
+    }
+
     function stopChapterLoops() {
       if (snowAnimFrame) { cancelAnimationFrame(snowAnimFrame); snowAnimFrame = null; }
       if (plazaAnimFrame) { cancelAnimationFrame(plazaAnimFrame); plazaAnimFrame = null; }
@@ -1653,20 +1829,22 @@
     }
 
     function goHome() {
+      saveCurrentPlayerProgress();
       stopChapterLoops();
       showScreen('home');
+      updateStartButtonLabel();
       SFX.pop();
     }
 
     // =========================================================================
-    // START SEAMLESS ADVENTURE -> CHAPTER 1: CALM SNOWBOARDING TO THE HOUSE
+    // START / RESUME ADVENTURE
     // =========================================================================
     function startAdventure() {
       SFX.pop();
-      startSnowboardChapter();
+      resumePlayerAdventure(activePlayer);
     }
 
-    const HOUSE_DIST = 6200;
+    const HOUSE_DIST = 5400;
     let snowScroll = 0;
     let snowSpeed = 3.0;
     let riderY = 0;
@@ -1826,10 +2004,11 @@
       riderOnGround = false;
       riderSquash = -0.22;
       snowHasJumped = true;
+      saveCurrentPlayerProgress();
       saySpanish('¡Súper Saltos!', 'Extra Big Jumps! 🚀', true, true);
     }
 
-    function startSnowboardChapter() {
+    function startSnowboardChapter(savedState = null) {
       stopChapterLoops();
       showScreen('snowboard');
       const whoLabel = TURN_PLAYERS[activePlayer].label;
@@ -1845,38 +2024,43 @@
       fit();
       window.addEventListener('resize', fit);
 
-      snowScroll = 0;
+      const resuming = savedState && savedState.screen === 'snowboard' && savedState.snowScroll > 100;
+      snowScroll = resuming ? Math.min(savedState.snowScroll, HOUSE_DIST - 700) : 0;
       snowTick = 0;
       snowHasJumped = false;
-      snowBigJumps = false;
+      snowBigJumps = resuming ? !!savedState.snowBigJumps : false;
       riderSquash = 0;
-      document.getElementById('snow-boost-pill').style.display = 'none';
-      riderY = getMountainY(155, canvas.height);
+      document.getElementById('snow-boost-pill').style.display = snowBigJumps ? 'inline-block' : 'none';
+      document.getElementById('house-dist-pill').textContent = `🏠 ${Math.min(100, Math.round((snowScroll / HOUSE_DIST) * 100))}%`;
+      riderY = getMountainY(snowScroll + 155, canvas.height);
       riderVY = 0;
       riderOnGround = true;
       snowObstacles = [];
       snowGoodies = [];
       snowParticles = [];
 
-      // Once-per-ride boost checkpoints matched strictly to activePlayer!
+      // ONE boost checkpoint per ride (Isla: Cough only; Luca: Dinner only)!
+      const boostDone = resuming && (!!savedState.snowBoostDone || snowScroll >= 2400);
       if (activePlayer === 'isla') {
-        snowBoostQueue = [{ at: 2050, kind: 'share', done: false }, { at: 4200, kind: 'cough', done: false }];
+        snowBoostQueue = [{ at: 2400, kind: 'cough', done: boostDone }];
       } else if (activePlayer === 'luca') {
-        snowBoostQueue = [{ at: 2600, kind: 'dinner', done: false }];
+        snowBoostQueue = [{ at: 2400, kind: 'dinner', done: boostDone }];
       } else {
-        snowBoostQueue = [{ at: 2600, kind: 'pop', done: false }];
+        snowBoostQueue = [{ at: 2400, kind: 'pop', done: boostDone }];
       }
 
       const pool = activePlayer === 'luca'
         ? [{ emo: '🥑', es: '¡Aguacate!', en: 'Avocado!', st: 'aguacate' }, { emo: '🦖', es: '¡Dinosaurio!', en: 'Dino!', st: 'dino' }, { emo: '🛠️', es: '¡Herramientas!', en: 'Tools!', st: 'herramientas' }]
         : [{ emo: '🦄', es: '¡Unicornio!', en: 'Unicorn!', st: 'unicornio' }, { emo: '👑', es: '¡Princesa!', en: 'Princess!', st: 'hola' }, { emo: '🌟', es: '¡Estrella!', en: 'Star!', st: 'luces' }];
 
-      for (let wx = 780; wx < HOUSE_DIST - 450; wx += 840) {
-        const type = (wx % 1680 === 0) ? 'ramp' : (wx > 2500 && wx < 3500 ? 'rosie' : 'rock');
+      const startObsX = Math.max(780, snowScroll + 560);
+      for (let wx = startObsX; wx < HOUSE_DIST - 450; wx += 840) {
+        const type = (Math.round(wx / 840) % 2 === 0) ? 'ramp' : (wx > 2200 && wx < 3200 ? 'rosie' : 'rock');
         snowObstacles.push({ wx, type, passed: false });
         const g = pool[Math.floor(Math.random() * pool.length)];
         snowGoodies.push({ wx: wx + 10, alt: type === 'ramp' ? 125 : 92, bob: Math.random() * 6.28, ...g });
       }
+      saveCurrentPlayerProgress();
 
       const skyStars = Array.from({ length: 24 }, (_, idx) => ({
         rx: (idx * 0.137 + 0.05) % 0.94,
@@ -1926,7 +2110,8 @@
           snowScroll += (snowBigJumps ? 3.8 : snowSpeed);
           riderSquash *= 0.84;
           const pct = Math.min(100, Math.round((snowScroll / HOUSE_DIST) * 100));
-          document.getElementById('house-dist-pill').textContent = `🏠 House: ${pct}%`;
+          document.getElementById('house-dist-pill').textContent = `🏠 ${pct}%`;
+          if (snowTick % 60 === 0) saveCurrentPlayerProgress();
 
           // Continuous snow spray while carving on the slope
           if (riderOnGround && snowTick % 3 === 0) {
@@ -2181,49 +2366,60 @@
     // CHAPTER 2: INSIDE THE COZY HOUSE (FRESH UNICORN/BARBIE vs NERF/4WD!)
     // =========================================================================
     let houseStep = 0;
-    function enterHouseChapter() {
+    function enterHouseChapter(savedStep = 0) {
       stopChapterLoops();
       document.getElementById('mountain-boost-modal').classList.remove('open');
       SFX.sparkle();
-      houseStep = 0;
+      houseStep = (typeof savedStep === 'number' && savedStep >= 0 && savedStep <= 3) ? savedStep : 0;
       showScreen('house');
       renderHouseChapter();
     }
 
+    function setHouseFooterButton(label, onClick, pulsing = false) {
+      const footer = document.getElementById('house-footer-bar');
+      if (!footer) return;
+      footer.innerHTML = '';
+      if (!label) return;
+      const btn = document.createElement('button');
+      btn.id = 'btn-house-next';
+      btn.className = 'big-cta' + (pulsing ? ' cta-pulse' : '');
+      btn.textContent = label;
+      btn.onclick = onClick;
+      footer.appendChild(btn);
+    }
+
     function renderLottieNurseryStep(card) {
       if (houseQuietTimer) { clearInterval(houseQuietTimer); houseQuietTimer = null; }
+
+      // STEP 1: BABY LOTTIE SLEEPING — ONE GENTLE BUTTON ONLY!
       if (houseStep === 1) {
         let quietPct = 0;
-        let noiseCooldown = 0;
+        setHouseFooterButton(null);
         saySpanish('¡Shhh! Lottie duerme', 'Be quiet for Baby Lottie!', true, true);
         card.innerHTML = `
           <h2>😴 Shhh! Baby Lottie is Sleeping!</h2>
-          <p id="lottie-sleep-msg">Tap <b>Shhh</b> gently — don't wake Baby Lottie!</p>
+          <p id="lottie-sleep-msg">Tap <b>Shhh</b> gently to help Baby Lottie nap!</p>
           <div class="treat-stage-row">
             <div class="lottie-sleep-wrap" id="h-lottie-sleep">
               <div class="zzz-float">Z z z 💤</div>
               <img src="${ASSETS.lottie_sleep}" alt="Sleeping Baby Lottie" />
-              <span class="name-tag" id="h-lottie-sleep-tag">😴 Sleeping... 0%</span>
+              <span class="name-tag" id="h-lottie-sleep-tag">😴 0%</span>
             </div>
-            <div style="display:flex; flex-direction:column; gap:10px; align-items:center;">
+            <div style="display:flex; flex-direction:column; gap:12px; align-items:center;">
               <div class="quiet-meter-track"><div id="quiet-meter-fill" class="quiet-meter-fill"></div></div>
-              <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-                <button id="btn-shhh-pat" class="nursery-btn cta-pulse">🤫 Shhh... Gentle Pat</button>
-                <button id="btn-noisy-toy" class="nursery-btn noisy" style="font-size:13px; opacity:0.9;">🚫🥁 Loud Drum</button>
-              </div>
+              <button id="btn-shhh-pat" class="nursery-btn cta-pulse" style="padding:14px 28px; font-size:20px;">🤫 Shhh...</button>
             </div>
           </div>`;
 
         const fillEl = document.getElementById('quiet-meter-fill');
         const tagEl = document.getElementById('h-lottie-sleep-tag');
-        const msgEl = document.getElementById('lottie-sleep-msg');
         let finished = false;
 
         function bumpQuiet(amount) {
           if (finished || currentScreen !== 'house' || houseStep !== 1) return;
           quietPct = Math.min(100, quietPct + amount);
           fillEl.style.width = `${quietPct}%`;
-          tagEl.textContent = quietPct >= 100 ? '🌟 Sweet Dreams!' : `😴 Sleeping... ${quietPct}%`;
+          tagEl.textContent = quietPct >= 100 ? '🌟 Sweet Dreams!' : `😴 ${quietPct}%`;
           if (quietPct >= 100) {
             finished = true;
             clearInterval(houseQuietTimer);
@@ -2232,31 +2428,21 @@
             addStars(10, 'lottie');
             saySpanish('¡Qué tranquilo!', 'Quiet Bonus +10 ⭐!', true, true);
             const rect = fillEl.getBoundingClientRect();
-            spawnBurst(rect.left + rect.width / 2, rect.top, '😴 +10 ⭐ QUIET BONUS!');
+            spawnBurst(rect.left + rect.width / 2, rect.top, '😴 +10 ⭐!');
             spawnConfetti(rect.left + rect.width / 2, rect.top, 20);
             setTimeout(() => {
               if (currentScreen === 'house' && houseStep === 1) {
                 houseStep = 2;
                 renderHouseChapter();
               }
-            }, 1100);
+            }, 950);
           }
         }
 
         document.getElementById('btn-shhh-pat').onclick = (ev) => {
           SFX.pop();
           spawnBurst(ev.clientX, ev.clientY, '🤫 Zzz...');
-          bumpQuiet(24);
-        };
-        document.getElementById('btn-noisy-toy').onclick = (ev) => {
-          SFX.boing();
-          noiseCooldown = 5;
-          quietPct = Math.max(0, quietPct - 12);
-          fillEl.style.width = `${quietPct}%`;
-          tagEl.textContent = `😳 Shhh! Too loud! (${quietPct}%)`;
-          msgEl.textContent = '¡Shhh! Too loud — tap Shhh gently!';
-          saySpanish('¡Shhh! ¡Silencio!', 'Shhh! Stay quiet!');
-          spawnBurst(ev.clientX, ev.clientY, '🤫 Shhh!');
+          bumpQuiet(26);
         };
 
         houseQuietTimer = setInterval(() => {
@@ -2266,79 +2452,71 @@
             return;
           }
           if (document.getElementById('feed-rosie-modal').classList.contains('open') ||
-              document.getElementById('pass-ipad-modal').classList.contains('open')) return;
-          if (noiseCooldown > 0) {
-            noiseCooldown--;
-            return;
-          }
-          msgEl.textContent = 'Tap Shhh gently — don\'t wake Baby Lottie!';
+              document.getElementById('pass-ipad-modal').classList.contains('open') ||
+              document.getElementById('turn-settings-modal').classList.contains('open')) return;
           bumpQuiet(6);
-        }, 200);
+        }, 220);
         return true;
       }
 
+      // STEP 2: PLAY WITH BABY LOTTIE ONLY (MOUTH & TUMMY — ZERO CLUTTER!)
       if (houseStep === 2) {
         let moments = new Set();
         let bonusAwarded = false;
+        let nextShown = false;
         let smileResetTimer = null;
         let lastMouthAt = 0;
         let lastTummyAt = 0;
         let lottieDown = false;
 
+        setHouseFooterButton(null);
         saySpanish('¡Toca a Lottie!', 'Touch mouth & tickle tummy!', true, true);
         card.innerHTML = `
-          <h2>😊 Play with Baby Lottie &amp; Nan!</h2>
-          <p id="nan-story-line">Touch Lottie's <b>mouth</b> to smile, tickle her <b>tummy</b> to giggle, or cuddle Nan!</p>
-          <div class="treat-stage-row">
-            <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
-              <div class="treat-char-col" id="h-nan-col">
-                <img src="${ASSETS.nan}" alt="Nan" style="height:clamp(104px, 18vh, 146px);" />
-                <span class="name-tag">📖 Nan</span>
-              </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
-                <button id="btn-cuddle-nan" class="nursery-btn kid-bob" style="padding:8px 12px; font-size:13px;">🤗 Cuddle Nan!</button>
-                <button id="btn-story-nan" class="nursery-btn kid-bob" style="padding:8px 12px; font-size:13px;">📖 Story!</button>
-              </div>
-            </div>
-
+          <h2>😊 Make Baby Lottie Smile &amp; Giggle!</h2>
+          <p id="lottie-play-line">Touch her <b>mouth</b> 😊 and tickle her <b>tummy</b> 🤭!</p>
+          <div class="treat-stage-row" style="justify-content:center;">
             <div class="lottie-touch-stage" id="lottie-touch-stage">
-              <img id="h-lottie-face" src="${ASSETS.lottie_curious}" alt="Baby Lottie" draggable="false" />
+              <img id="h-lottie-face" src="${ASSETS.lottie_curious}" alt="Baby Lottie" draggable="false" style="height:clamp(164px, 28vh, 224px);" />
               <div id="lottie-zone-mouth" class="lottie-zone lottie-zone-mouth" title="Touch Lottie's mouth to smile"></div>
               <div id="lottie-zone-tummy" class="lottie-zone lottie-zone-tummy" title="Tickle Lottie's tummy to giggle"></div>
-              <span id="hint-mouth" class="lottie-hint-tag lottie-hint-mouth">👆 Mouth!</span>
-              <span id="hint-tummy" class="lottie-hint-tag lottie-hint-tummy">👆 Tummy!</span>
-              <span class="name-tag" id="h-lottie-smile-tag">🍼 Touch Mouth or Tummy!</span>
+              <span id="hint-mouth" class="lottie-hint-tag lottie-hint-mouth">👆 Mouth! 😊</span>
+              <span id="hint-tummy" class="lottie-hint-tag lottie-hint-tummy">👆 Tummy! 🤭</span>
+              <span class="name-tag" id="h-lottie-smile-tag">🍼 Baby Lottie</span>
             </div>
-          </div>
-          <div id="lottie-bonus-strip" class="lottie-bonus-strip">
-            🎉 +10 ⭐ Family Bonus! Keep playing or tap <b>Step Outside ▶</b> below!
           </div>`;
 
         const faceImg = document.getElementById('h-lottie-face');
         const touchStage = document.getElementById('lottie-touch-stage');
-        const storyText = document.getElementById('nan-story-line');
+        const lineEl = document.getElementById('lottie-play-line');
         const tagEl = document.getElementById('h-lottie-smile-tag');
-        const bonusStrip = document.getElementById('lottie-bonus-strip');
         const mouthZone = document.getElementById('lottie-zone-mouth');
         const tummyZone = document.getElementById('lottie-zone-tummy');
 
-        function recordMoment(key, pts, stId, x, y, burstText) {
+        function goToNanStep() {
+          SFX.pop();
+          houseStep = 3;
+          renderHouseChapter();
+        }
+
+        function recordTouch(key, x, y, burstText) {
           if (!moments.has(key)) {
             moments.add(key);
-            addStars(pts, stId);
-            spawnBurst(x, y, `${burstText} +${pts} ⭐`);
-            if (moments.size >= 3 && !bonusAwarded) {
-              bonusAwarded = true;
-              addStars(10, 'nan');
-              SFX.fanfare();
-              bonusStrip.classList.add('show');
-              spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 26);
-              const goOutBtn = document.getElementById('btn-go-outside');
-              if (goOutBtn) goOutBtn.classList.add('cta-pulse');
-              saySpanish('¡Abrazos y risas!', 'Family Bonus +10 ⭐!', true, true);
-            }
+            addStars(4, 'lottie');
+            spawnBurst(x, y, `${burstText} +4 ⭐`);
           } else {
             spawnBurst(x, y, burstText);
+          }
+          if (!nextShown) {
+            nextShown = true;
+            setHouseFooterButton('📖 Visit Nan! ▶', goToNanStep, false);
+          }
+          if (moments.size >= 2 && !bonusAwarded) {
+            bonusAwarded = true;
+            addStars(8, 'lottie');
+            SFX.fanfare();
+            spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 24);
+            setHouseFooterButton('📖 Visit Nan! ▶', goToNanStep, true);
+            saySpanish('¡Qué risa, Lottie!', 'Lottie Bonus +8 ⭐!', true, true);
           }
         }
 
@@ -2360,11 +2538,11 @@
           touchStage.classList.remove('bouncing'); void touchStage.offsetWidth; touchStage.classList.add('bouncing');
           mouthZone.classList.add('touched');
           SFX.sparkle();
-          document.getElementById('hint-mouth').style.opacity = '0.45';
-          tagEl.textContent = '😊 Big Smile, Lottie!';
-          storyText.textContent = 'Aw! Look at Baby Lottie\'s giant smile! 💖';
+          document.getElementById('hint-mouth').style.opacity = '0.4';
+          tagEl.textContent = '😊 Big Smile!';
+          lineEl.textContent = 'Look at Baby Lottie\'s giant smile! 💖';
           saySpanish('¡Qué sonrisa, Lottie!', 'Baby Lottie smiled! 😊');
-          recordMoment('mouth', 4, 'lottie', ev.clientX, ev.clientY, '😊💖');
+          recordTouch('mouth', ev.clientX, ev.clientY, '😊💖');
         }
 
         function triggerTummyGiggle(ev) {
@@ -2376,11 +2554,11 @@
           touchStage.classList.remove('tickling'); void touchStage.offsetWidth; touchStage.classList.add('tickling');
           tummyZone.classList.add('touched');
           SFX.tickleGiggle();
-          document.getElementById('hint-tummy').style.opacity = '0.45';
-          tagEl.textContent = '🤭 Hee-hee! Tummy Tickles!';
-          storyText.textContent = 'Baby Lottie is giggling! 🤭💕';
+          document.getElementById('hint-tummy').style.opacity = '0.4';
+          tagEl.textContent = '🤭 Hee-hee!';
+          lineEl.textContent = 'Tummy tickles make Lottie giggle! 🤭💕';
           saySpanish('¡Cosquillas, Lottie!', 'Tummy tickles! 🤭');
-          recordMoment('tummy', 4, 'lottie', ev.clientX, ev.clientY, '🤭💕');
+          recordTouch('tummy', ev.clientX, ev.clientY, '🤭💕');
         }
 
         mouthZone.addEventListener('pointerdown', (ev) => { lottieDown = true; triggerMouthSmile(ev); });
@@ -2388,41 +2566,62 @@
         mouthZone.addEventListener('pointermove', (ev) => { if (lottieDown) triggerMouthSmile(ev); });
         tummyZone.addEventListener('pointermove', (ev) => { if (lottieDown) triggerTummyGiggle(ev); });
         window.addEventListener('pointerup', () => { lottieDown = false; });
-
-        document.getElementById('btn-cuddle-nan').onclick = (ev) => {
-          const btn = ev.currentTarget;
-          btn.classList.remove('kid-bob');
-          btn.textContent = '🤗✅ Cuddle Nan!';
-          const nanCol = document.getElementById('h-nan-col');
-          nanCol.classList.remove('bouncing'); void nanCol.offsetWidth; nanCol.classList.add('bouncing');
-          SFX.sparkle();
-          storyText.textContent = 'Nan gives the warmest Christmas cuddle! 🤗💕';
-          saySpanish('¡Abrazo, Nan!', 'Warm cuddle from Nan! 🤗');
-          recordMoment('nan_cuddle', 4, 'nan', ev.clientX, ev.clientY, '🤗💕');
-        };
-
-        document.getElementById('btn-story-nan').onclick = (ev) => {
-          const btn = ev.currentTarget;
-          btn.classList.remove('kid-bob');
-          btn.textContent = '📖✅ Story!';
-          const nanCol = document.getElementById('h-nan-col');
-          nanCol.classList.remove('bouncing'); void nanCol.offsetWidth; nanCol.classList.add('bouncing');
-          SFX.giggle();
-          faceImg.src = ASSETS.lottie_smile;
-          scheduleCalmFace();
-          storyText.textContent = 'Nan reads: "Once upon a snowy night in Santiago..." 📖✨';
-          saySpanish('¡Un cuento con Nan!', 'Storytime with Nan! 📖');
-          recordMoment('nan_story', 4, 'nan', ev.clientX, ev.clientY, '📖✨');
-        };
-
         return true;
       }
+
+      // STEP 3: COZY CUDDLE & STORY WITH NAN — ONE JOYFUL TAP, THEN DRIVE!
+      if (houseStep === 3) {
+        let cuddled = false;
+        setHouseFooterButton(null);
+        saySpanish('¡Un abrazo, Nan!', 'Tap Nan for a story & cuddle!', true, true);
+        const carIcon = activePlayer === 'isla' ? '💖🚗' : '🦖🚗';
+        card.innerHTML = `
+          <h2>📖 Cozy Cuddle with Nan!</h2>
+          <p id="nan-only-msg">Tap Nan for a warm cuddle &amp; Christmas story!</p>
+          <div class="treat-stage-row" style="justify-content:center;">
+            <div class="nan-tap-stage" id="h-nan-stage">
+              <img src="${ASSETS.nan}" alt="Nan" />
+              <span class="name-tag" id="h-nan-tag">👆 Tap Nan! 🤗📖</span>
+            </div>
+          </div>`;
+
+        const nanStage = document.getElementById('h-nan-stage');
+        const msgEl = document.getElementById('nan-only-msg');
+        const tagEl = document.getElementById('h-nan-tag');
+
+        function doNanCuddle(ev) {
+          nanStage.classList.remove('bouncing');
+          void nanStage.offsetWidth;
+          nanStage.classList.add('bouncing');
+          const cx = ev ? ev.clientX : window.innerWidth / 2;
+          const cy = ev ? ev.clientY : window.innerHeight / 2;
+          if (!cuddled) {
+            cuddled = true;
+            addStars(10, 'nan');
+            SFX.fanfare();
+            spawnBurst(cx, cy, '🤗📖 +10 ⭐!');
+            spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 24);
+            tagEl.textContent = '💕 Warmest Cuddle & Story!';
+            msgEl.textContent = 'Nan reads: "Merry Christmas in Santiago!" Now let\'s drive!';
+            saySpanish('¡Te quiero mucho!', 'Time to drive to Santiago! 🚗', true, true);
+            setHouseFooterButton(`${carIcon} Drive to Santiago! ▶`, () => goOutsideToPlaza(), true);
+          } else {
+            SFX.sparkle();
+            spawnBurst(cx, cy, '🤗💕');
+          }
+        }
+
+        nanStage.onclick = doNanCuddle;
+        setHouseFooterButton('🤗 Cuddle Nan!', doNanCuddle, true);
+        return true;
+      }
+
       return false;
     }
 
     function renderHouseChapter() {
       if (houseQuietTimer) { clearInterval(houseQuietTimer); houseQuietTimer = null; }
-      document.getElementById('house-fish-count').textContent = fishSkinsFed;
+      saveCurrentPlayerProgress();
       const card = document.getElementById('house-card');
       card.classList.remove('step-anim');
       void card.offsetWidth;
@@ -2430,154 +2629,131 @@
       const whoLabel = TURN_PLAYERS[activePlayer].label;
       document.getElementById('house-header-title').textContent = `🏠 Inside the House — ${whoLabel}`;
 
-      if (houseStep === 1 || houseStep === 2) {
+      if (houseStep >= 1 && houseStep <= 3) {
         if (renderLottieNurseryStep(card)) return;
       }
 
+      // STEP 0: KID'S OWN ROOM (3 QUICK TAPS -> AUTO-ADVANCES!)
+      setHouseFooterButton(null);
       if (activePlayer === 'isla') {
-        if (houseStep === 0) {
-          let decos = 0;
-          saySpanish('¡Unicornio y Navidad, Isla!', 'Tap 4 tree decorations!', true, true);
-          card.innerHTML = `
-            <h2>🦄 Isla's Unicorn Tree!</h2>
-            <p>Tap all 4 sparkly decorations!</p>
-            <div class="treat-stage-row">
-              <div class="treat-char-col" id="h-uni-col"><img src="${ASSETS.unicorn}" alt="Princess Unicorn" /><span class="name-tag" id="h-uni-tag">🦄 Tree (0/4)</span></div>
-              <div class="tappable-items-wrap" id="h-deco-box"></div>
-              <div class="treat-char-col"><img src="${ASSETS.isla}" alt="Isla" /><span class="name-tag">👑 Isla</span></div>
-            </div>`;
-          const box = document.getElementById('h-deco-box');
-          [['🌟', '¡Estrella!'], ['👑', '¡Corona!'], ['🎀', '¡Lazo Rosa!'], ['🦄', '¡Unicornio!']].forEach(([emo, es]) => {
-            const b = document.createElement('button');
-            b.className = 'tap-food-btn kid-bob';
-            b.style.background = 'linear-gradient(180deg, #f48fb1, #d81b60)';
-            b.textContent = emo;
-            b.onclick = (ev) => {
-              if (b.classList.contains('done')) return;
-              b.classList.add('done');
-              b.classList.remove('kid-bob');
-              decos++;
-              SFX.sparkle();
-              saySpanish(es, 'Pretty decoration! ✨');
-              const uCol = document.getElementById('h-uni-col');
-              uCol.classList.remove('bouncing'); void uCol.offsetWidth; uCol.classList.add('bouncing');
-              document.getElementById('h-uni-tag').textContent = `🎄 Shining! (${decos}/4)`;
-              spawnBurst(ev.clientX, ev.clientY, `${emo} +3 ⭐`);
-              addStars(3, 'unicornio');
-              if (decos >= 4) {
-                SFX.fanfare();
-                spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 18);
-                setTimeout(() => { houseStep = 1; renderHouseChapter(); }, 750);
-              }
-            };
-            box.appendChild(b);
-          });
-        } else {
-          const goOutBtn = document.getElementById('btn-go-outside');
-          if (goOutBtn) goOutBtn.classList.add('cta-pulse');
-          card.innerHTML = `
-            <div style="font-size:48px;">🦄📖😊</div>
-            <h2>¡Muy Bien, Isla!</h2>
-            <p>Tap <b>Step Outside ▶</b> below to drive your pink Barbie Car!</p>`;
-        }
+        let shared = 0;
+        saySpanish('¡Vamos a compartir, Isla!', 'Share 3 gifts with Luca!', true, true);
+        card.innerHTML = `
+          <h2>🦄 Share with Luca &amp; Light the Tree!</h2>
+          <p>Tap all 3 sparkly gifts to share with Luca!</p>
+          <div class="treat-stage-row">
+            <div class="treat-char-col" id="h-uni-col"><img src="${ASSETS.unicorn}" alt="Princess Unicorn" /><span class="name-tag" id="h-uni-tag">🦄 Tree (0/3)</span></div>
+            <div class="tappable-items-wrap" id="h-deco-box" style="grid-template-columns:repeat(3, 76px);"></div>
+            <div class="treat-char-col" id="h-luca-col"><img src="${ASSETS.luca}" alt="Luca" /><span class="name-tag" id="h-luca-tag">🦖 Luca</span></div>
+          </div>`;
+        const box = document.getElementById('h-deco-box');
+        [['🦄', '¡Unicornio!'], ['🌟', '¡Estrella!'], ['🍪', '¡Galleta!']].forEach(([emo, es]) => {
+          const b = document.createElement('button');
+          b.className = 'tap-food-btn kid-bob';
+          b.style.background = 'linear-gradient(180deg, #f48fb1, #d81b60)';
+          b.textContent = emo;
+          b.onclick = (ev) => {
+            if (b.classList.contains('done')) return;
+            b.classList.add('done');
+            b.classList.remove('kid-bob');
+            shared++;
+            SFX.sparkle();
+            saySpanish(es, 'Sharing with Luca! 💖');
+            const uCol = document.getElementById('h-uni-col');
+            const lCol = document.getElementById('h-luca-col');
+            uCol.classList.remove('bouncing'); void uCol.offsetWidth; uCol.classList.add('bouncing');
+            lCol.classList.remove('bouncing'); void lCol.offsetWidth; lCol.classList.add('bouncing');
+            document.getElementById('h-uni-tag').textContent = `🎄 (${shared}/3)`;
+            document.getElementById('h-luca-tag').textContent = `💖 ¡Gracias!`;
+            spawnBurst(ev.clientX, ev.clientY, `${emo} ➡️ 💖`);
+            addStars(3, shared === 1 ? 'compartir' : 'unicornio');
+            if (shared >= 3) {
+              SFX.fanfare();
+              spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 20);
+              setTimeout(() => { if (currentScreen === 'house') { houseStep = 1; renderHouseChapter(); } }, 750);
+            }
+          };
+          box.appendChild(b);
+        });
       } else if (activePlayer === 'luca') {
-        if (houseStep === 0) {
-          let hits = 0;
-          saySpanish('¡Diana de Luca!', 'Tap all 4 targets, Luca!', true, true);
-          card.innerHTML = `
-            <h2>🎯 Luca's Foam-Dart Targets!</h2>
-            <p>Tap all 4 targets on the shelf!</p>
-            <div class="treat-stage-row">
-              <div class="treat-char-col" id="h-luca-shooter"><img src="${ASSETS.luca}" alt="Luca" /><span class="name-tag" id="h-nerf-tag">🎯 Targets (0/4)</span></div>
-              <div class="nerf-shelf-row" id="h-nerf-row"></div>
-            </div>`;
-          const row = document.getElementById('h-nerf-row');
-          [['🦖', '¡Dinosaurio!'], ['🛠️', '¡Herramientas!'], ['🥑', '¡Aguacate!'], ['🌟', '¡Estrella!']].forEach(([emo, es]) => {
-            const b = document.createElement('button');
-            b.className = 'shelf-target-btn kid-bob';
-            b.textContent = emo;
-            b.onclick = (ev) => {
-              if (b.classList.contains('hit')) return;
-              b.classList.add('hit');
-              b.classList.remove('kid-bob');
-              hits++;
-              SFX.thwip();
-              addStars(3, 'dino');
-              saySpanish(es, 'Bullseye! 🎯');
-              document.getElementById('h-nerf-tag').textContent = `🎯 Blasted! (${hits}/4)`;
-              spawnBurst(ev.clientX, ev.clientY, `🎯 +3 ⭐`);
-              if (hits >= 4) {
-                SFX.fanfare();
-                spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 18);
-                setTimeout(() => { houseStep = 1; renderHouseChapter(); }, 750);
-              }
-            };
-            row.appendChild(b);
-          });
-        } else {
-          const goOutBtn = document.getElementById('btn-go-outside');
-          if (goOutBtn) goOutBtn.classList.add('cta-pulse');
-          card.innerHTML = `
-            <div style="font-size:48px;">🦖📖😊</div>
-            <h2>¡Campeón, Luca!</h2>
-            <p>Tap <b>Step Outside ▶</b> below to drive your 4WD Dino Truck!</p>`;
-        }
+        let hits = 0;
+        saySpanish('¡Diana de Luca!', 'Tap all 3 targets, Luca!', true, true);
+        card.innerHTML = `
+          <h2>🎯 Luca's Foam-Dart Targets!</h2>
+          <p>Tap all 3 targets on the shelf!</p>
+          <div class="treat-stage-row">
+            <div class="treat-char-col" id="h-luca-shooter"><img src="${ASSETS.luca}" alt="Luca" /><span class="name-tag" id="h-nerf-tag">🎯 (0/3)</span></div>
+            <div class="nerf-shelf-row" id="h-nerf-row"></div>
+          </div>`;
+        const row = document.getElementById('h-nerf-row');
+        [['🦖', '¡Dinosaurio!'], ['🥑', '¡Aguacate!'], ['🛠️', '¡Herramientas!']].forEach(([emo, es]) => {
+          const b = document.createElement('button');
+          b.className = 'shelf-target-btn kid-bob';
+          b.textContent = emo;
+          b.onclick = (ev) => {
+            if (b.classList.contains('hit')) return;
+            b.classList.add('hit');
+            b.classList.remove('kid-bob');
+            hits++;
+            SFX.thwip();
+            addStars(3, 'dino');
+            saySpanish(es, 'Bullseye! 🎯');
+            document.getElementById('h-nerf-tag').textContent = `🎯 (${hits}/3)`;
+            spawnBurst(ev.clientX, ev.clientY, `🎯 +3 ⭐`);
+            if (hits >= 3) {
+              SFX.fanfare();
+              spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 20);
+              setTimeout(() => { if (currentScreen === 'house') { houseStep = 1; renderHouseChapter(); } }, 750);
+            }
+          };
+          row.appendChild(b);
+        });
       } else {
-        if (houseStep === 0) {
-          let packed = 0;
-          saySpanish('¡Regalos de Navidad, Pop!', 'Tap 3 Christmas gifts!', true, true);
-          card.innerHTML = `
-            <h2>🎁 Pop's Christmas Workshop!</h2>
-            <p>Tap 3 surprises to pack!</p>
-            <div class="treat-stage-row">
-              <div class="treat-char-col"><img src="${ASSETS.pop}" alt="Pop" /><span class="name-tag">😎 Pop</span></div>
-              <div class="tappable-items-wrap" id="h-pop-box"></div>
-              <div class="treat-char-col"><img src="${ASSETS.rosie}" alt="Rosie" /><span class="name-tag" id="h-pop-tag">🐱 Rosie</span></div>
-            </div>`;
-          const box = document.getElementById('h-pop-box');
-          [['🎁', '¡Regalo!'], ['🛠️', '¡Herramientas!'], ['🦄', '¡Unicornio!'], ['🐟', '¡Pescado!']].forEach(([emo, es]) => {
-            const b = document.createElement('button');
-            b.className = 'tap-food-btn kid-bob';
-            b.textContent = emo;
-            b.onclick = (ev) => {
-              if (b.classList.contains('done')) return;
-              b.classList.add('done');
-              b.classList.remove('kid-bob');
-              packed++;
-              SFX.sparkle();
-              saySpanish(es, 'Packed! 🎁');
-              spawnBurst(ev.clientX, ev.clientY, `${emo} +3 ⭐`);
-              addStars(3, 'hola');
-              if (packed >= 3) {
-                SFX.fanfare();
-                spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 18);
-                setTimeout(() => { houseStep = 1; renderHouseChapter(); }, 700);
-              }
-            };
-            box.appendChild(b);
-          });
-        } else {
-          const goOutBtn = document.getElementById('btn-go-outside');
-          if (goOutBtn) goOutBtn.classList.add('cta-pulse');
-          card.innerHTML = `
-            <div style="font-size:48px;">😎😊🎄</div>
-            <h2>Pop's Ready for Santiago!</h2>
-            <p>Tap <b>Step Outside ▶</b> below!</p>`;
-        }
+        let packed = 0;
+        saySpanish('¡Regalos de Navidad, Pop!', 'Tap 3 Christmas gifts!', true, true);
+        card.innerHTML = `
+          <h2>🎁 Pop's Christmas Gifts!</h2>
+          <p>Tap all 3 gifts!</p>
+          <div class="treat-stage-row">
+            <div class="treat-char-col"><img src="${ASSETS.pop}" alt="Pop" /><span class="name-tag">😎 Pop</span></div>
+            <div class="tappable-items-wrap" id="h-pop-box" style="grid-template-columns:repeat(3, 76px);"></div>
+          </div>`;
+        const box = document.getElementById('h-pop-box');
+        [['🎁', '¡Regalo!'], ['🦄', '¡Unicornio!'], ['🦖', '¡Dinosaurio!']].forEach(([emo, es]) => {
+          const b = document.createElement('button');
+          b.className = 'tap-food-btn kid-bob';
+          b.textContent = emo;
+          b.onclick = (ev) => {
+            if (b.classList.contains('done')) return;
+            b.classList.add('done');
+            b.classList.remove('kid-bob');
+            packed++;
+            SFX.sparkle();
+            saySpanish(es, 'Packed! 🎁');
+            spawnBurst(ev.clientX, ev.clientY, `${emo} +3 ⭐`);
+            addStars(3, 'hola');
+            if (packed >= 3) {
+              SFX.fanfare();
+              spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 20);
+              setTimeout(() => { if (currentScreen === 'house') { houseStep = 1; renderHouseChapter(); } }, 700);
+            }
+          };
+          box.appendChild(b);
+        });
       }
     }
 
     // =========================================================================
     // CHAPTER 3: TOP-DOWN SANTIAGO ROAD MAP & FAVORITE THINGS BUCKET
     // =========================================================================
-    const BUCKET_GOAL = 8;
-    const ROAD_GOAL = 5200;
+    const BUCKET_GOAL = 6;
+    const ROAD_GOAL = 5000;
     const ROAD_ARCHES = [
-      { dist: 900, es: '¡Estrella de Santiago!', en: 'Christmas Star Arch lit!', c: '#ffd54f' },
-      { dist: 1850, es: '¡Luces de Navidad!', en: 'Green & Gold Arch lit!', c: '#69f0ae' },
-      { dist: 2800, es: '¡Árbol de Santiago!', en: 'Cathedral Arch lit!', c: '#4fc3f7' },
-      { dist: 3750, es: '¡Feliz Navidad!', en: 'Pink Sparkle Arch lit!', c: '#ff80ab' },
-      { dist: 4650, es: '¡Plaza del Obradoiro!', en: 'Grand Cathedral Arch lit!', c: '#ffe082' }
+      { dist: 860, es: '¡Estrella de Santiago!', en: 'Christmas Star Arch lit!', c: '#ffd54f' },
+      { dist: 1760, es: '¡Luces de Navidad!', en: 'Green & Gold Arch lit!', c: '#69f0ae' },
+      { dist: 2660, es: '¡Árbol de Santiago!', en: 'Cathedral Arch lit!', c: '#4fc3f7' },
+      { dist: 3560, es: '¡Feliz Navidad!', en: 'Pink Sparkle Arch lit!', c: '#ff80ab' },
+      { dist: 4460, es: '¡Plaza del Obradoiro!', en: 'Grand Cathedral Arch lit!', c: '#ffe082' }
     ];
 
     let roadWon = false;
@@ -2680,7 +2856,7 @@
       });
     }
 
-    function goOutsideToPlaza() {
+    function goOutsideToPlaza(savedState = null) {
       stopChapterLoops();
       SFX.pop();
       showScreen('plaza');
@@ -2695,22 +2871,31 @@
       fitRoad();
       window.addEventListener('resize', fitRoad);
 
+      const resuming = savedState && savedState.screen === 'plaza' && (savedState.roadDist > 80 || (savedState.roadBucket && savedState.roadBucket.length > 0));
       roadWon = false;
-      roadDist = 0;
-      roadCarNormX = 0;
+      roadDist = resuming ? Math.min(savedState.roadDist, ROAD_GOAL - 650) : 0;
+      roadCarNormX = resuming ? (savedState.roadCarNormX || 0) : 0;
       roadTargetNormX = null;
       roadCarTilt = 0;
       roadSteerHold = 0;
       roadKeyDir = 0;
       roadSplashTimer = 0;
       roadHasSteered = false;
-      roadBucket = [];
+      roadBucket = resuming && Array.isArray(savedState.roadBucket) ? savedState.roadBucket.slice(0, BUCKET_GOAL) : [];
       roadArchesLit = 0;
+      ROAD_ARCHES.forEach(a => {
+        if (resuming && roadDist >= a.dist - 30) {
+          a.lit = true;
+          roadArchesLit++;
+        } else {
+          a.lit = false;
+        }
+      });
       roadObjects = [];
       roadParticles = [];
       roadRings = [];
-      roadNextSpawnDist = 260;
-      ROAD_ARCHES.forEach(a => { a.lit = false; });
+      roadNextSpawnDist = roadDist + 240;
+      saveCurrentPlayerProgress();
 
       ['btn-steer-left', 'btn-steer-right'].forEach(id => {
         const b = document.getElementById(id);
@@ -2771,7 +2956,7 @@
         }
 
         // Spawn a clearly marked rain puddle in a different lane so kids always have a clear path!
-        const rainChance = roadDist < 420 ? 0.45 : 0.78;
+        const rainChance = roadDist < 420 ? 0.45 : 0.75;
         if (Math.random() < rainChance) {
           const otherLanes = laneOptions.filter(l => l !== goodLane);
           const rainLane = otherLanes[Math.floor(Math.random() * otherLanes.length)];
@@ -2789,6 +2974,9 @@
         if (roadWon) return;
         roadWon = true;
         stopChapterLoops();
+        // Finished the full journey! Reset this kid back to Snowboarding for their next adventure!
+        resetPlayerProgress(activePlayer);
+        updateStartButtonLabel();
         SFX.fanfare();
         spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 34);
         saySpanish('¡Feliz Navidad, Santiago!', 'You reached the Cathedral! ⛪', true, true);
@@ -2798,6 +2986,8 @@
           document.getElementById('modal-msg').textContent = `${TURN_PLAYERS[activePlayer].label} filled the Bucket (${BUCKET_GOAL}/${BUCKET_GOAL}) & lit all ${ROAD_ARCHES.length} arches! Pop, Nan, Baby Lottie & Rosie are cheering!`;
           document.getElementById('sticker-book-container').style.display = 'none';
           document.getElementById('btn-play-again').style.display = 'inline-block';
+          const closeBtn = document.getElementById('btn-modal-close');
+          if (closeBtn) closeBtn.style.display = 'none';
           document.getElementById('win-modal').classList.add('open');
         }, 650);
       }
@@ -2816,6 +3006,7 @@
 
         if (!paused && !roadWon) {
           tick++;
+          if (tick % 60 === 0) saveCurrentPlayerProgress();
           // Steering physics
           const manualDir = roadKeyDir !== 0 ? roadKeyDir : roadSteerHold;
           if (manualDir !== 0) {
@@ -2979,6 +3170,10 @@
           if (SPRITE_IMGS.pop && SPRITE_IMGS.pop.complete) {
             const ph = 54, pw = (SPRITE_IMGS.pop.naturalWidth / Math.max(1, SPRITE_IMGS.pop.naturalHeight)) * ph;
             ctx.drawImage(SPRITE_IMGS.pop, fcx - roadHalf - 34, finishY - 42, pw, ph);
+          }
+          if (SPRITE_IMGS.rosie && SPRITE_IMGS.rosie.complete) {
+            const rh = 34, rw = (SPRITE_IMGS.rosie.naturalWidth / Math.max(1, SPRITE_IMGS.rosie.naturalHeight)) * rh;
+            ctx.drawImage(SPRITE_IMGS.rosie, fcx - roadHalf - 62, finishY - 22, rw, rh);
           }
           if (SPRITE_IMGS.nan && SPRITE_IMGS.nan.complete) {
             const nh = 52, nw = (SPRITE_IMGS.nan.naturalWidth / Math.max(1, SPRITE_IMGS.nan.naturalHeight)) * nh;
@@ -3236,24 +3431,37 @@
       plazaAnimFrame = requestAnimationFrame(roadLoop);
     }
 
-    // FEED ROSIE 6 FISH SKINS FOR SPECIAL BONUS
+    // FEED ROSIE 6 FISH SKINS ONCE FOR SPECIAL GOLDEN BELL SHIELD
     let plateFedCount = 0;
     function openFeedRosieModal() {
       turnPaused = true;
       SFX.meow();
-      document.getElementById('modal-fish-count').textContent = fishSkinsFed;
-      document.getElementById('rosie-feed-tag').textContent = '🐱 ¡Miau! Feed 6 Fish Skins!';
-      refillFishSkins(true);
-      document.getElementById('feed-rosie-modal').classList.add('open');
-      saySpanish('¡Pescado para Rosie!', 'Feed Rosie 6 fish skins! 🐟', true, true);
-    }
-    function refillFishSkins(silent = false) {
-      if (!silent) SFX.pop();
+      const grid = document.getElementById('fish-skins-grid');
+      const bonusBanner = document.getElementById('rosie-bonus-banner');
+      const doneRow = document.getElementById('rosie-done-row');
+      const sub = document.getElementById('rosie-modal-sub');
+      const tag = document.getElementById('rosie-feed-tag');
+
+      if (rosieShield) {
+        document.getElementById('plate-fish-count').textContent = '6';
+        grid.innerHTML = '<div style="grid-column:1/-1; font-size:42px; padding:12px;">😻🔔✨</div>';
+        sub.textContent = 'Rosie is full & happy!';
+        tag.textContent = '😻 ¡Gracias!';
+        bonusBanner.classList.add('show');
+        doneRow.style.display = 'flex';
+        document.getElementById('feed-rosie-modal').classList.add('open');
+        saySpanish('¡Gatita feliz!', 'Rosie\'s Bell Shield is ON! 🔔', true, true);
+        return;
+      }
+
       plateFedCount = 0;
       document.getElementById('plate-fish-count').textContent = '0';
-      document.getElementById('rosie-bonus-banner').classList.remove('show');
-      const grid = document.getElementById('fish-skins-grid');
+      sub.textContent = 'Tap all 6 fish skins for Rosie\'s Bell Shield!';
+      tag.textContent = '🐱 ¡Miau! (0/6)';
+      bonusBanner.classList.remove('show');
+      doneRow.style.display = 'none';
       grid.innerHTML = '';
+
       for (let i = 0; i < 6; i++) {
         const btn = document.createElement('button');
         btn.className = 'tap-food-btn kid-bob';
@@ -3266,10 +3474,6 @@
           plateFedCount++;
           fishSkinsFed++;
           document.getElementById('plate-fish-count').textContent = plateFedCount;
-          document.getElementById('fish-skin-count').textContent = fishSkinsFed;
-          document.getElementById('modal-fish-count').textContent = fishSkinsFed;
-          const hf = document.getElementById('house-fish-count');
-          if (hf) hf.textContent = fishSkinsFed;
           try { localStorage.setItem('santiago_fish_skins', String(fishSkinsFed)); } catch (e) {}
           SFX.crunch();
           setTimeout(() => SFX.meow(), 100);
@@ -3279,23 +3483,31 @@
 
           if (plateFedCount >= 6) {
             rosieShield = true;
+            updateRosieHud();
             syncPlazaCar();
             addStars(12, 'rosie');
             SFX.fanfare();
-            document.getElementById('rosie-feed-tag').textContent = '😻 ¡Seis Pescados! BONUS!';
-            document.getElementById('rosie-bonus-banner').classList.add('show');
+            sub.textContent = 'Rosie is full & happy!';
+            tag.textContent = '😻 ¡Seis Pescados!';
+            grid.innerHTML = '<div style="grid-column:1/-1; font-size:44px; padding:12px;">😻🔔✨</div>';
+            bonusBanner.classList.add('show');
+            doneRow.style.display = 'flex';
             spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 26);
             saySpanish('¡Seis pescados para Rosie!', 'Bonus +12 ⭐ & Bell Shield!', true, true);
             spawnBurst(ev.clientX, ev.clientY, '🌟 +12 ⭐ ROSIE BONUS!');
           } else {
-            document.getElementById('rosie-feed-tag').textContent = `😻 ¡Ñam! (${plateFedCount}/6)`;
-            saySpanish('¡Pescado para Rosie!', `Rosie ate ${plateFedCount}/6 fish skins!`);
+            tag.textContent = `😻 ¡Ñam! (${plateFedCount}/6)`;
+            saySpanish('¡Pescado para Rosie!', `Rosie ate ${plateFedCount}/6!`);
             spawnBurst(ev.clientX, ev.clientY, '🐟 +2 ⭐');
           }
         };
         grid.appendChild(btn);
       }
+
+      document.getElementById('feed-rosie-modal').classList.add('open');
+      saySpanish('¡Pescado para Rosie!', 'Feed Rosie 6 fish skins! 🐟', true, true);
     }
+
     function closeFeedRosieModal() {
       SFX.pop();
       document.getElementById('feed-rosie-modal').classList.remove('open');
@@ -3310,8 +3522,8 @@
     function openStickers() {
       SFX.pop();
       document.getElementById('modal-emoji').textContent = '🇪🇸⭐🎄';
-      document.getElementById('modal-title').textContent = 'Spanish Christmas Words!';
-      document.getElementById('modal-msg').textContent = `You have ${totalStars} Stars & ${unlockedStickers.size}/${STICKERS.length} words!`;
+      document.getElementById('modal-title').textContent = 'Spanish Words!';
+      document.getElementById('modal-msg').textContent = `⭐ ${totalStars} Stars · ${unlockedStickers.size}/${STICKERS.length} words`;
       const grid = document.getElementById('sticker-grid');
       grid.innerHTML = '';
       STICKERS.forEach(st => {
@@ -3325,6 +3537,8 @@
       });
       document.getElementById('sticker-book-container').style.display = 'block';
       document.getElementById('btn-play-again').style.display = 'none';
+      const closeBtn = document.getElementById('btn-modal-close');
+      if (closeBtn) closeBtn.style.display = 'inline-block';
       document.getElementById('win-modal').classList.add('open');
     }
     function closeModal() { document.getElementById('win-modal').classList.remove('open'); }
@@ -3332,9 +3546,10 @@
 
     // Boot
     document.getElementById('star-count').textContent = totalStars;
-    document.getElementById('fish-skin-count').textContent = fishSkinsFed;
     initAssets();
+    updateRosieHud();
     updateTurnPill();
+    updateStartButtonLabel();
   </script>
 </body>
 </html>
