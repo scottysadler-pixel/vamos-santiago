@@ -114,7 +114,7 @@
     /* Calm Readable Spanish Word Banner */
     .spanish-banner {
       position: absolute;
-      top: max(84px, calc(env(safe-area-inset-top) + 74px));
+      top: max(68px, calc(env(safe-area-inset-top) + 58px));
       left: 50%;
       transform: translateX(-50%) scale(0.9);
       opacity: 0;
@@ -123,19 +123,24 @@
       color: #1f2947;
       border: 3px solid #ffb300;
       border-radius: 999px;
-      padding: 5px 16px;
+      padding: 6px 18px;
       text-align: center;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
       pointer-events: none;
-      transition: transform 0.24s, opacity 0.24s;
-      max-width: min(76vw, 480px);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.26s ease;
+      max-width: min(86vw, 560px);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .spanish-banner.bottom-mode {
+      top: auto;
+      bottom: max(18px, calc(env(safe-area-inset-bottom) + 14px));
+      max-width: min(64vw, 480px);
+    }
     .spanish-banner.visible { transform: translateX(-50%) scale(1); opacity: 1; }
-    .spanish-banner .es-word { font-size: clamp(16px, 2.5vw, 21px); font-weight: 900; color: #c62828; }
-    .spanish-banner .en-word { font-size: clamp(12px, 1.9vw, 15px); font-weight: 700; color: #394867; margin-left: 8px; }
+    .spanish-banner .es-word { font-size: clamp(16px, 2.4vw, 21px); font-weight: 900; color: #c62828; }
+    .spanish-banner .en-word { font-size: clamp(12px, 1.8vw, 15px); font-weight: 700; color: #394867; margin-left: 8px; }
 
     /* SCREENS */
     .screen {
@@ -150,7 +155,11 @@
       padding: 4px 14px max(12px, env(safe-area-inset-bottom));
       overflow: hidden;
     }
-    .screen.active { display: flex; }
+    .screen.active { display: flex; animation: screenEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes screenEnter {
+      from { opacity: 0; transform: scale(0.985) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
 
     /* CHAPTER 0: WELCOME / CHARACTER PICKER */
     .title-header { text-align: center; pointer-events: none; }
@@ -638,31 +647,56 @@
     }
     .lottie-zone {
       position: absolute;
-      left: 8%;
-      right: 8%;
+      left: 10%;
+      right: 10%;
       cursor: pointer;
       border-radius: 50%;
       z-index: 12;
       touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .lottie-zone-mouth { top: 4%; height: 44%; }
-    .lottie-zone-tummy { top: 48%; height: 42%; }
+    .lottie-zone-mouth { top: 8%; height: 40%; }
+    .lottie-zone-tummy { top: 50%; height: 40%; }
+    .lottie-zone::after {
+      content: "";
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 3px dashed rgba(255, 224, 130, 0.85);
+      background: rgba(255, 224, 130, 0.14);
+      animation: touchRingPulse 1.5s ease-in-out infinite;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .lottie-zone-tummy::after {
+      border-color: rgba(128, 222, 234, 0.88);
+      background: rgba(128, 222, 234, 0.14);
+      animation-delay: 0.55s;
+    }
+    .lottie-zone.touched::after { opacity: 0.22; animation: none; }
+    @keyframes touchRingPulse {
+      0%, 100% { transform: scale(0.86); opacity: 0.55; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
     .lottie-hint-tag {
       position: absolute;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(17, 26, 56, 0.92);
-      border: 2px solid #ffd54f;
+      background: rgba(17, 26, 56, 0.94);
+      border: 2.5px solid #ffd54f;
       color: #fff8e1;
       white-space: nowrap;
       pointer-events: none;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.45);
-      animation: gentleWiggle 0.9s infinite alternate ease-in-out;
+      z-index: 15;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      animation: gentleWiggle 0.95s infinite alternate ease-in-out;
     }
-    .lottie-hint-mouth { top: 14%; right: -44%; }
-    .lottie-hint-tummy { top: 58%; left: -46%; border-color: #80deea; color: #e0f7fa; }
+    .lottie-hint-mouth { top: 14%; right: -16%; }
+    .lottie-hint-tummy { top: 58%; left: -16%; border-color: #80deea; color: #e0f7fa; }
     .lottie-bonus-strip {
       display: none;
       margin-top: 6px;
@@ -673,8 +707,49 @@
       color: #fff8e1;
       font-weight: 900;
       font-size: 13px;
+      animation: cardPopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .lottie-bonus-strip.show { display: block; }
+
+    @keyframes cardPopIn {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes ctaGlowPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 6px 18px rgba(255, 213, 79, 0.45); }
+      50% { transform: scale(1.06); box-shadow: 0 0 28px rgba(255, 213, 79, 0.95), 0 8px 22px rgba(0,0,0,0.45); }
+    }
+    @keyframes kidFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.04); }
+    }
+    @keyframes bucketBounce {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .cta-pulse { animation: ctaGlowPulse 1.15s ease-in-out infinite !important; }
+    .kid-bob { animation: kidFloat 1.9s ease-in-out infinite; }
+    .kid-bob:nth-child(2) { animation-delay: 0.22s; }
+    .kid-bob:nth-child(3) { animation-delay: 0.44s; }
+    .kid-bob:nth-child(4) { animation-delay: 0.66s; }
+    .kid-bob:nth-child(5) { animation-delay: 0.88s; }
+    .kid-bob:nth-child(6) { animation-delay: 1.1s; }
+    .bucket-pill.pop { animation: bucketBounce 0.34s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .house-activity-card.step-anim { animation: cardPopIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 75;
+      animation: confettiFall 1.35s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--cx), var(--cy)) rotate(var(--cr)) scale(0.7); opacity: 0; }
+    }
 
     /* CHAPTER 3: TOP-DOWN SANTIAGO ROAD MAP */
     #road-canvas {
@@ -866,6 +941,7 @@
       padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open .modal-card { animation: cardPopIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
     .modal-card {
       position: relative;
       background: linear-gradient(180deg, #1d2d5c, #131e3e);
@@ -943,7 +1019,7 @@
     <main id="screen-home" class="screen active">
       <div class="title-header">
         <h1>🎄 ¡Vamos, Santiago! 🇪🇸</h1>
-        <p>Tap Isla, Pop, Nan, Baby Lottie, Luca or Rosie — then ride down the mountain!</p>
+        <p>Tap anyone to say ¡Hola! — then tap Go!</p>
       </div>
 
       <div class="family-stage">
@@ -990,7 +1066,7 @@
           <button id="pick-player-isla" class="player-pick-btn selected" onclick="choosePlayer('isla')">👑 Isla</button>
           <button id="pick-player-luca" class="player-pick-btn" onclick="choosePlayer('luca')">🦖 Luca</button>
         </div>
-        <button id="btn-start-adventure" class="start-adventure-btn" onclick="startAdventure()">🏂 Start Christmas Adventure!</button>
+        <button id="btn-start-adventure" class="start-adventure-btn cta-pulse" onclick="startAdventure()">🏂 Let's Go! ▶</button>
       </div>
     </main>
 
@@ -1306,24 +1382,39 @@
 
     let bannerTimer = null;
     let lastSpokenAt = 0;
-    function saySpanish(es, en, speakAloud = false) {
-      document.getElementById('es-word').textContent = es;
-      document.getElementById('en-word').textContent = en;
-      const b = document.getElementById('spanish-banner');
-      b.classList.add('visible');
-      clearTimeout(bannerTimer);
-      bannerTimer = setTimeout(() => b.classList.remove('visible'), 4200);
-
+    let lastBannerAt = 0;
+    function stripEmojiForSpeech(str) {
+      return str
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '')
+        .replace(/[¡!]/g, '')
+        .replace(/\bIsla\b/gi, 'Aila')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+    function saySpanish(es, en, speakAloud = false, priority = false) {
       const now = Date.now();
-      if (speakAloud && soundOn && window.speechSynthesis && now - lastSpokenAt > 1200) {
+      if (priority || now - lastBannerAt >= 2200) {
+        lastBannerAt = now;
+        document.getElementById('es-word').textContent = es;
+        document.getElementById('en-word').textContent = en;
+        const b = document.getElementById('spanish-banner');
+        b.classList.add('visible');
+        clearTimeout(bannerTimer);
+        bannerTimer = setTimeout(() => b.classList.remove('visible'), 3600);
+      }
+
+      if (speakAloud && soundOn && window.speechSynthesis) {
+        const busy = window.speechSynthesis.speaking || (now - lastSpokenAt < 3400);
+        if (!priority && busy) return;
         lastSpokenAt = now;
         try {
-          window.speechSynthesis.cancel();
-          const spoken = es.replace(/[¡!]/g, '').replace(/\bIsla\b/gi, 'Aila');
+          if (priority) window.speechSynthesis.cancel();
+          const spoken = stripEmojiForSpeech(es);
+          if (!spoken) return;
           const u = new SpeechSynthesisUtterance(spoken);
           u.lang = 'es-ES';
-          u.rate = 0.9;
-          u.pitch = 1.06;
+          u.rate = 0.78;
+          u.pitch = 1.04;
           const voices = window.speechSynthesis.getVoices();
           const esVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es-es')) ||
                           voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es'));
@@ -1341,6 +1432,25 @@
       el.textContent = text;
       document.getElementById('game-app').appendChild(el);
       setTimeout(() => el.remove(), 880);
+    }
+
+    function spawnConfetti(x, y, count = 22) {
+      const app = document.getElementById('game-app');
+      const colors = ['#ffd54f', '#ff4081', '#69f0ae', '#4fc3f7', '#ff8a65', '#ce93d8'];
+      for (let i = 0; i < count; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.left = `${x}px`;
+        c.style.top = `${y}px`;
+        c.style.background = colors[i % colors.length];
+        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const dist = 65 + Math.random() * 145;
+        c.style.setProperty('--cx', `${Math.round(Math.cos(ang) * dist)}px`);
+        c.style.setProperty('--cy', `${Math.round(Math.sin(ang) * dist + 55)}px`);
+        c.style.setProperty('--cr', `${Math.round((Math.random() - 0.5) * 520)}deg`);
+        app.appendChild(c);
+        setTimeout(() => c.remove(), 1400);
+      }
     }
 
     // GENTLE BACKGROUND SNOW
@@ -1476,12 +1586,12 @@
 
     // HOME SCREEN
     const homeLines = {
-      pop: [['¡Hola! Soy Pop!', 'Ready for our Christmas ride?'], ['¡Feliz Navidad!', 'Merry Christmas in Santiago!']],
-      nan: [['¡Un cuento contigo! 📖', 'Let\'s read a Christmas story with Nan!'], ['¡Te quiero mucho! 🤗', 'Give Nan a warm cozy cuddle!']],
-      isla: [['¡Unicornio mágico!', 'Let\'s snowboard to the house!'], ['¡Mi coche Barbie!', 'Let\'s see the Santiago lights!']],
-      lottie: [['¡Gugu tata! 😊', 'Baby Lottie smiled at you!'], ['¡Dulce Lottie! 🍼', 'Time for a cozy nap!']],
-      luca: [['¡Rico aguacate!', 'Avocados & dinosaurs!'], ['¡Dinosaurio ROAR!', 'Let\'s ride my Dino 4WD!']],
-      rosie: [['¡Miau, soy Rosie!', 'Got any crispy fish skins?'], ['¡Gatita bonita!', 'Purrrrr!']]
+      pop: [['¡Hola! Soy Pop!', 'Hello! I am Pop!'], ['¡Feliz Navidad!', 'Merry Christmas!']],
+      nan: [['¡Un cuento contigo!', 'Storytime with Nan! 📖'], ['¡Te quiero mucho!', 'Big cuddle from Nan! 🤗']],
+      isla: [['¡Unicornio mágico!', 'Magic Unicorn! 🦄'], ['¡Mi coche Barbie!', 'Pink Barbie Car! 💖']],
+      lottie: [['¡Hola, Lottie!', 'Baby Lottie smiled! 😊'], ['¡Dulce Lottie!', 'Sweet Baby Lottie! 🍼']],
+      luca: [['¡Rico aguacate!', 'Yummy avocado! 🥑'], ['¡Dinosaurio ROAR!', 'Dino 4WD Truck! 🦖']],
+      rosie: [['¡Miau, soy Rosie!', 'Meow! Got fish skins? 🐟'], ['¡Gatita bonita!', 'Purrrrr! 🐱']]
     };
     const homeIdx = { pop: 0, nan: 0, isla: 0, lottie: 0, luca: 0, rosie: 0 };
 
@@ -1499,7 +1609,7 @@
       else if (who === 'luca') SFX.thwip();
       else if (who === 'lottie') SFX.giggle();
       else SFX.sparkle();
-      saySpanish(es, en, true);
+      saySpanish(es, en, true, false);
       const stKey = who === 'rosie' ? 'rosie' : (who === 'lottie' ? 'lottie' : (who === 'nan' ? 'nan' : 'hola'));
       addStars(1, stKey);
       if (ev) spawnBurst(ev.clientX, ev.clientY, '+1 ⭐');
@@ -1522,6 +1632,10 @@
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById(`screen-${name}`).classList.add('active');
       document.getElementById('btn-home').style.display = name === 'home' ? 'none' : 'inline-flex';
+      const banner = document.getElementById('spanish-banner');
+      if (banner) banner.classList.toggle('bottom-mode', name === 'snowboard' || name === 'plaza');
+      const goOutBtn = document.getElementById('btn-go-outside');
+      if (goOutBtn) goOutBtn.classList.remove('cta-pulse');
       currentScreen = name;
     }
 
@@ -1558,11 +1672,14 @@
     let riderY = 0;
     let riderVY = 0;
     let riderOnGround = true;
+    let riderSquash = 0;
+    let snowHasJumped = false;
     let snowBigJumps = false;
     let snowBoostQueue = [];
     let snowObstacles = [];
     let snowGoodies = [];
     let snowParticles = [];
+    let snowTick = 0;
 
     function getMountainY(worldX, H) {
       return H * 0.68 + Math.sin(worldX * 0.0042) * 32 + Math.sin(worldX * 0.0105) * 14;
@@ -1578,22 +1695,23 @@
       SFX.sparkle();
 
       if (kind === 'share') {
-        document.getElementById('mb-title').textContent = '💝 Sharing Time on the Slope!';
-        document.getElementById('mb-prompt').textContent = 'Isla shares 3 toys with Luca to unlock Extra Big Snowboard Jumps!';
-        saySpanish('¡Vamos a compartir, Isla!', 'Share 3 toys with Luca for Extra Big Jumps!', true);
+        document.getElementById('mb-title').textContent = '💝 Share with Luca!';
+        document.getElementById('mb-prompt').textContent = 'Tap 3 toys to share for Extra Big Jumps!';
+        saySpanish('¡Vamos a compartir, Isla!', 'Share 3 toys with Luca!', true, true);
         let shared = 0;
         stage.innerHTML = `
           <div class="treat-char-col"><img src="${ASSETS.isla}" alt="Isla" /><span class="name-tag">👑 Isla</span></div>
           <div class="tappable-items-wrap" id="mb-share-box"></div>
           <div class="treat-char-col"><img id="mb-luca-img" src="${ASSETS.luca}" alt="Luca" /><span class="name-tag" id="mb-luca-tag">🦖 Luca</span></div>`;
         const box = document.getElementById('mb-share-box');
-        [['🦄', '¡Unicornio!'], ['🏎️', '¡Coche Barbie!'], ['🍪', '¡Galleta!'], ['👑', '¡Corona!']].forEach(([emo, es]) => {
+        [['🦄', '¡Unicornio!'], ['🏎️', '¡Coche!'], ['🍪', '¡Galleta!'], ['👑', '¡Corona!']].forEach(([emo, es]) => {
           const b = document.createElement('button');
-          b.className = 'tap-food-btn';
+          b.className = 'tap-food-btn kid-bob';
           b.textContent = emo;
           b.onclick = (ev) => {
             if (b.classList.contains('done')) return;
             b.classList.add('done');
+            b.classList.remove('kid-bob');
             shared++;
             SFX.pop();
             saySpanish(es, 'Sharing with Luca!');
@@ -1601,19 +1719,20 @@
             document.getElementById('mb-luca-tag').textContent = `💖 ¡Gracias! (${shared}/3)`;
             if (shared >= 3) {
               addStars(10, 'compartir');
-              showMountainBoostReward('🚀🦄', '¡Muy Bien, Isla! BONUS +10 ⭐ — EXTRA BIG JUMPS UNLOCKED!');
+              spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 24);
+              showMountainBoostReward('🚀🦄', '¡Muy Bien, Isla! +10 ⭐ EXTRA BIG JUMPS!');
             }
           };
           box.appendChild(b);
         });
       } else if (kind === 'cough') {
-        document.getElementById('mb-title').textContent = '😮‍💨 Quick Cough Check, Isla!';
-        document.getElementById('mb-prompt').textContent = 'Tap to cover Isla\'s cough 3 times into her elbow so Pop stays dry & unlock Mega Jumps!';
-        saySpanish('¡Cubre la tos, Isla!', 'Cover your cough 3 times for Mega Jumps!', true);
+        document.getElementById('mb-title').textContent = '😮‍💨 Cover Your Cough!';
+        document.getElementById('mb-prompt').textContent = 'Tap 3 times to cover into your elbow!';
+        saySpanish('¡Cubre la tos, Isla!', 'Cover your cough 3 times!', true, true);
         let covers = 0;
         stage.innerHTML = `
-          <div class="treat-char-col"><img src="${ASSETS.isla}" alt="Isla" /><span class="name-tag" id="mb-cough-tag">😮‍💨 *Ahem!* (0/3)</span></div>
-          <button id="mb-elbow-btn" class="big-elbow-btn">💪 COVER INTO<br/>ELBOW!</button>
+          <div class="treat-char-col"><img src="${ASSETS.isla}" alt="Isla" /><span class="name-tag" id="mb-cough-tag">😮‍💨 (0/3)</span></div>
+          <button id="mb-elbow-btn" class="big-elbow-btn cta-pulse">💪 TAP!<br/>COVER COUGH!</button>
           <div class="treat-char-col"><img src="${ASSETS.pop}" alt="Pop" /><span class="name-tag">😎 Pop</span></div>`;
         document.getElementById('mb-elbow-btn').onclick = (ev) => {
           covers++;
@@ -1623,13 +1742,14 @@
           if (covers >= 3) {
             document.getElementById('mb-elbow-btn').style.display = 'none';
             addStars(10, 'salud');
-            showMountainBoostReward('🌈👑', '¡Salud, Isla! BONUS +10 ⭐ — SUPER RAINBOW JUMPS UNLOCKED!');
+            spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 24);
+            showMountainBoostReward('🌈👑', '¡Salud, Isla! +10 ⭐ RAINBOW JUMPS!');
           }
         };
       } else if (kind === 'dinner') {
-        document.getElementById('mb-title').textContent = '🍽️ Dinner Pit-Stop! Eat All Your Dinner, Luca!';
-        document.getElementById('mb-prompt').textContent = 'Tap all 5 bites on Luca\'s plate so he gets Extra Big Dino Jumps down the mountain!';
-        saySpanish('¡Come toda la cena, Luca!', 'Eat all your dinner for Extra Big Dino Jumps!', true);
+        document.getElementById('mb-title').textContent = '🍽️ Eat Your Dinner, Luca!';
+        document.getElementById('mb-prompt').textContent = 'Tap all 5 yummy bites for Big Dino Jumps!';
+        saySpanish('¡Come tu cena, Luca!', 'Eat all 5 yummy bites!', true, true);
         let eaten = 0;
         stage.innerHTML = `
           <div class="dinner-plate" id="mb-luca-plate"></div>
@@ -1637,7 +1757,7 @@
         const plate = document.getElementById('mb-luca-plate');
         [['🥑', '¡Aguacate!'], ['🥦', '¡Brócoli!'], ['🍗', '¡Pollo!'], ['🥕', '¡Zanahoria!'], ['🍚', '¡Arroz!']].forEach(([emo, es]) => {
           const btn = document.createElement('button');
-          btn.className = 'plate-bite';
+          btn.className = 'plate-bite kid-bob';
           btn.textContent = emo;
           btn.onclick = (ev) => {
             btn.remove();
@@ -1649,15 +1769,16 @@
             if (eaten >= 5) {
               plate.innerHTML = '<div style="font-size:40px;">✨🍽️✨</div><div style="color:#1b5e20;font-weight:900;font-size:13px;">ALL GONE!</div>';
               addStars(10, 'cena');
-              showMountainBoostReward('🦖🚀', 'Clean Plate, Luca! BONUS +10 ⭐ — EXTRA BIG DINO JUMPS UNLOCKED!');
+              spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 24);
+              showMountainBoostReward('🦖🚀', 'Clean Plate, Luca! +10 ⭐ BIG DINO JUMPS!');
             }
           };
           plate.appendChild(btn);
         });
       } else {
-        document.getElementById('mb-title').textContent = '☕ Pop\'s Mountain Cocoa Stop!';
-        document.getElementById('mb-prompt').textContent = 'Tap 3 cozy warm-ups for Extra Big Pop Jumps!';
-        saySpanish('¡Chocolate caliente, Pop!', 'Tap 3 warm-ups for Extra Big Jumps!', true);
+        document.getElementById('mb-title').textContent = '☕ Pop\'s Cocoa Stop!';
+        document.getElementById('mb-prompt').textContent = 'Tap 3 cozy warm-ups for Big Jumps!';
+        saySpanish('¡Chocolate caliente, Pop!', 'Tap 3 cozy warm-ups!', true, true);
         let sips = 0;
         stage.innerHTML = `
           <div class="treat-char-col"><img src="${ASSETS.pop}" alt="Pop" /><span class="name-tag" id="mb-pop-tag">😎 Pop (0/3)</span></div>
@@ -1665,11 +1786,12 @@
         const box = document.getElementById('mb-pop-box');
         [['☕', '¡Chocolate!'], ['🧣', '¡Bufanda!'], ['🎄', '¡Estrella!'], ['🧤', '¡Guantes!']].forEach(([emo, es]) => {
           const b = document.createElement('button');
-          b.className = 'tap-food-btn';
+          b.className = 'tap-food-btn kid-bob';
           b.textContent = emo;
           b.onclick = (ev) => {
             if (b.classList.contains('done')) return;
             b.classList.add('done');
+            b.classList.remove('kid-bob');
             sips++;
             SFX.sparkle();
             saySpanish(es, 'Cozy!');
@@ -1677,7 +1799,8 @@
             spawnBurst(ev.clientX, ev.clientY, `${emo} +2 ⭐`);
             if (sips >= 3) {
               addStars(10, 'hola');
-              showMountainBoostReward('🚀😎', '¡Vamos, Pop! BONUS +10 ⭐ — EXTRA BIG JUMPS UNLOCKED!');
+              spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 24);
+              showMountainBoostReward('🚀😎', '¡Vamos, Pop! +10 ⭐ EXTRA BIG JUMPS!');
             }
           };
           box.appendChild(b);
@@ -1690,6 +1813,8 @@
       document.getElementById('mb-reward-emo').textContent = emo;
       document.getElementById('mb-reward-text').textContent = msg;
       document.getElementById('mb-reward').style.display = 'block';
+      const claimBtn = document.getElementById('btn-claim-big-jumps');
+      if (claimBtn) claimBtn.classList.add('cta-pulse');
     }
 
     function claimMountainBigJumps() {
@@ -1699,15 +1824,17 @@
       document.getElementById('snow-boost-pill').style.display = 'inline-block';
       riderVY = -15.8;
       riderOnGround = false;
-      saySpanish('¡Súper Saltos!', 'EXTRA BIG JUMPS ACTIVATED! 🚀', true);
+      riderSquash = -0.22;
+      snowHasJumped = true;
+      saySpanish('¡Súper Saltos!', 'Extra Big Jumps! 🚀', true, true);
     }
 
     function startSnowboardChapter() {
       stopChapterLoops();
       showScreen('snowboard');
       const whoLabel = TURN_PLAYERS[activePlayer].label;
-      document.getElementById('snow-header-title').textContent = `🏂 ${whoLabel} is riding to the Christmas House! Tap to jump!`;
-      saySpanish(`¡A la nieve, ${activePlayer === 'isla' ? 'Isla' : (activePlayer === 'luca' ? 'Luca' : 'Pop')}!`, 'Jump over rocks on your way to the house!', true);
+      document.getElementById('snow-header-title').textContent = `🏂 ${whoLabel} — Tap anywhere to JUMP!`;
+      saySpanish(`¡A la nieve, ${activePlayer === 'isla' ? 'Isla' : (activePlayer === 'luca' ? 'Luca' : 'Pop')}!`, 'Tap to jump to the house!', true, true);
 
       const canvas = document.getElementById('snowboard-canvas');
       const arena = document.getElementById('arena-snowboard');
@@ -1719,7 +1846,10 @@
       window.addEventListener('resize', fit);
 
       snowScroll = 0;
+      snowTick = 0;
+      snowHasJumped = false;
       snowBigJumps = false;
+      riderSquash = 0;
       document.getElementById('snow-boost-pill').style.display = 'none';
       riderY = getMountainY(155, canvas.height);
       riderVY = 0;
@@ -1745,20 +1875,37 @@
         const type = (wx % 1680 === 0) ? 'ramp' : (wx > 2500 && wx < 3500 ? 'rosie' : 'rock');
         snowObstacles.push({ wx, type, passed: false });
         const g = pool[Math.floor(Math.random() * pool.length)];
-        snowGoodies.push({ wx: wx + 10, alt: type === 'ramp' ? 125 : 92, ...g });
+        snowGoodies.push({ wx: wx + 10, alt: type === 'ramp' ? 125 : 92, bob: Math.random() * 6.28, ...g });
       }
+
+      const skyStars = Array.from({ length: 24 }, (_, idx) => ({
+        rx: (idx * 0.137 + 0.05) % 0.94,
+        ry: 0.07 + ((idx * 0.213) % 0.34),
+        phase: idx * 0.7,
+        size: 1.5 + (idx % 3) * 0.9
+      }));
 
       canvas.onpointerdown = (ev) => {
         ev.preventDefault();
         if (document.getElementById('mountain-boost-modal').classList.contains('open')) return;
         if (riderOnGround) {
+          snowHasJumped = true;
           riderVY = snowBigJumps ? -16.2 : -12.4;
           riderOnGround = false;
+          riderSquash = -0.22;
           SFX.jump();
           addStars(1, 'nieve');
           if (snowBigJumps) spawnBurst(170, riderY - 70, '🚀 BIG JUMP!');
-          for (let i = 0; i < 8; i++) {
-            snowParticles.push({ x: 155, y: riderY, vx: -2 - Math.random() * 2, vy: -1 - Math.random() * 2, life: 22 });
+          for (let i = 0; i < 10; i++) {
+            snowParticles.push({
+              x: 148 + (Math.random() - 0.5) * 24,
+              y: riderY,
+              vx: -2.2 - Math.random() * 2.5,
+              vy: -1.2 - Math.random() * 2.6,
+              life: 24,
+              r: 3 + Math.random() * 2,
+              color: snowBigJumps ? ['#ff4081', '#ffd54f', '#00e676', '#40c4ff'][i % 4] : '#ffffff'
+            });
           }
         }
       };
@@ -1775,9 +1922,34 @@
           document.getElementById('feed-rosie-modal').classList.contains('open');
 
         if (!modalPaused) {
+          snowTick++;
           snowScroll += (snowBigJumps ? 3.8 : snowSpeed);
+          riderSquash *= 0.84;
           const pct = Math.min(100, Math.round((snowScroll / HOUSE_DIST) * 100));
           document.getElementById('house-dist-pill').textContent = `🏠 House: ${pct}%`;
+
+          // Continuous snow spray while carving on the slope
+          if (riderOnGround && snowTick % 3 === 0) {
+            snowParticles.push({
+              x: 124 + Math.random() * 8,
+              y: riderY - 2,
+              vx: -1.8 - Math.random() * 1.4,
+              vy: -0.6 - Math.random() * 1.4,
+              life: 18,
+              r: 2.2 + Math.random() * 1.8,
+              color: snowBigJumps ? ['#ff80ab', '#ffd54f', '#69f0ae', '#4fc3f7'][snowTick % 4] : 'rgba(255,255,255,0.9)'
+            });
+          } else if (!riderOnGround && snowBigJumps && snowTick % 2 === 0) {
+            snowParticles.push({
+              x: 132,
+              y: riderY - 14 + (Math.random() - 0.5) * 18,
+              vx: -2.4,
+              vy: (Math.random() - 0.5) * 0.8,
+              life: 20,
+              r: 3.5,
+              color: ['#ff4081', '#ffd54f', '#00e676', '#40c4ff'][snowTick % 4]
+            });
+          }
 
           // Check once-per-ride mountain boost checkpoint!
           for (const cp of snowBoostQueue) {
@@ -1798,7 +1970,23 @@
           if (!riderOnGround) {
             riderVY += (snowBigJumps ? 0.46 : 0.52);
             riderY += riderVY;
-            if (riderY >= groundY) { riderY = groundY; riderVY = 0; riderOnGround = true; }
+            if (riderY >= groundY) {
+              riderY = groundY;
+              riderVY = 0;
+              riderOnGround = true;
+              riderSquash = 0.22;
+              for (let i = 0; i < 8; i++) {
+                snowParticles.push({
+                  x: 155 + (Math.random() - 0.5) * 34,
+                  y: riderY,
+                  vx: (Math.random() - 0.5) * 4.5,
+                  vy: -1.5 - Math.random() * 2.2,
+                  life: 20,
+                  r: 3,
+                  color: '#ffffff'
+                });
+              }
+            }
           } else {
             riderY = groundY;
           }
@@ -1809,11 +1997,12 @@
             const obY = getMountainY(ob.wx, H);
             if (Math.abs(dx) < 32) {
               if (ob.type === 'ramp') {
-                ob.passed = true; riderVY = snowBigJumps ? -17.5 : -14.2; riderOnGround = false; SFX.jump(); addStars(2, 'nieve');
+                ob.passed = true; riderVY = snowBigJumps ? -17.5 : -14.2; riderOnGround = false; riderSquash = -0.24; SFX.jump(); addStars(2, 'nieve');
               } else if (riderY > obY - 32) {
                 ob.passed = true;
                 riderVY = snowBigJumps ? -13.0 : -8.5;
                 riderOnGround = false;
+                riderSquash = -0.18;
                 if (ob.type === 'rosie') SFX.meow(); else SFX.boing();
               }
             } else if (dx < -40) {
@@ -1833,14 +2022,29 @@
               addStars(2, g.st);
               saySpanish(g.es, g.en);
               spawnBurst(gx + 20, gy + 50, `${g.emo} +2 ⭐`);
+              for (let p = 0; p < 10; p++) {
+                snowParticles.push({
+                  x: gx, y: gy,
+                  vx: (Math.random() - 0.5) * 5,
+                  vy: (Math.random() - 0.5) * 5,
+                  life: 24, r: 3.5, color: '#ffd54f'
+                });
+              }
             }
           }
         }
 
-        // Draw Sky & Mountain
+        // Draw Sky & Twinkling Stars
         const sky = ctx.createLinearGradient(0, 0, 0, H);
         sky.addColorStop(0, '#0f2347'); sky.addColorStop(0.55, '#1e467a'); sky.addColorStop(1, '#64b5f6');
         ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+        for (const st of skyStars) {
+          const alpha = 0.4 + 0.6 * Math.abs(Math.sin(snowTick * 0.045 + st.phase));
+          ctx.fillStyle = `rgba(255, 249, 196, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(st.rx * W, st.ry * H, st.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
         ctx.fillStyle = '#fff9c4'; ctx.beginPath(); ctx.arc(W - 85, 65, 26, 0, Math.PI * 2); ctx.fill();
 
         // Pine trees
@@ -1859,10 +2063,11 @@
         for (let x = 0; x <= W + 16; x += 16) ctx.lineTo(x, getMountainY(snowScroll + x, H));
         ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
 
-        // Cozy Christmas House Waiting at the Bottom (with Pop & Nan waving!)
+        // Cozy Christmas House Waiting at the Bottom (with Pop & Nan gently waving!)
         const hx = HOUSE_DIST - snowScroll + 160;
         if (hx < W + 180) {
           const hy = getMountainY(HOUSE_DIST + 160, H);
+          const waveBob = Math.sin(snowTick * 0.1) * 4;
           ctx.font = '92px sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
@@ -1871,11 +2076,11 @@
           ctx.fillText('🎄', hx + 68, hy + 8);
           if (SPRITE_IMGS.pop && SPRITE_IMGS.pop.complete) {
             const ph = 72, pw = (SPRITE_IMGS.pop.naturalWidth / Math.max(1, SPRITE_IMGS.pop.naturalHeight)) * ph;
-            ctx.drawImage(SPRITE_IMGS.pop, hx - 86 - pw / 2, hy - ph + 4, pw, ph);
+            ctx.drawImage(SPRITE_IMGS.pop, hx - 86 - pw / 2, hy - ph + 4 + waveBob, pw, ph);
           }
           if (SPRITE_IMGS.nan && SPRITE_IMGS.nan.complete) {
             const nh = 70, nw = (SPRITE_IMGS.nan.naturalWidth / Math.max(1, SPRITE_IMGS.nan.naturalHeight)) * nh;
-            ctx.drawImage(SPRITE_IMGS.nan, hx - 48 - nw / 2, hy - nh + 4, nw, nh);
+            ctx.drawImage(SPRITE_IMGS.nan, hx - 48 - nw / 2, hy - nh + 4 - waveBob, nw, nh);
           }
         }
 
@@ -1889,19 +2094,28 @@
             ctx.fillStyle = '#ff5252';
             ctx.beginPath(); ctx.moveTo(sx - 30, sy + 2); ctx.lineTo(sx + 26, sy - 28); ctx.lineTo(sx + 26, sy + 2); ctx.closePath(); ctx.fill();
           } else if (ob.type === 'rosie' && SPRITE_IMGS.rosie) {
-            ctx.drawImage(SPRITE_IMGS.rosie, sx - 26, sy - 54, 52, 54);
+            ctx.drawImage(SPRITE_IMGS.rosie, sx - 26, sy - 54 + Math.sin(snowTick * 0.12) * 2, 52, 54);
           } else {
             ctx.fillStyle = '#546e7a';
             ctx.beginPath(); ctx.moveTo(sx - 26, sy + 4); ctx.quadraticCurveTo(sx, sy - 42, sx + 26, sy + 4); ctx.closePath(); ctx.fill();
             ctx.fillStyle = '#eceff1';
             ctx.beginPath(); ctx.moveTo(sx - 13, sy - 20); ctx.quadraticCurveTo(sx, sy - 38, sx + 14, sy - 19); ctx.fill();
           }
+          // Helpful visual jump cue arrow as obstacle approaches!
+          if (!ob.passed && sx > 195 && sx < 385 && riderOnGround) {
+            const cueY = sy - 64 + Math.sin(snowTick * 0.18) * 6;
+            ctx.font = '24px sans-serif';
+            ctx.fillText('⬆️', sx, cueY);
+          }
         }
         ctx.font = '34px sans-serif';
         for (const g of snowGoodies) {
           const gx = g.wx - snowScroll;
           if (gx < -40 || gx > W + 40) continue;
-          ctx.fillText(g.emo, gx, getMountainY(g.wx, H) - g.alt);
+          const gy = getMountainY(g.wx, H) - g.alt + Math.sin(snowTick * 0.09 + g.bob) * 6;
+          ctx.fillStyle = 'rgba(255, 224, 130, 0.24)';
+          ctx.beginPath(); ctx.arc(gx, gy - 16, 24, 0, Math.PI * 2); ctx.fill();
+          ctx.fillText(g.emo, gx, gy);
         }
 
         // Rainbow trail when Extra Big Jumps are unlocked!
@@ -1912,12 +2126,13 @@
           });
         }
 
-        // Rider on Snowboard
+        // Rider on Snowboard (with squash & stretch!)
         const rx = snowScroll + 155;
         const slope = riderOnGround ? Math.atan2(getMountainY(rx + 12, H) - getMountainY(rx - 12, H), 24) : Math.max(-0.3, Math.min(0.3, riderVY * 0.025));
         ctx.save();
         ctx.translate(155, riderY - 6);
         ctx.rotate(slope);
+        ctx.scale(1 + riderSquash * 0.7, 1 - riderSquash);
         const bc = { isla: '#ff4081', luca: '#00c853', pop: '#ffb300' };
         ctx.fillStyle = bc[activePlayer]; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.roundRect(-40, -5, 80, 11, 5); ctx.fill(); ctx.stroke();
@@ -1929,10 +2144,30 @@
         }
         ctx.restore();
 
+        // Friendly visual "TAP TO JUMP!" hint until first jump
+        if (!snowHasJumped && snowTick < 420) {
+          const hintY = H * 0.36 + Math.sin(snowTick * 0.12) * 8;
+          ctx.save();
+          ctx.fillStyle = 'rgba(17, 26, 56, 0.88)';
+          ctx.strokeStyle = '#ffd54f';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(W * 0.5 - 122, hintY - 24, 244, 48, 24);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#fff8e1';
+          ctx.font = '900 20px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('👆 TAP TO JUMP!', W * 0.5, hintY);
+          ctx.restore();
+        }
+
         for (let i = snowParticles.length - 1; i >= 0; i--) {
           const p = snowParticles[i];
-          p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.life--;
-          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill();
+          p.x += p.vx; p.y += p.vy; p.vy += 0.14; p.life--;
+          ctx.fillStyle = p.color || '#fff';
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r || 3, 0, Math.PI * 2); ctx.fill();
           if (p.life <= 0) snowParticles.splice(i, 1);
         }
 
@@ -1952,7 +2187,6 @@
       SFX.sparkle();
       houseStep = 0;
       showScreen('house');
-      saySpanish('¡Llegamos a casa!', 'Welcome inside the cozy Santiago house!', true);
       renderHouseChapter();
     }
 
@@ -1961,10 +2195,10 @@
       if (houseStep === 1) {
         let quietPct = 0;
         let noiseCooldown = 0;
-        saySpanish('¡Shhh! Lottie duerme', 'Be quiet while Baby Lottie sleeps for a Quiet Bonus!', true);
+        saySpanish('¡Shhh! Lottie duerme', 'Be quiet for Baby Lottie!', true, true);
         card.innerHTML = `
           <h2>😴 Shhh! Baby Lottie is Sleeping!</h2>
-          <p id="lottie-sleep-msg">Stay calm &amp; quiet (or gently pat Shhh) to earn Baby Lottie's Quiet Bonus!</p>
+          <p id="lottie-sleep-msg">Tap <b>Shhh</b> gently — don't wake Baby Lottie!</p>
           <div class="treat-stage-row">
             <div class="lottie-sleep-wrap" id="h-lottie-sleep">
               <div class="zzz-float">Z z z 💤</div>
@@ -1974,8 +2208,8 @@
             <div style="display:flex; flex-direction:column; gap:10px; align-items:center;">
               <div class="quiet-meter-track"><div id="quiet-meter-fill" class="quiet-meter-fill"></div></div>
               <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-                <button id="btn-shhh-pat" class="nursery-btn">🤫 Shhh... Cozy Pat</button>
-                <button id="btn-noisy-toy" class="nursery-btn noisy">🥁 Noisy Drum!</button>
+                <button id="btn-shhh-pat" class="nursery-btn cta-pulse">🤫 Shhh... Gentle Pat</button>
+                <button id="btn-noisy-toy" class="nursery-btn noisy" style="font-size:13px; opacity:0.9;">🚫🥁 Loud Drum</button>
               </div>
             </div>
           </div>`;
@@ -1996,15 +2230,16 @@
             houseQuietTimer = null;
             SFX.sparkle();
             addStars(10, 'lottie');
-            saySpanish('¡Qué tranquilo!', 'Quiet Bonus +10 ⭐! Now make Lottie smile!', true);
+            saySpanish('¡Qué tranquilo!', 'Quiet Bonus +10 ⭐!', true, true);
             const rect = fillEl.getBoundingClientRect();
             spawnBurst(rect.left + rect.width / 2, rect.top, '😴 +10 ⭐ QUIET BONUS!');
+            spawnConfetti(rect.left + rect.width / 2, rect.top, 20);
             setTimeout(() => {
               if (currentScreen === 'house' && houseStep === 1) {
                 houseStep = 2;
                 renderHouseChapter();
               }
-            }, 900);
+            }, 1100);
           }
         }
 
@@ -2018,9 +2253,9 @@
           noiseCooldown = 5;
           quietPct = Math.max(0, quietPct - 12);
           fillEl.style.width = `${quietPct}%`;
-          tagEl.textContent = `😳 Shhh! Careful! (${quietPct}%)`;
-          msgEl.textContent = '¡Shhh! Stay quiet so Baby Lottie can sleep!';
-          saySpanish('¡Shhh! ¡Silencio!', 'Careful — Baby Lottie needs quiet!');
+          tagEl.textContent = `😳 Shhh! Too loud! (${quietPct}%)`;
+          msgEl.textContent = '¡Shhh! Too loud — tap Shhh gently!';
+          saySpanish('¡Shhh! ¡Silencio!', 'Shhh! Stay quiet!');
           spawnBurst(ev.clientX, ev.clientY, '🤫 Shhh!');
         };
 
@@ -2036,7 +2271,7 @@
             noiseCooldown--;
             return;
           }
-          msgEl.textContent = 'Stay calm & quiet (or gently pat Shhh) to earn Baby Lottie\'s Quiet Bonus!';
+          msgEl.textContent = 'Tap Shhh gently — don\'t wake Baby Lottie!';
           bumpQuiet(6);
         }, 200);
         return true;
@@ -2050,10 +2285,10 @@
         let lastTummyAt = 0;
         let lottieDown = false;
 
-        saySpanish('¡Toca a Lottie!', 'Touch Lottie\'s mouth to make her smile & tickle her tummy to giggle!', true);
+        saySpanish('¡Toca a Lottie!', 'Touch mouth & tickle tummy!', true, true);
         card.innerHTML = `
           <h2>😊 Play with Baby Lottie &amp; Nan!</h2>
-          <p id="nan-story-line">Put your finger on Lottie's <b>mouth</b> to make her smile, tickle her <b>tummy</b> to giggle, or cuddle Nan!</p>
+          <p id="nan-story-line">Touch Lottie's <b>mouth</b> to smile, tickle her <b>tummy</b> to giggle, or cuddle Nan!</p>
           <div class="treat-stage-row">
             <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
               <div class="treat-char-col" id="h-nan-col">
@@ -2061,8 +2296,8 @@
                 <span class="name-tag">📖 Nan</span>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
-                <button id="btn-cuddle-nan" class="nursery-btn" style="padding:8px 11px; font-size:13px;">🤗 Cuddle Nan!</button>
-                <button id="btn-story-nan" class="nursery-btn" style="padding:8px 11px; font-size:13px;">📖 Story!</button>
+                <button id="btn-cuddle-nan" class="nursery-btn kid-bob" style="padding:8px 12px; font-size:13px;">🤗 Cuddle Nan!</button>
+                <button id="btn-story-nan" class="nursery-btn kid-bob" style="padding:8px 12px; font-size:13px;">📖 Story!</button>
               </div>
             </div>
 
@@ -2070,13 +2305,13 @@
               <img id="h-lottie-face" src="${ASSETS.lottie_curious}" alt="Baby Lottie" draggable="false" />
               <div id="lottie-zone-mouth" class="lottie-zone lottie-zone-mouth" title="Touch Lottie's mouth to smile"></div>
               <div id="lottie-zone-tummy" class="lottie-zone lottie-zone-tummy" title="Tickle Lottie's tummy to giggle"></div>
-              <span id="hint-mouth" class="lottie-hint-tag lottie-hint-mouth">👆 Touch mouth!</span>
-              <span id="hint-tummy" class="lottie-hint-tag lottie-hint-tummy">👆 Tickle tummy!</span>
+              <span id="hint-mouth" class="lottie-hint-tag lottie-hint-mouth">👆 Mouth!</span>
+              <span id="hint-tummy" class="lottie-hint-tag lottie-hint-tummy">👆 Tummy!</span>
               <span class="name-tag" id="h-lottie-smile-tag">🍼 Touch Mouth or Tummy!</span>
             </div>
           </div>
           <div id="lottie-bonus-strip" class="lottie-bonus-strip">
-            🎉 ¡ABRAZOS Y RISAS! +10 ⭐ Nan &amp; Lottie Bonus! Keep tickling Lottie or tap Step Outside ▶ below!
+            🎉 +10 ⭐ Family Bonus! Keep playing or tap <b>Step Outside ▶</b> below!
           </div>`;
 
         const faceImg = document.getElementById('h-lottie-face');
@@ -2084,6 +2319,8 @@
         const storyText = document.getElementById('nan-story-line');
         const tagEl = document.getElementById('h-lottie-smile-tag');
         const bonusStrip = document.getElementById('lottie-bonus-strip');
+        const mouthZone = document.getElementById('lottie-zone-mouth');
+        const tummyZone = document.getElementById('lottie-zone-tummy');
 
         function recordMoment(key, pts, stId, x, y, burstText) {
           if (!moments.has(key)) {
@@ -2095,7 +2332,10 @@
               addStars(10, 'nan');
               SFX.fanfare();
               bonusStrip.classList.add('show');
-              saySpanish('¡Abrazos y risas!', 'Family Bonus +10 ⭐! Keep playing or step outside!', true);
+              spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 26);
+              const goOutBtn = document.getElementById('btn-go-outside');
+              if (goOutBtn) goOutBtn.classList.add('cta-pulse');
+              saySpanish('¡Abrazos y risas!', 'Family Bonus +10 ⭐!', true, true);
             }
           } else {
             spawnBurst(x, y, burstText);
@@ -2118,11 +2358,12 @@
           faceImg.src = ASSETS.lottie_smile;
           scheduleCalmFace();
           touchStage.classList.remove('bouncing'); void touchStage.offsetWidth; touchStage.classList.add('bouncing');
+          mouthZone.classList.add('touched');
           SFX.sparkle();
           document.getElementById('hint-mouth').style.opacity = '0.45';
           tagEl.textContent = '😊 Big Smile, Lottie!';
           storyText.textContent = 'Aw! Look at Baby Lottie\'s giant smile! 💖';
-          saySpanish('¡Qué sonrisa, Lottie!', 'You made Baby Lottie smile!');
+          saySpanish('¡Qué sonrisa, Lottie!', 'Baby Lottie smiled! 😊');
           recordMoment('mouth', 4, 'lottie', ev.clientX, ev.clientY, '😊💖');
         }
 
@@ -2133,16 +2374,15 @@
           faceImg.src = ASSETS.lottie_smile;
           scheduleCalmFace();
           touchStage.classList.remove('tickling'); void touchStage.offsetWidth; touchStage.classList.add('tickling');
+          tummyZone.classList.add('touched');
           SFX.tickleGiggle();
           document.getElementById('hint-tummy').style.opacity = '0.45';
           tagEl.textContent = '🤭 Hee-hee! Tummy Tickles!';
-          storyText.textContent = 'Baby Lottie is giggling from tummy tickles! 🤭💕';
-          saySpanish('¡Cosquillas, Lottie!', 'Tummy tickles make Baby Lottie giggle!');
+          storyText.textContent = 'Baby Lottie is giggling! 🤭💕';
+          saySpanish('¡Cosquillas, Lottie!', 'Tummy tickles! 🤭');
           recordMoment('tummy', 4, 'lottie', ev.clientX, ev.clientY, '🤭💕');
         }
 
-        const mouthZone = document.getElementById('lottie-zone-mouth');
-        const tummyZone = document.getElementById('lottie-zone-tummy');
         mouthZone.addEventListener('pointerdown', (ev) => { lottieDown = true; triggerMouthSmile(ev); });
         tummyZone.addEventListener('pointerdown', (ev) => { lottieDown = true; triggerTummyGiggle(ev); });
         mouthZone.addEventListener('pointermove', (ev) => { if (lottieDown) triggerMouthSmile(ev); });
@@ -2151,25 +2391,27 @@
 
         document.getElementById('btn-cuddle-nan').onclick = (ev) => {
           const btn = ev.currentTarget;
-          btn.classList.add('done');
+          btn.classList.remove('kid-bob');
+          btn.textContent = '🤗✅ Cuddle Nan!';
           const nanCol = document.getElementById('h-nan-col');
           nanCol.classList.remove('bouncing'); void nanCol.offsetWidth; nanCol.classList.add('bouncing');
           SFX.sparkle();
           storyText.textContent = 'Nan gives the warmest Christmas cuddle! 🤗💕';
-          saySpanish('¡Abrazo, Nan!', 'Warmest cuddle from Nan!');
+          saySpanish('¡Abrazo, Nan!', 'Warm cuddle from Nan! 🤗');
           recordMoment('nan_cuddle', 4, 'nan', ev.clientX, ev.clientY, '🤗💕');
         };
 
         document.getElementById('btn-story-nan').onclick = (ev) => {
           const btn = ev.currentTarget;
-          btn.classList.add('done');
+          btn.classList.remove('kid-bob');
+          btn.textContent = '📖✅ Story!';
           const nanCol = document.getElementById('h-nan-col');
           nanCol.classList.remove('bouncing'); void nanCol.offsetWidth; nanCol.classList.add('bouncing');
           SFX.giggle();
           faceImg.src = ASSETS.lottie_smile;
           scheduleCalmFace();
           storyText.textContent = 'Nan reads: "Once upon a snowy night in Santiago..." 📖✨';
-          saySpanish('¡Un cuento con Nan!', 'Storytime with Nan & Baby Lottie!');
+          saySpanish('¡Un cuento con Nan!', 'Storytime with Nan! 📖');
           recordMoment('nan_story', 4, 'nan', ev.clientX, ev.clientY, '📖✨');
         };
 
@@ -2182,8 +2424,11 @@
       if (houseQuietTimer) { clearInterval(houseQuietTimer); houseQuietTimer = null; }
       document.getElementById('house-fish-count').textContent = fishSkinsFed;
       const card = document.getElementById('house-card');
+      card.classList.remove('step-anim');
+      void card.offsetWidth;
+      card.classList.add('step-anim');
       const whoLabel = TURN_PLAYERS[activePlayer].label;
-      document.getElementById('house-header-title').textContent = `🏠 Inside the Cozy House — ${whoLabel}`;
+      document.getElementById('house-header-title').textContent = `🏠 Inside the House — ${whoLabel}`;
 
       if (houseStep === 1 || houseStep === 2) {
         if (renderLottieNurseryStep(card)) return;
@@ -2192,10 +2437,10 @@
       if (activePlayer === 'isla') {
         if (houseStep === 0) {
           let decos = 0;
-          saySpanish('¡Unicornio y Navidad, Isla!', 'Decorate the Christmas Tree with your Unicorn!', true);
+          saySpanish('¡Unicornio y Navidad, Isla!', 'Tap 4 tree decorations!', true, true);
           card.innerHTML = `
-            <h2>🦄 Isla's Unicorn &amp; Christmas Tree!</h2>
-            <p>Tap 4 magical decorations to make Isla's Princess Unicorn dance!</p>
+            <h2>🦄 Isla's Unicorn Tree!</h2>
+            <p>Tap all 4 sparkly decorations!</p>
             <div class="treat-stage-row">
               <div class="treat-char-col" id="h-uni-col"><img src="${ASSETS.unicorn}" alt="Princess Unicorn" /><span class="name-tag" id="h-uni-tag">🦄 Tree (0/4)</span></div>
               <div class="tappable-items-wrap" id="h-deco-box"></div>
@@ -2204,15 +2449,16 @@
           const box = document.getElementById('h-deco-box');
           [['🌟', '¡Estrella!'], ['👑', '¡Corona!'], ['🎀', '¡Lazo Rosa!'], ['🦄', '¡Unicornio!']].forEach(([emo, es]) => {
             const b = document.createElement('button');
-            b.className = 'tap-food-btn';
+            b.className = 'tap-food-btn kid-bob';
             b.style.background = 'linear-gradient(180deg, #f48fb1, #d81b60)';
             b.textContent = emo;
             b.onclick = (ev) => {
               if (b.classList.contains('done')) return;
               b.classList.add('done');
+              b.classList.remove('kid-bob');
               decos++;
               SFX.sparkle();
-              saySpanish(es, 'Pretty Christmas decoration!');
+              saySpanish(es, 'Pretty decoration! ✨');
               const uCol = document.getElementById('h-uni-col');
               uCol.classList.remove('bouncing'); void uCol.offsetWidth; uCol.classList.add('bouncing');
               document.getElementById('h-uni-tag').textContent = `🎄 Shining! (${decos}/4)`;
@@ -2220,24 +2466,27 @@
               addStars(3, 'unicornio');
               if (decos >= 4) {
                 SFX.fanfare();
-                setTimeout(() => { houseStep = 1; renderHouseChapter(); }, 650);
+                spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 18);
+                setTimeout(() => { houseStep = 1; renderHouseChapter(); }, 750);
               }
             };
             box.appendChild(b);
           });
         } else {
+          const goOutBtn = document.getElementById('btn-go-outside');
+          if (goOutBtn) goOutBtn.classList.add('cta-pulse');
           card.innerHTML = `
             <div style="font-size:48px;">🦄📖😊</div>
-            <h2>¡Muy Bien, Isla! Nan &amp; Lottie Love You!</h2>
-            <p>You decorated the Unicorn Tree, had a cozy story &amp; cuddle with Nan, and made Baby Lottie smile! Tap below to steer your pink Barbie Car through Santiago!</p>`;
+            <h2>¡Muy Bien, Isla!</h2>
+            <p>Tap <b>Step Outside ▶</b> below to drive your pink Barbie Car!</p>`;
         }
       } else if (activePlayer === 'luca') {
         if (houseStep === 0) {
           let hits = 0;
-          saySpanish('¡Diana de Luca!', 'Blast the 4 foam-dart targets on Luca\'s shelf!', true);
+          saySpanish('¡Diana de Luca!', 'Tap all 4 targets, Luca!', true, true);
           card.innerHTML = `
-            <h2>🎯 Luca's Living Room Foam-Dart Shelf!</h2>
-            <p>Tap all 4 toy targets on the shelf to fire Luca's soft foam darts!</p>
+            <h2>🎯 Luca's Foam-Dart Targets!</h2>
+            <p>Tap all 4 targets on the shelf!</p>
             <div class="treat-stage-row">
               <div class="treat-char-col" id="h-luca-shooter"><img src="${ASSETS.luca}" alt="Luca" /><span class="name-tag" id="h-nerf-tag">🎯 Targets (0/4)</span></div>
               <div class="nerf-shelf-row" id="h-nerf-row"></div>
@@ -2245,37 +2494,41 @@
           const row = document.getElementById('h-nerf-row');
           [['🦖', '¡Dinosaurio!'], ['🛠️', '¡Herramientas!'], ['🥑', '¡Aguacate!'], ['🌟', '¡Estrella!']].forEach(([emo, es]) => {
             const b = document.createElement('button');
-            b.className = 'shelf-target-btn';
+            b.className = 'shelf-target-btn kid-bob';
             b.textContent = emo;
             b.onclick = (ev) => {
               if (b.classList.contains('hit')) return;
               b.classList.add('hit');
+              b.classList.remove('kid-bob');
               hits++;
               SFX.thwip();
               addStars(3, 'dino');
-              saySpanish(es, 'Bullseye!');
+              saySpanish(es, 'Bullseye! 🎯');
               document.getElementById('h-nerf-tag').textContent = `🎯 Blasted! (${hits}/4)`;
               spawnBurst(ev.clientX, ev.clientY, `🎯 +3 ⭐`);
               if (hits >= 4) {
                 SFX.fanfare();
-                setTimeout(() => { houseStep = 1; renderHouseChapter(); }, 650);
+                spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 18);
+                setTimeout(() => { houseStep = 1; renderHouseChapter(); }, 750);
               }
             };
             row.appendChild(b);
           });
         } else {
+          const goOutBtn = document.getElementById('btn-go-outside');
+          if (goOutBtn) goOutBtn.classList.add('cta-pulse');
           card.innerHTML = `
             <div style="font-size:48px;">🦖📖😊</div>
-            <h2>¡Campeón, Luca! Nan &amp; Lottie Love You!</h2>
-            <p>Your foam-dart aim was awesome, Nan loved your story cuddle, and Baby Lottie is giggling! Tap below to drive your 4WD Dino Truck into Santiago!</p>`;
+            <h2>¡Campeón, Luca!</h2>
+            <p>Tap <b>Step Outside ▶</b> below to drive your 4WD Dino Truck!</p>`;
         }
       } else {
         if (houseStep === 0) {
           let packed = 0;
-          saySpanish('¡Regalos de Navidad, Pop!', 'Tap 3 Christmas gifts for Isla, Luca, Lottie & Rosie!', true);
+          saySpanish('¡Regalos de Navidad, Pop!', 'Tap 3 Christmas gifts!', true, true);
           card.innerHTML = `
             <h2>🎁 Pop's Christmas Workshop!</h2>
-            <p>Tap 3 surprises to pack for Isla, Luca, Lottie &amp; Rosie before heading into Santiago!</p>
+            <p>Tap 3 surprises to pack!</p>
             <div class="treat-stage-row">
               <div class="treat-char-col"><img src="${ASSETS.pop}" alt="Pop" /><span class="name-tag">😎 Pop</span></div>
               <div class="tappable-items-wrap" id="h-pop-box"></div>
@@ -2284,28 +2537,32 @@
           const box = document.getElementById('h-pop-box');
           [['🎁', '¡Regalo!'], ['🛠️', '¡Herramientas!'], ['🦄', '¡Unicornio!'], ['🐟', '¡Pescado!']].forEach(([emo, es]) => {
             const b = document.createElement('button');
-            b.className = 'tap-food-btn';
+            b.className = 'tap-food-btn kid-bob';
             b.textContent = emo;
             b.onclick = (ev) => {
               if (b.classList.contains('done')) return;
               b.classList.add('done');
+              b.classList.remove('kid-bob');
               packed++;
               SFX.sparkle();
-              saySpanish(es, 'Packed for Christmas!');
+              saySpanish(es, 'Packed! 🎁');
               spawnBurst(ev.clientX, ev.clientY, `${emo} +3 ⭐`);
               addStars(3, 'hola');
               if (packed >= 3) {
                 SFX.fanfare();
-                setTimeout(() => { houseStep = 1; renderHouseChapter(); }, 550);
+                spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 18);
+                setTimeout(() => { houseStep = 1; renderHouseChapter(); }, 700);
               }
             };
             box.appendChild(b);
           });
         } else {
+          const goOutBtn = document.getElementById('btn-go-outside');
+          if (goOutBtn) goOutBtn.classList.add('cta-pulse');
           card.innerHTML = `
             <div style="font-size:48px;">😎😊🎄</div>
-            <h2>Pop's Ready for Santiago! (+10 ⭐ Bonus!)</h2>
-            <p>Baby Lottie is happy, Rosie is nearby, and the Christmas lights are waiting outside!</p>`;
+            <h2>Pop's Ready for Santiago!</h2>
+            <p>Tap <b>Step Outside ▶</b> below!</p>`;
         }
       }
     }
@@ -2346,10 +2603,24 @@
 
     function setSteerHold(dir) {
       roadSteerHold = dir;
-      if (dir !== 0) roadTargetNormX = null;
+      if (dir !== 0) {
+        roadTargetNormX = null;
+        markRoadSteered();
+      }
     }
 
-    function updateRoadHud() {
+    let roadHasSteered = false;
+    let roadRings = [];
+    function markRoadSteered() {
+      if (roadHasSteered) return;
+      roadHasSteered = true;
+      ['btn-steer-left', 'btn-steer-right'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.classList.remove('cta-pulse');
+      });
+    }
+
+    function updateRoadHud(popBucket = false) {
       const lbl = document.getElementById('bucket-label');
       const arc = document.getElementById('arches-label');
       const fill = document.getElementById('bucket-bar-fill');
@@ -2358,6 +2629,14 @@
       if (arc) arc.textContent = `🎄 ${roadArchesLit}/${ROAD_ARCHES.length}`;
       if (fill) fill.style.width = `${Math.min(100, (roadBucket.length / BUCKET_GOAL) * 100)}%`;
       if (icons) icons.textContent = roadBucket.join('') || '· · ·';
+      if (popBucket) {
+        const pill = document.querySelector('#screen-plaza .bucket-pill');
+        if (pill) {
+          pill.classList.remove('pop');
+          void pill.offsetWidth;
+          pill.classList.add('pop');
+        }
+      }
     }
 
     function getRoadCenter(distVal, W) {
@@ -2376,6 +2655,7 @@
         const center = getRoadCenter(roadDist, W);
         const localX = ev.clientX - rect.left;
         roadTargetNormX = Math.max(-0.82, Math.min(0.82, (localX - center) / roadHalf));
+        markRoadSteered();
       }
 
       canvas.addEventListener('pointerdown', (ev) => {
@@ -2390,8 +2670,8 @@
 
       window.addEventListener('keydown', (ev) => {
         if (currentScreen !== 'plaza') return;
-        if (ev.key === 'ArrowLeft' || ev.key === 'a' || ev.key === 'A') { roadKeyDir = -1; roadTargetNormX = null; }
-        if (ev.key === 'ArrowRight' || ev.key === 'd' || ev.key === 'D') { roadKeyDir = 1; roadTargetNormX = null; }
+        if (ev.key === 'ArrowLeft' || ev.key === 'a' || ev.key === 'A') { roadKeyDir = -1; roadTargetNormX = null; markRoadSteered(); }
+        if (ev.key === 'ArrowRight' || ev.key === 'd' || ev.key === 'D') { roadKeyDir = 1; roadTargetNormX = null; markRoadSteered(); }
       });
       window.addEventListener('keyup', (ev) => {
         if (ev.key === 'ArrowLeft' || ev.key === 'a' || ev.key === 'A' || ev.key === 'ArrowRight' || ev.key === 'd' || ev.key === 'D') {
@@ -2423,17 +2703,28 @@
       roadSteerHold = 0;
       roadKeyDir = 0;
       roadSplashTimer = 0;
+      roadHasSteered = false;
       roadBucket = [];
       roadArchesLit = 0;
       roadObjects = [];
       roadParticles = [];
+      roadRings = [];
       roadNextSpawnDist = 260;
       ROAD_ARCHES.forEach(a => { a.lit = false; });
 
+      ['btn-steer-left', 'btn-steer-right'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.classList.add('cta-pulse');
+      });
+
       const whoLabel = TURN_PLAYERS[activePlayer].label;
-      const carLabel = activePlayer === 'isla' ? 'Barbie Mobile' : '4WD Dino Truck';
-      document.getElementById('plaza-header-title').textContent = `🚗 Steer ${whoLabel}'s ${carLabel}: Catch Favorites & Dodge Rain!`;
-      saySpanish('¡Vamos a Santiago!', `Fill your bucket & dodge rain puddles, ${activePlayer === 'isla' ? 'Isla' : (activePlayer === 'luca' ? 'Luca' : 'Pop')}!`, true);
+      document.getElementById('plaza-header-title').textContent = `🚗 ${whoLabel} — Steer to Santiago Cathedral!`;
+      const guideEl = document.getElementById('road-guide-pill');
+      if (guideEl) {
+        const favs = activePlayer === 'luca' ? '🥑🦖🛠️' : (activePlayer === 'pop' ? '☕🎁🌟' : '🦄👑💖');
+        guideEl.textContent = `✅ Catch ${favs}   |   ❌ Avoid 💦`;
+      }
+      saySpanish('¡Vamos a Santiago!', 'Catch favorites & dodge rain!', true, true);
       updateRoadHud();
 
       const ctx = canvas.getContext('2d');
@@ -2499,15 +2790,16 @@
         roadWon = true;
         stopChapterLoops();
         SFX.fanfare();
-        saySpanish('¡Feliz Navidad, Santiago!', 'You filled your bucket and reached Santiago Cathedral!', true);
+        spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 34);
+        saySpanish('¡Feliz Navidad, Santiago!', 'You reached the Cathedral! ⛪', true, true);
         setTimeout(() => {
           document.getElementById('modal-emoji').textContent = '⛪🎄🪣';
           document.getElementById('modal-title').textContent = '¡Feliz Navidad, Santiago!';
-          document.getElementById('modal-msg').textContent = `${TURN_PLAYERS[activePlayer].label} filled the Favorite Things Bucket (${BUCKET_GOAL}/${BUCKET_GOAL}), dodged the rain, and lit all ${ROAD_ARCHES.length} arches while Pop, Nan, Baby Lottie & Rosie cheered at Santiago Cathedral!`;
+          document.getElementById('modal-msg').textContent = `${TURN_PLAYERS[activePlayer].label} filled the Bucket (${BUCKET_GOAL}/${BUCKET_GOAL}) & lit all ${ROAD_ARCHES.length} arches! Pop, Nan, Baby Lottie & Rosie are cheering!`;
           document.getElementById('sticker-book-container').style.display = 'none';
           document.getElementById('btn-play-again').style.display = 'inline-block';
           document.getElementById('win-modal').classList.add('open');
-        }, 550);
+        }, 650);
       }
 
       function roadLoop() {
@@ -2541,6 +2833,24 @@
 
           if (roadSplashTimer > 0) roadSplashTimer--;
           const driveSpeed = roadSplashTimer > 0 ? 2.1 : 3.5;
+
+          // Car sparkle / tire trail particles!
+          if (tick % 4 === 0) {
+            const carX = getRoadCenter(roadDist, W) + roadCarNormX * roadHalf;
+            const trailCol = activePlayer === 'isla'
+              ? (tick % 8 === 0 ? '#ff80ab' : '#ffd54f')
+              : (tick % 8 === 0 ? '#69f0ae' : '#ffd54f');
+            roadParticles.push({
+              x: carX + (Math.random() - 0.5) * 28,
+              y: carScreenY + 38,
+              vx: (Math.random() - 0.5) * 0.7,
+              vy: 1.8 + Math.random() * 1.1,
+              life: 18,
+              color: trailCol,
+              r: 2.6 + Math.random() * 1.8
+            });
+          }
+
           // If at cathedral gate but bucket isn't full yet, cruise softly right outside Plaza so kid can catch remaining treats!
           if (roadDist < ROAD_GOAL - 80 || roadBucket.length >= BUCKET_GOAL) {
             roadDist += driveSpeed;
@@ -2573,6 +2883,7 @@
               playTone(440 + idx * 65, 'triangle', 0.22, 0.16);
               saySpanish(arch.es, arch.en);
               const cx = getRoadCenter(arch.dist, W);
+              roadRings.push({ x: cx, y: carScreenY - 30, r: 22, maxR: roadHalf * 1.15, color: arch.c, life: 24, maxLife: 24 });
               for (let p = 0; p < 16; p++) {
                 roadParticles.push({
                   x: cx + (Math.random() - 0.5) * roadHalf * 1.6,
@@ -2713,10 +3024,10 @@
             ctx.moveTo(-12, -22 + dropOff); ctx.lineTo(-14, -15 + dropOff);
             ctx.moveTo(12, -20 + dropOff); ctx.lineTo(10, -13 + dropOff);
             ctx.stroke();
-            if (roadDist < 950) {
-              ctx.fillStyle = '#81d4fa';
-              ctx.font = '900 11px system-ui, sans-serif';
-              ctx.fillText('DODGE!', 0, -27);
+            if (roadDist < 1800) {
+              ctx.fillStyle = '#ff8a80';
+              ctx.font = '900 12px system-ui, sans-serif';
+              ctx.fillText('❌ DODGE', 0, -28);
             }
             ctx.restore();
           } else {
@@ -2732,10 +3043,10 @@
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(o.item.emo, 0, 1);
-            if (roadBucket.length < 2) {
-              ctx.fillStyle = '#ffe082';
-              ctx.font = '900 11px system-ui, sans-serif';
-              ctx.fillText('CATCH!', 0, -29);
+            if (roadBucket.length < 3) {
+              ctx.fillStyle = '#b9f6ca';
+              ctx.font = '900 12px system-ui, sans-serif';
+              ctx.fillText('✅ CATCH', 0, -29);
             }
             ctx.restore();
           }
@@ -2746,23 +3057,26 @@
             if (o.kind === 'rain') {
               if (rosieShield) {
                 SFX.sparkle();
+                roadRings.push({ x: ox, y: sy, r: 16, maxR: 62, color: '#ffd54f', life: 18, maxLife: 18 });
                 for (let p = 0; p < 10; p++) {
                   roadParticles.push({ x: ox, y: sy, vx: (Math.random()-0.5)*5, vy: (Math.random()-0.5)*5, life: 22, color: '#ffd54f', r: 4 });
                 }
-                saySpanish('¡Escudo de Rosie!', 'Rosie\'s Golden Bell blocked the puddle!');
+                saySpanish('¡Escudo de Rosie!', 'Rosie blocked the rain! 🔔');
               } else {
                 SFX.splash();
                 roadSplashTimer = 30;
+                roadRings.push({ x: ox, y: sy, r: 14, maxR: 56, color: '#4fc3f7', life: 18, maxLife: 18 });
                 for (let p = 0; p < 14; p++) {
                   roadParticles.push({ x: ox, y: sy, vx: (Math.random()-0.5)*6, vy: (Math.random()-0.5)*6, life: 24, color: '#4fc3f7', r: 4 });
                 }
-                saySpanish('¡Cuidado! ¡Lluvia!', 'Steer around the rain puddles!');
+                saySpanish('¡Cuidado! ¡Lluvia!', 'Watch out for rain! 💦');
               }
             } else {
               SFX.sparkle();
+              roadRings.push({ x: ox, y: sy, r: 14, maxR: 66, color: '#69f0ae', life: 20, maxLife: 20 });
               if (roadBucket.length < BUCKET_GOAL) {
                 roadBucket.push(o.item.emo);
-                updateRoadHud();
+                updateRoadHud(true);
               }
               addStars(2, o.item.st);
               saySpanish(o.item.es, o.item.en);
@@ -2872,6 +3186,23 @@
           ctx.restore();
         }
 
+        // Expanding celebration rings (catches & arches)
+        for (let i = roadRings.length - 1; i >= 0; i--) {
+          const rg = roadRings[i];
+          rg.life--;
+          const t = 1 - rg.life / rg.maxLife;
+          const rad = rg.r + (rg.maxR - rg.r) * t;
+          ctx.save();
+          ctx.strokeStyle = rg.color;
+          ctx.globalAlpha = Math.max(0, 1 - t);
+          ctx.lineWidth = 4 * (1 - t * 0.5);
+          ctx.beginPath();
+          ctx.arc(rg.x, rg.y, rad, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+          if (rg.life <= 0) roadRings.splice(i, 1);
+        }
+
         // Particles
         for (let i = roadParticles.length - 1; i >= 0; i--) {
           const p = roadParticles[i];
@@ -2879,6 +3210,25 @@
           ctx.fillStyle = p.color;
           ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
           if (p.life <= 0) roadParticles.splice(i, 1);
+        }
+
+        // Friendly visual steering hint until kid steers once
+        if (!roadHasSteered && tick < 320 && !roadWon) {
+          const hintY = carScreenY - 96 + Math.sin(tick * 0.14) * 6;
+          ctx.save();
+          ctx.fillStyle = 'rgba(17, 26, 56, 0.9)';
+          ctx.strokeStyle = '#ffd54f';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(W * 0.5 - 146, hintY - 22, 292, 44, 22);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#fff8e1';
+          ctx.font = '900 16px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('👈 DRAG CAR OR TAP ARROWS 👉', W * 0.5, hintY);
+          ctx.restore();
         }
 
         plazaAnimFrame = requestAnimationFrame(roadLoop);
@@ -2895,7 +3245,7 @@
       document.getElementById('rosie-feed-tag').textContent = '🐱 ¡Miau! Feed 6 Fish Skins!';
       refillFishSkins(true);
       document.getElementById('feed-rosie-modal').classList.add('open');
-      saySpanish('¡Pescado para Rosie!', 'Feed Rosie 6 fish skins for a Special Bonus!', true);
+      saySpanish('¡Pescado para Rosie!', 'Feed Rosie 6 fish skins! 🐟', true, true);
     }
     function refillFishSkins(silent = false) {
       if (!silent) SFX.pop();
@@ -2906,12 +3256,13 @@
       grid.innerHTML = '';
       for (let i = 0; i < 6; i++) {
         const btn = document.createElement('button');
-        btn.className = 'tap-food-btn';
+        btn.className = 'tap-food-btn kid-bob';
         btn.style.background = 'linear-gradient(180deg, #4dd0e1, #0097a7)';
         btn.textContent = '🐟';
         btn.onclick = (ev) => {
           if (btn.classList.contains('done')) return;
           btn.classList.add('done');
+          btn.classList.remove('kid-bob');
           plateFedCount++;
           fishSkinsFed++;
           document.getElementById('plate-fish-count').textContent = plateFedCount;
@@ -2933,11 +3284,12 @@
             SFX.fanfare();
             document.getElementById('rosie-feed-tag').textContent = '😻 ¡Seis Pescados! BONUS!';
             document.getElementById('rosie-bonus-banner').classList.add('show');
-            saySpanish('¡Seis pescados para Rosie!', 'Rosie Special Bonus +12 ⭐ & Golden Bell Shield!', true);
+            spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 26);
+            saySpanish('¡Seis pescados para Rosie!', 'Bonus +12 ⭐ & Bell Shield!', true, true);
             spawnBurst(ev.clientX, ev.clientY, '🌟 +12 ⭐ ROSIE BONUS!');
           } else {
             document.getElementById('rosie-feed-tag').textContent = `😻 ¡Ñam! (${plateFedCount}/6)`;
-            saySpanish('¡Pescado para Rosie!', `Rosie ate ${plateFedCount} of 6 fish skins!`);
+            saySpanish('¡Pescado para Rosie!', `Rosie ate ${plateFedCount}/6 fish skins!`);
             spawnBurst(ev.clientX, ev.clientY, '🐟 +2 ⭐');
           }
         };
@@ -2968,7 +3320,7 @@
         div.className = 'sticker-tile';
         div.style.opacity = has ? '1' : '0.48';
         div.innerHTML = `<div class="st-emo">${has ? st.emo : '🔒'}</div><div class="st-es">${st.es}</div><div class="st-en">${st.en}</div>`;
-        div.onclick = () => { SFX.sparkle(); saySpanish(st.es, st.en, true); };
+        div.onclick = () => { SFX.sparkle(); saySpanish(st.es, st.en, true, true); };
         grid.appendChild(div);
       });
       document.getElementById('sticker-book-container').style.display = 'block';
