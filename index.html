@@ -1050,6 +1050,160 @@
       animation: charBreathe 3.0s ease-in-out infinite;
       pointer-events: none;
     }
+
+    /* CHAPTER 2: CHANGING COZY HOUSE MAZE + COLOR-FILL COMPANION */
+    .maze-layout {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      gap: 12px;
+      padding: 10px 12px;
+      align-items: stretch;
+    }
+    .maze-board-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 224, 130, 0.6);
+      background: #2b1d16;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+    }
+    #maze-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: pointer;
+    }
+    .maze-tip-pill {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      z-index: 12;
+      pointer-events: none;
+      background: rgba(16, 26, 58, 0.88);
+      border: 2px solid #ffd54f;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #fff8e1;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+    .color-companion-panel {
+      width: clamp(195px, 24vw, 248px);
+      background: rgba(16, 26, 58, 0.92);
+      border: 3px solid #ffd54f;
+      border-radius: 22px;
+      padding: 10px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.5);
+    }
+    .color-panel-title {
+      font-size: clamp(14px, 1.9vw, 17px);
+      font-weight: 900;
+      color: #ffe082;
+      line-height: 1.15;
+    }
+    .color-art-wrap {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 140px;
+      position: relative;
+    }
+    .color-art-wrap svg {
+      width: min(195px, 100%);
+      height: auto;
+      max-height: 220px;
+      filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45));
+    }
+    .color-art-wrap.celebrating svg {
+      animation: happyJump 0.7s ease-in-out infinite;
+    }
+    .color-part {
+      transition: fill 0.55s ease, opacity 0.55s ease, filter 0.45s ease;
+    }
+    .color-part.unfilled {
+      fill: rgba(255, 250, 235, 0.14) !important;
+      stroke: rgba(255, 236, 179, 0.65);
+      stroke-width: 2.6;
+      stroke-dasharray: 5 4;
+    }
+    .color-part.filled {
+      stroke: #fff9e6;
+      stroke-width: 2.4;
+      stroke-dasharray: none;
+      filter: drop-shadow(0 0 8px rgba(255, 224, 130, 0.55));
+    }
+    .maze-checklist {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .maze-goal-chip {
+      background: rgba(255, 255, 255, 0.09);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 5px 6px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #cfd8dc;
+      transition: transform 0.2s, background 0.25s, border-color 0.25s;
+    }
+    .maze-goal-chip.done {
+      background: linear-gradient(180deg, rgba(105, 240, 174, 0.3), rgba(0, 200, 83, 0.25));
+      border-color: #69f0ae;
+      color: #ffffff;
+      transform: scale(1.04);
+    }
+    .maze-door-status {
+      margin-top: 6px;
+      width: 100%;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 224, 130, 0.35);
+      color: #ffe082;
+    }
+    .maze-door-status.ready {
+      background: linear-gradient(90deg, #ffb300, #ff6f00);
+      border-color: #fffde7;
+      color: #241200;
+      animation: ctaGlowPulse 1.1s ease-in-out infinite;
+    }
+    #mini-game-canvas {
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 560 / 310;
+      border-radius: 22px;
+      border: 3px solid #ffd54f;
+      background: #1a2448;
+      display: block;
+      margin: 6px auto 4px;
+      touch-action: none;
+      cursor: crosshair;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.5);
+    }
+    @media (max-width: 700px) {
+      .maze-layout { flex-direction: column; }
+      .color-companion-panel { width: 100%; flex-direction: row; gap: 10px; padding: 8px 10px; }
+      .color-art-wrap { min-height: 82px; width: 100px; flex: 0 0 100px; }
+    }
   </style>
 </head>
 <body>
@@ -1167,10 +1321,10 @@
       </div>
     </div>
 
-    <!-- CHAPTER 2: INSIDE THE SANTIAGO HOUSE (ONE CLEAR FOCUS PER STEP!) -->
+    <!-- CHAPTER 2: CHANGING COZY HOUSE MAZE + COLOR-FILL UNICORN/DINO + AWAKE LOTTIE DOORWAY -->
     <section id="screen-house" class="screen">
       <div class="play-header">
-        <div class="play-title" id="house-header-title">🏠 Inside the House</div>
+        <div class="play-title" id="house-header-title">🏠 Cozy House Maze</div>
         <div class="journey-crumbs">
           <span class="crumb done">1. 🏂</span>
           <span class="crumb active">2. 🏠</span>
@@ -1179,14 +1333,43 @@
       </div>
       <div id="arena-house" class="arena">
         <div class="house-bg"></div>
-        <div class="house-window">❄️🌟</div>
-        <div class="house-fireplace">🔥🧦🎄</div>
-        <div class="house-content">
+
+        <!-- VIEW A: CHANGING HOUSE MAZE -->
+        <div id="house-maze-view" class="maze-layout">
+          <div class="maze-board-wrap" id="maze-board-wrap">
+            <div class="maze-tip-pill" id="maze-tip-pill">👆 Drag or Tap! &nbsp;·&nbsp; 🤫 Go Around Sleeping Lottie!</div>
+            <canvas id="maze-canvas"></canvas>
+          </div>
+          <aside class="color-companion-panel">
+            <div class="color-panel-title" id="color-panel-title">🦄 Color Your Unicorn!</div>
+            <div class="color-art-wrap" id="color-art-wrap"></div>
+            <div class="maze-checklist" id="maze-checklist"></div>
+            <div class="maze-door-status" id="maze-door-status">🔒 Fill 4 Colors to Open 🚪</div>
+          </aside>
+        </div>
+
+        <!-- VIEW B: AWAKE BABY LOTTIE DOORWAY (AFTER COLORING UNICORN/DINO!) -->
+        <div id="house-door-view" class="house-content" style="display:none;">
+          <div class="house-window">❄️🌟</div>
+          <div class="house-fireplace">🔥🧦🎄</div>
           <div id="house-card" class="house-activity-card"></div>
           <div id="house-footer-bar" class="house-footer-bar"></div>
         </div>
       </div>
     </section>
+
+    <!-- PLAYROOM CANVAS MINI-GAME MODAL (LUCA LASER BLASTER / ISLA UNICORN MAGIC WAND!) -->
+    <div id="kid-mini-modal" class="modal-backdrop">
+      <div class="modal-card" style="max-width:620px; padding:14px 18px;" onclick="event.stopPropagation()">
+        <h2 id="mini-title">🎯 Blast the Moving Targets!</h2>
+        <p id="mini-prompt" style="font-size:14px; font-weight:800; color:#e1f5fe; margin:0 0 6px;">Tap the moving targets to fire!</p>
+        <div style="display:inline-block; background:rgba(255,213,79,0.2); border:2px solid #ffd54f; border-radius:999px; padding:4px 14px; font-weight:900; font-size:14px; color:#ffe082; margin-bottom:4px;" id="mini-score-pill">🎯 0 / 4</div>
+        <canvas id="mini-game-canvas" width="560" height="310"></canvas>
+        <div id="mini-done-row" class="big-cta-row" style="display:none;">
+          <button id="btn-mini-done" class="big-cta cta-pulse" onclick="closeKidMiniModal()">🎨 Color Splashed! Back to Maze ▶</button>
+        </div>
+      </div>
+    </div>
 
     <!-- CHAPTER 3: TOP-DOWN SANTIAGO ROAD MAP & CHRISTMAS LIGHTS -->
     <section id="screen-plaza" class="screen">
@@ -1416,13 +1599,104 @@
       osc.stop(now + dur + 0.02);
     }
 
+    function playNoiseBurst(dur, filterFreq = 1200, q = 1.5, vol = 0.16, delay = 0, filterType = 'bandpass') {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const sampleRate = ctx.sampleRate || 44100;
+      const length = Math.max(1, Math.floor(sampleRate * dur));
+      const buf = ctx.createBuffer(1, length, sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const filter = ctx.createBiquadFilter();
+      filter.type = filterType;
+      filter.frequency.setValueAtTime(filterFreq, ctx.currentTime + delay);
+      filter.Q.setValueAtTime(q, ctx.currentTime + delay);
+      const gain = ctx.createGain();
+      const now = ctx.currentTime + delay;
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + Math.min(0.02, dur * 0.2));
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(now);
+      src.stop(now + dur + 0.02);
+    }
+
+    function playBabyGiggleBurst(count = 5) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const baseNotes = [640, 760, 700, 860, 790, 940];
+      for (let i = 0; i < count; i++) {
+        const d = i * 0.088;
+        const f = baseNotes[i % baseNotes.length] + (Math.random() * 30 - 15);
+        const now = ctx.currentTime + d;
+        const osc = ctx.createOscillator();
+        const over = ctx.createOscillator();
+        const formant = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        over.type = 'sine';
+        osc.frequency.setValueAtTime(f * 0.86, now);
+        osc.frequency.exponentialRampToValueAtTime(f * 1.18, now + 0.045);
+        osc.frequency.exponentialRampToValueAtTime(f * 0.96, now + 0.082);
+        over.frequency.setValueAtTime(f * 1.95, now);
+        over.frequency.exponentialRampToValueAtTime(f * 2.25, now + 0.045);
+        formant.type = 'bandpass';
+        formant.frequency.setValueAtTime(1350 + i * 70, now);
+        formant.Q.setValueAtTime(2.6, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.22, now + 0.016);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.084);
+        osc.connect(formant);
+        over.connect(formant);
+        formant.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now); over.start(now);
+        osc.stop(now + 0.095); over.stop(now + 0.095);
+        playNoiseBurst(0.04, 2400, 2.0, 0.035, d);
+      }
+    }
+
     const SFX = {
       pop: () => playTone(320, 'sine', 0.12, 0.18, 660),
+      step: () => playTone(260, 'sine', 0.045, 0.06, 330),
       jump: () => playTone(240, 'sine', 0.18, 0.18, 620),
       boing: () => { playTone(170, 'sine', 0.24, 0.18, 390); },
       splash: () => { playTone(320, 'triangle', 0.14, 0.15, 110); playTone(180, 'sine', 0.18, 0.13, 80, 0.06); },
-      giggle: () => [660, 880, 784, 1046].forEach((f, i) => playTone(f, 'sine', 0.11, 0.12, f * 1.12, i * 0.075)),
-      tickleGiggle: () => [720, 960, 820, 1080, 900, 1180].forEach((f, i) => playTone(f, 'sine', 0.08, 0.12, f * 1.16, i * 0.055)),
+      giggle: () => playBabyGiggleBurst(4),
+      tickleGiggle: () => playBabyGiggleBurst(6),
+      babyGiggle: () => playBabyGiggleBurst(6),
+      cough: () => {
+        // Playful two-beat kid cough ("ahem-cough!")
+        playTone(230, 'sawtooth', 0.09, 0.14, 105, 0);
+        playNoiseBurst(0.11, 950, 1.3, 0.24, 0.01);
+        playTone(205, 'sawtooth', 0.11, 0.15, 92, 0.19);
+        playNoiseBurst(0.14, 880, 1.2, 0.26, 0.2);
+      },
+      shhh: () => {
+        // Soft "Shhhhh!" whisper when bumping Sleeping Baby Lottie
+        playNoiseBurst(0.34, 2700, 2.2, 0.14, 0, 'bandpass');
+        playTone(520, 'sine', 0.14, 0.05, 420, 0.02);
+      },
+      laserPew: () => {
+        // Classic toy laser blaster PEW-PEW!
+        playTone(1480, 'sawtooth', 0.13, 0.14, 220, 0);
+        playTone(980, 'square', 0.11, 0.08, 180, 0.01);
+      },
+      targetHit: () => {
+        playTone(520, 'triangle', 0.09, 0.16, 880, 0);
+        playTone(880, 'sine', 0.14, 0.16, 1320, 0.06);
+      },
+      wandZap: () => {
+        // Shimmering fairy/unicorn magic wand zap!
+        [784, 1046, 1318, 1568].forEach((f, i) => playTone(f, 'sine', 0.11, 0.12, f * 1.15, i * 0.035));
+      },
+      colorSplash: () => {
+        [440, 554, 659, 880, 1108].forEach((f, i) => playTone(f, 'triangle', 0.15, 0.13, null, i * 0.055));
+      },
       sparkle: () => [523, 659, 784, 1046].forEach((f, i) => playTone(f, 'triangle', 0.16, 0.11, null, i * 0.055)),
       thwip: () => { playTone(520, 'sawtooth', 0.08, 0.14, 170); playTone(260, 'sine', 0.1, 0.16, 540, 0.06); },
       meow: () => { playTone(620, 'triangle', 0.15, 0.14, 860); playTone(860, 'triangle', 0.22, 0.13, 480, 0.13); },
@@ -1562,6 +1836,8 @@
         snowBigJumps: false,
         snowBoostDone: false,
         houseStep: 0,
+        mazeColored: [],
+        rosieShield: false,
         roadDist: 0,
         roadBucket: [],
         roadCarNormX: 0
@@ -1575,7 +1851,7 @@
     };
 
     try {
-      const savedProg = localStorage.getItem('santiago_progress_v1');
+      const savedProg = localStorage.getItem('santiago_progress_v2');
       if (savedProg) {
         const parsed = JSON.parse(savedProg);
         ['isla', 'luca', 'pop'].forEach(k => {
@@ -1588,7 +1864,9 @@
               snowScroll: Math.max(0, Number(p.snowScroll) || 0),
               snowBigJumps: !!p.snowBigJumps,
               snowBoostDone: !!p.snowBoostDone,
-              houseStep: Math.max(0, Math.min(3, Number(p.houseStep) || 0)),
+              houseStep: Math.max(0, Math.min(1, Number(p.houseStep) || 0)),
+              mazeColored: Array.isArray(p.mazeColored) ? p.mazeColored.slice(0, 4) : [],
+              rosieShield: !!p.rosieShield,
               roadDist: Math.max(0, Number(p.roadDist) || 0),
               roadBucket: Array.isArray(p.roadBucket) ? p.roadBucket.slice(0, 6) : [],
               roadCarNormX: Math.max(-0.82, Math.min(0.82, Number(p.roadCarNormX) || 0))
@@ -1599,12 +1877,13 @@
     } catch (e) {}
 
     function persistPlayerProgress() {
-      try { localStorage.setItem('santiago_progress_v1', JSON.stringify(playerProgress)); } catch (e) {}
+      try { localStorage.setItem('santiago_progress_v2', JSON.stringify(playerProgress)); } catch (e) {}
     }
 
     function saveCurrentPlayerProgress() {
       if (!playerProgress[activePlayer]) playerProgress[activePlayer] = makeFreshProgress();
       const p = playerProgress[activePlayer];
+      p.rosieShield = !!rosieShield;
       if (currentScreen === 'snowboard') {
         p.screen = 'snowboard';
         p.snowScroll = snowScroll;
@@ -1613,6 +1892,7 @@
       } else if (currentScreen === 'house') {
         p.screen = 'house';
         p.houseStep = houseStep;
+        p.mazeColored = [...mazeColored];
       } else if (currentScreen === 'plaza') {
         p.screen = 'plaza';
         p.roadDist = roadDist;
@@ -1631,7 +1911,7 @@
 
     function describePlayerProgress(key) {
       const p = playerProgress[key] || makeFreshProgress();
-      if (p.screen === 'house') return { pill: '🏠 Back Inside the House!', cta: '🏠 Back to House! ▶' };
+      if (p.screen === 'house') return { pill: '🏠 Back to the House Maze!', cta: '🏠 Back to Maze! ▶' };
       if (p.screen === 'plaza') return { pill: '🚗 Back to Driving to Santiago!', cta: '🚗 Keep Driving! ▶' };
       if (p.snowScroll > 350) return { pill: '🏂 Back to Snowboarding!', cta: '🏂 Keep Riding! ▶' };
       return { pill: '🏂 Snowboarding Time!', cta: '🏂 Let\'s Go! ▶' };
@@ -1646,7 +1926,7 @@
     function resumePlayerAdventure(key) {
       const p = playerProgress[key] || makeFreshProgress();
       if (p.screen === 'house') {
-        enterHouseChapter(p.houseStep);
+        enterHouseChapter(p);
       } else if (p.screen === 'plaza') {
         goOutsideToPlaza(p);
       } else {
@@ -1706,6 +1986,7 @@
       saveCurrentPlayerProgress();
       stopChapterLoops();
       document.getElementById('mountain-boost-modal').classList.remove('open');
+      document.getElementById('kid-mini-modal').classList.remove('open');
       document.getElementById('feed-rosie-modal').classList.remove('open');
       document.getElementById('foggy-overlay').classList.remove('active');
       turnPaused = true;
@@ -1725,6 +2006,7 @@
       SFX.sparkle();
       document.getElementById('pass-ipad-modal').classList.remove('open');
       document.getElementById('mountain-boost-modal').classList.remove('open');
+      document.getElementById('kid-mini-modal').classList.remove('open');
       document.getElementById('win-modal').classList.remove('open');
       document.getElementById('foggy-overlay').classList.remove('active');
       turnSecondsLeft = turnDurationSec;
@@ -1740,6 +2022,7 @@
       if (turnRosterMode === 'off' || turnPaused || currentScreen === 'home') return;
       const anyModal =
         document.getElementById('mountain-boost-modal').classList.contains('open') ||
+        document.getElementById('kid-mini-modal').classList.contains('open') ||
         document.getElementById('feed-rosie-modal').classList.contains('open') ||
         document.getElementById('win-modal').classList.contains('open') ||
         document.getElementById('foggy-overlay').classList.contains('active') ||
@@ -1776,8 +2059,8 @@
       b.classList.add('show');
       setTimeout(() => b.classList.remove('show'), 1800);
       if (who === 'rosie') SFX.meow();
-      else if (who === 'luca') SFX.thwip();
-      else if (who === 'lottie') SFX.giggle();
+      else if (who === 'luca') SFX.laserPew();
+      else if (who === 'lottie') SFX.babyGiggle();
       else SFX.sparkle();
       saySpanish(es, en, true, false);
       const stKey = who === 'rosie' ? 'rosie' : (who === 'lottie' ? 'lottie' : (who === 'nan' ? 'nan' : 'hola'));
@@ -1787,6 +2070,8 @@
 
     function choosePlayer(who, silent = false) {
       activePlayer = who;
+      rosieShield = !!(playerProgress[who] && playerProgress[who].rosieShield);
+      updateRosieHud();
       ['isla', 'luca', 'pop'].forEach(k => {
         const btn = document.getElementById(`pick-player-${k}`);
         if (btn) btn.classList.toggle('selected', k === who);
@@ -1804,15 +2089,18 @@
       document.getElementById(`screen-${name}`).classList.add('active');
       document.getElementById('btn-home').style.display = name === 'home' ? 'none' : 'inline-flex';
       const banner = document.getElementById('spanish-banner');
-      if (banner) banner.classList.toggle('bottom-mode', name === 'snowboard' || name === 'plaza');
+      if (banner) banner.classList.toggle('bottom-mode', name === 'snowboard' || name === 'plaza' || (name === 'house' && houseStep === 0));
       currentScreen = name;
     }
 
     let snowAnimFrame = null;
     let plazaAnimFrame = null;
+    let mazeAnimFrame = null;
+    let miniAnimFrame = null;
     let plazaSpawnTimer = null;
     let houseQuietTimer = null;
     let rosieShield = false;
+    let mazeColored = new Set();
 
     function updateRosieHud() {
       const btn = document.getElementById('btn-feed-rosie');
@@ -1824,6 +2112,8 @@
     function stopChapterLoops() {
       if (snowAnimFrame) { cancelAnimationFrame(snowAnimFrame); snowAnimFrame = null; }
       if (plazaAnimFrame) { cancelAnimationFrame(plazaAnimFrame); plazaAnimFrame = null; }
+      if (mazeAnimFrame) { cancelAnimationFrame(mazeAnimFrame); mazeAnimFrame = null; }
+      if (miniAnimFrame) { cancelAnimationFrame(miniAnimFrame); miniAnimFrame = null; }
       if (plazaSpawnTimer) { clearInterval(plazaSpawnTimer); plazaSpawnTimer = null; }
       if (houseQuietTimer) { clearInterval(houseQuietTimer); houseQuietTimer = null; }
     }
@@ -1906,17 +2196,21 @@
       } else if (kind === 'cough') {
         document.getElementById('mb-title').textContent = '😮‍💨 Cover Your Cough!';
         document.getElementById('mb-prompt').textContent = 'Tap 3 times to cover into your elbow!';
+        SFX.cough();
         saySpanish('¡Cubre la tos, Isla!', 'Cover your cough 3 times!', true, true);
         let covers = 0;
         stage.innerHTML = `
-          <div class="treat-char-col"><img src="${ASSETS.isla}" alt="Isla" /><span class="name-tag" id="mb-cough-tag">😮‍💨 (0/3)</span></div>
+          <div class="treat-char-col" id="mb-isla-cough-col"><img src="${ASSETS.isla}" alt="Isla" /><span class="name-tag" id="mb-cough-tag">😮‍💨 (0/3)</span></div>
           <button id="mb-elbow-btn" class="big-elbow-btn cta-pulse">💪 TAP!<br/>COVER COUGH!</button>
           <div class="treat-char-col"><img src="${ASSETS.pop}" alt="Pop" /><span class="name-tag">😎 Pop</span></div>`;
         document.getElementById('mb-elbow-btn').onclick = (ev) => {
           covers++;
-          SFX.sparkle();
+          SFX.cough();
+          setTimeout(() => SFX.sparkle(), 260);
+          const col = document.getElementById('mb-isla-cough-col');
+          if (col) { col.classList.remove('bouncing'); void col.offsetWidth; col.classList.add('bouncing'); }
           document.getElementById('mb-cough-tag').textContent = `💪 Covered! (${covers}/3)`;
-          spawnBurst(ev.clientX, ev.clientY, '💪 COVERED!');
+          spawnBurst(ev.clientX, ev.clientY, '💪 *COUGH!* COVERED!');
           if (covers >= 3) {
             document.getElementById('mb-elbow-btn').style.display = 'none';
             addStars(10, 'salud');
@@ -2363,14 +2657,1093 @@
     }
 
     // =========================================================================
-    // CHAPTER 2: INSIDE THE COZY HOUSE (FRESH UNICORN/BARBIE vs NERF/4WD!)
+    // CHAPTER 2: CHANGING COZY HOUSE MAZE + COLOR-FILL UNICORN/DINO + MINI-GAMES
     // =========================================================================
-    let houseStep = 0;
-    function enterHouseChapter(savedStep = 0) {
+    let houseStep = 0; // 0 = Changing House Maze, 1 = Awake Baby Lottie Doorway
+    let rosieCompleteCallback = null;
+
+    const MAZE_COLS = 7;
+    const MAZE_ROWS = 5;
+    let mazeGrid = [];
+    let mazeStops = {};
+    let mazeLottieCell = { c: 3, r: 2 };
+    let mazeStartCell = { c: 0, r: 2 };
+    let mazeExitCell = { c: 6, r: 2 };
+    let mazePlayer = { c: 0, r: 2, vx: 0, vy: 2, facing: 1 };
+    let mazePathQueue = [];
+    let mazeTrail = [];
+    let mazeParticles = [];
+    let mazeShhhTimer = 0;
+    let mazeTiptoeAwarded = false;
+    let mazeStepCooldown = 0;
+    let mazeDragging = false;
+    let mazeInputsBound = false;
+    let mazeTick = 0;
+    let mazeDoorHintTimer = 0;
+    let mazeModalLock = false;
+
+    function buildCompanionSvg(player) {
+      if (player === 'luca') {
+        return `
+          <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-label="Luca's Dinosaur">
+            <!-- Part 1: Tail & Stompy Feet (Rosie) -->
+            <g class="color-part unfilled" data-part="rosie" fill="#26a69a">
+              <path d="M 74 132 Q 30 132 16 108 Q 28 156 76 154 Z" />
+              <rect x="76" y="146" width="22" height="36" rx="10" />
+              <rect x="116" y="146" width="22" height="36" rx="10" />
+            </g>
+            <!-- Part 2: Bright Orange/Gold Spikes (Blaster) -->
+            <g class="color-part unfilled" data-part="play" fill="#ff7043">
+              <polygon points="56,118 44,104 68,108" />
+              <polygon points="74,98 62,80 86,88" />
+              <polygon points="94,82 86,62 108,74" />
+              <polygon points="116,66 112,46 130,60" />
+            </g>
+            <!-- Part 0: Emerald Green Dino Body & Belly (Nan) -->
+            <g class="color-part unfilled" data-part="nan" fill="#66bb6a">
+              <ellipse cx="106" cy="126" rx="44" ry="34" />
+              <ellipse cx="118" cy="134" rx="22" ry="20" fill="#c5e1a5" />
+            </g>
+            <!-- Part 3: Mighty Head & Golden Crown (Paint) -->
+            <g class="color-part unfilled" data-part="paint" fill="#43a047">
+              <rect x="114" y="54" width="72" height="50" rx="24" />
+              <path d="M 134 54 L 138 30 L 150 44 L 160 28 L 168 44 L 178 32 L 176 54 Z" fill="#ffd54f" />
+            </g>
+            <!-- Always-visible cute details -->
+            <circle cx="154" cy="72" r="5.5" fill="#1a237e" />
+            <circle cx="156" cy="70" r="2" fill="#ffffff" />
+            <path d="M 142 90 Q 162 98 178 88" fill="none" stroke="#1b5e20" stroke-width="3.5" stroke-linecap="round" />
+            <polygon points="150,92 154,99 158,92" fill="#ffffff" />
+            <polygon points="163,92 167,99 171,92" fill="#ffffff" />
+            <path d="M 142 122 Q 158 118 162 128" fill="none" stroke="#2e7d32" stroke-width="7" stroke-linecap="round" />
+          </svg>`;
+      }
+      return `
+        <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-label="Isla's Unicorn">
+          <!-- Part 1: Rainbow Tail & Sparkly Hooves (Rosie) -->
+          <g class="color-part unfilled" data-part="rosie" fill="#4dd0e1">
+            <path d="M 62 114 Q 20 100 18 144 Q 36 132 48 156 Q 62 146 66 128 Z" />
+            <rect x="66" y="146" width="18" height="36" rx="8" fill="#ffd54f" />
+            <rect x="92" y="148" width="18" height="34" rx="8" fill="#ff80ab" />
+            <rect x="122" y="146" width="18" height="36" rx="8" fill="#ffd54f" />
+          </g>
+          <!-- Part 2: Magical Rainbow Mane & Wing (Magic Wand) -->
+          <g class="color-part unfilled" data-part="play" fill="#ce93d8">
+            <path d="M 116 66 Q 82 68 88 94 Q 108 92 120 82 Z" />
+            <path d="M 112 86 Q 78 92 86 114 Q 106 112 122 100 Z" fill="#4fc3f7" />
+            <path d="M 88 108 Q 52 80 76 126 Q 94 134 114 118 Z" fill="#ff80ab" />
+          </g>
+          <!-- Part 0: Starry Pink Body & Head (Nan) -->
+          <g class="color-part unfilled" data-part="nan" fill="#f8bbd0">
+            <ellipse cx="102" cy="128" rx="44" ry="28" />
+            <path d="M 118 118 L 128 66 L 166 74 L 154 122 Z" />
+            <ellipse cx="156" cy="82" rx="30" ry="23" />
+          </g>
+          <!-- Part 3: Golden Horn & Princess Crown (Paint) -->
+          <g class="color-part unfilled" data-part="paint" fill="#ffd54f">
+            <polygon points="154,60 184,22 170,66" />
+            <path d="M 128 64 L 132 42 L 143 54 L 150 38 L 158 54 L 166 44 L 164 64 Z" fill="#ffca28" />
+          </g>
+          <!-- Always-visible cute face & heart -->
+          <circle cx="158" cy="78" r="4.8" fill="#1a237e" />
+          <circle cx="159.5" cy="76.5" r="1.8" fill="#ffffff" />
+          <circle cx="166" cy="88" r="4.5" fill="rgba(255,64,129,0.45)" />
+          <path d="M 164 94 Q 174 98 182 91" fill="none" stroke="#ad1457" stroke-width="3" stroke-linecap="round" />
+          <text x="92" y="135" font-size="18">⭐</text>
+        </svg>`;
+    }
+
+    function updateCompanionPanel() {
+      const isLuca = activePlayer === 'luca';
+      const title = document.getElementById('color-panel-title');
+      const art = document.getElementById('color-art-wrap');
+      const list = document.getElementById('maze-checklist');
+      const status = document.getElementById('maze-door-status');
+      if (!title || !art || !list || !status) return;
+
+      title.textContent = isLuca ? `🦖 Color Dino (${mazeColored.size}/4)` : `🦄 Color Unicorn (${mazeColored.size}/4)`;
+      if (!art.dataset.player || art.dataset.player !== activePlayer) {
+        art.dataset.player = activePlayer;
+        art.innerHTML = buildCompanionSvg(activePlayer);
+      }
+
+      art.querySelectorAll('.color-part').forEach(g => {
+        const key = g.getAttribute('data-part');
+        const filled = mazeColored.has(key);
+        g.classList.toggle('filled', filled);
+        g.classList.toggle('unfilled', !filled);
+      });
+      art.classList.toggle('celebrating', mazeColored.size >= 4);
+
+      const goals = [
+        { key: 'nan', label: '📖 Nan' },
+        { key: 'rosie', label: '🐱 Rosie' },
+        { key: 'play', label: isLuca ? '🎯 Blaster' : '🦄 Wand' },
+        { key: 'paint', label: '🎨 Paint' }
+      ];
+      list.innerHTML = goals.map(g => {
+        const done = mazeColored.has(g.key);
+        return `<div class="maze-goal-chip ${done ? 'done' : ''}">${done ? '✅ ' : ''}${g.label}</div>`;
+      }).join('');
+
+      if (mazeColored.size >= 4) {
+        status.textContent = '🚪✨ GO TO DOOR! ▶';
+        status.classList.add('ready');
+      } else {
+        const left = 4 - mazeColored.size;
+        status.textContent = `🔒 ${left} More to Open 🚪`;
+        status.classList.remove('ready');
+      }
+    }
+
+    function mazeNeighbors(c, r, blockCell = null) {
+      const cell = mazeGrid[r][c];
+      const out = [];
+      if (!cell.n && r > 0) out.push({ c, r: r - 1 });
+      if (!cell.s && r < MAZE_ROWS - 1) out.push({ c, r: r + 1 });
+      if (!cell.w && c > 0) out.push({ c: c - 1, r });
+      if (!cell.e && c < MAZE_COLS - 1) out.push({ c: c + 1, r });
+      if (blockCell) {
+        return out.filter(n => !(n.c === blockCell.c && n.r === blockCell.r));
+      }
+      return out;
+    }
+
+    function mazeShortestPath(from, to, avoidLottie = true) {
+      if (from.c === to.c && from.r === to.r) return [];
+      const block = avoidLottie ? mazeLottieCell : null;
+      if (block && to.c === block.c && to.r === block.r) return null;
+      const key = (p) => `${p.c},${p.r}`;
+      const q = [from];
+      const prev = new Map();
+      prev.set(key(from), null);
+      while (q.length > 0) {
+        const cur = q.shift();
+        if (cur.c === to.c && cur.r === to.r) {
+          const path = [];
+          let step = cur;
+          while (step && !(step.c === from.c && step.r === from.r)) {
+            path.unshift(step);
+            step = prev.get(key(step));
+          }
+          return path;
+        }
+        for (const nxt of mazeNeighbors(cur.c, cur.r, block)) {
+          const k = key(nxt);
+          if (!prev.has(k)) {
+            prev.set(k, cur);
+            q.push(nxt);
+          }
+        }
+      }
+      return null;
+    }
+
+    function generateHouseMaze() {
+      // 1. Fresh 7x5 grid with all walls closed
+      mazeGrid = Array.from({ length: MAZE_ROWS }, () =>
+        Array.from({ length: MAZE_COLS }, () => ({ n: true, e: true, s: true, w: true, visited: false }))
+      );
+
+      // 2. Randomized DFS spanning tree (guaranteed different layout every time!)
+      const dirs = [
+        { dc: 0, dr: -1, w1: 'n', w2: 's' },
+        { dc: 1, dr: 0, w1: 'e', w2: 'w' },
+        { dc: 0, dr: 1, w1: 's', w2: 'n' },
+        { dc: -1, dr: 0, w1: 'w', w2: 'e' }
+      ];
+      function carve(c, r) {
+        mazeGrid[r][c].visited = true;
+        const order = dirs.slice().sort(() => Math.random() - 0.5);
+        for (const d of order) {
+          const nc = c + d.dc, nr = r + d.dr;
+          if (nc >= 0 && nc < MAZE_COLS && nr >= 0 && nr < MAZE_ROWS && !mazeGrid[nr][nc].visited) {
+            mazeGrid[r][c][d.w1] = false;
+            mazeGrid[nr][nc][d.w2] = false;
+            carve(nc, nr);
+          }
+        }
+      }
+      carve(0, 2);
+
+      // 3. Braid the maze (knock down 7 random interior walls for fun loops around Sleeping Lottie!)
+      let opened = 0;
+      let tries = 0;
+      while (opened < 7 && tries < 80) {
+        tries++;
+        const c = Math.floor(Math.random() * MAZE_COLS);
+        const r = Math.floor(Math.random() * MAZE_ROWS);
+        const d = dirs[Math.floor(Math.random() * dirs.length)];
+        const nc = c + d.dc, nr = r + d.dr;
+        if (nc >= 0 && nc < MAZE_COLS && nr >= 0 && nr < MAZE_ROWS && mazeGrid[r][c][d.w1]) {
+          mazeGrid[r][c][d.w1] = false;
+          mazeGrid[nr][nc][d.w2] = false;
+          opened++;
+        }
+      }
+
+      mazeStartCell = { c: 0, r: 2 };
+      mazeExitCell = { c: MAZE_COLS - 1, r: 2 };
+
+      // 4. Place the 4 stops nicely spread across the house rooms
+      function pickFrom(cells, used) {
+        const avail = cells.filter(p => !used.has(`${p.c},${p.r}`));
+        const chosen = avail[Math.floor(Math.random() * avail.length)] || cells[0];
+        used.add(`${chosen.c},${chosen.r}`);
+        return chosen;
+      }
+      const used = new Set([`${mazeStartCell.c},${mazeStartCell.r}`, `${mazeExitCell.c},${mazeExitCell.r}`]);
+      mazeStops = {
+        nan: pickFrom([{ c: 1, r: 0 }, { c: 2, r: 0 }, { c: 1, r: 1 }], used),
+        rosie: pickFrom([{ c: 1, r: 4 }, { c: 2, r: 4 }, { c: 2, r: 3 }], used),
+        play: pickFrom([{ c: 4, r: 0 }, { c: 5, r: 0 }, { c: 5, r: 1 }], used),
+        paint: pickFrom([{ c: 4, r: 4 }, { c: 5, r: 4 }, { c: 5, r: 3 }], used)
+      };
+
+      // 5. Place Sleeping Baby Lottie on an interior cell verified via BFS so ALL stops & exit remain reachable AROUND her!
+      const centerCandidates = [];
+      for (let c = 2; c <= 4; c++) {
+        for (let r = 1; r <= 3; r++) {
+          if (!used.has(`${c},${r}`)) centerCandidates.push({ c, r });
+        }
+      }
+      for (let c = 1; c <= 5; c++) {
+        for (let r = 0; r < MAZE_ROWS; r++) {
+          if (!used.has(`${c},${r}`) && !centerCandidates.some(p => p.c === c && p.r === r)) {
+            centerCandidates.push({ c, r });
+          }
+        }
+      }
+      // Shuffle center candidates first
+      const preferred = centerCandidates.slice(0, 9).sort(() => Math.random() - 0.5);
+      const rest = centerCandidates.slice(9).sort(() => Math.random() - 0.5);
+      const allCands = preferred.concat(rest);
+
+      mazeLottieCell = allCands[0] || { c: 3, r: 2 };
+      const mustReach = [mazeStops.nan, mazeStops.rosie, mazeStops.play, mazeStops.paint, mazeExitCell];
+      for (const cand of allCands) {
+        mazeLottieCell = cand;
+        const ok = mustReach.every(target => mazeShortestPath(mazeStartCell, target, true) !== null);
+        if (ok) break;
+      }
+
+      mazePlayer = { c: mazeStartCell.c, r: mazeStartCell.r, vx: mazeStartCell.c, vy: mazeStartCell.r, facing: 1 };
+      mazePathQueue = [];
+      mazeTrail = [{ c: mazeStartCell.c, r: mazeStartCell.r }];
+      mazeParticles = [];
+      mazeShhhTimer = 0;
+      mazeTiptoeAwarded = false;
+      mazeDoorHintTimer = 0;
+      mazeModalLock = false;
+    }
+
+    function getMazeMetrics(canvas) {
+      const W = canvas.width;
+      const H = canvas.height;
+      const padX = 24;
+      const padTop = 44;
+      const padBot = 20;
+      const cellW = Math.floor((W - padX * 2) / MAZE_COLS);
+      const cellH = Math.floor((H - padTop - padBot) / MAZE_ROWS);
+      const cell = Math.max(42, Math.min(cellW, cellH));
+      const boardW = cell * MAZE_COLS;
+      const boardH = cell * MAZE_ROWS;
+      const ox = Math.floor((W - boardW) / 2);
+      const oy = Math.floor(padTop + (H - padTop - padBot - boardH) / 2);
+      return { W, H, cell, ox, oy, boardW, boardH };
+    }
+
+    function spawnMazeSparkles(c, r, color, count = 14) {
+      const canvas = document.getElementById('maze-canvas');
+      if (!canvas) return;
+      const { cell, ox, oy } = getMazeMetrics(canvas);
+      const px = ox + (c + 0.5) * cell;
+      const py = oy + (r + 0.5) * cell;
+      for (let i = 0; i < count; i++) {
+        mazeParticles.push({
+          x: px, y: py,
+          vx: (Math.random() - 0.5) * 5.2,
+          vy: (Math.random() - 0.5) * 5.2 - 1,
+          life: 28,
+          color: Array.isArray(color) ? color[i % color.length] : color,
+          r: 3.5 + Math.random() * 2.5
+        });
+      }
+    }
+
+    function bumpSleepingLottie() {
+      if (mazeShhhTimer > 35) return;
+      mazeShhhTimer = 85;
+      mazePathQueue = [];
+      SFX.shhh();
+      saySpanish('¡Shhh! Lottie duerme', 'Go around Sleeping Lottie! 🤫', true, false);
+      spawnMazeSparkles(mazeLottieCell.c, mazeLottieCell.r, '#b39ddb', 10);
+    }
+
+    function completeMazeColor(stopKey) {
+      mazeModalLock = false;
+      if (!mazeColored.has(stopKey)) {
+        mazeColored.add(stopKey);
+        SFX.colorSplash();
+        addStars(8, stopKey === 'nan' ? 'nan' : (stopKey === 'rosie' ? 'rosie' : (activePlayer === 'luca' ? 'dino' : 'unicornio')));
+        const stopCell = mazeStops[stopKey];
+        if (stopCell) spawnMazeSparkles(stopCell.c, stopCell.r, ['#ffd54f', '#ff4081', '#69f0ae', '#4fc3f7'], 22);
+        spawnConfetti(window.innerWidth * 0.82, window.innerHeight * 0.48, 22);
+        updateCompanionPanel();
+        saveCurrentPlayerProgress();
+
+        if (mazeColored.size >= 4) {
+          SFX.fanfare();
+          spawnMazeSparkles(mazeExitCell.c, mazeExitCell.r, ['#ffd54f', '#69f0ae', '#ff80ab'], 26);
+          const thing = activePlayer === 'luca' ? 'Dino is full of color!' : 'Unicorn is full of color!';
+          saySpanish('¡Qué bonito!', `${thing} Go to 🚪!`, true, true);
+        }
+      }
+    }
+
+    function onEnterMazeCell(c, r) {
+      mazeTrail.push({ c, r });
+      if (mazeTrail.length > 26) mazeTrail.shift();
+      SFX.step();
+
+      // Quiet tiptoe bonus when walking safely past Sleeping Baby Lottie without touching her!
+      const distLottie = Math.abs(c - mazeLottieCell.c) + Math.abs(r - mazeLottieCell.r);
+      if (distLottie === 1 && !mazeTiptoeAwarded) {
+        mazeTiptoeAwarded = true;
+        addStars(5, 'lottie');
+        spawnMazeSparkles(c, r, '#80deea', 10);
+      }
+
+      // Check the 4 Color Stops
+      if (!mazeColored.has('nan') && c === mazeStops.nan.c && r === mazeStops.nan.r) {
+        mazePathQueue = [];
+        saySpanish('¡Un cuento con Nan!', 'Nan\'s Story Color Splash! 📖', true, true);
+        completeMazeColor('nan');
+        return;
+      }
+      if (!mazeColored.has('paint') && c === mazeStops.paint.c && r === mazeStops.paint.r) {
+        mazePathQueue = [];
+        saySpanish('¡Colores mágicos!', 'Rainbow Paint Splash! 🎨', true, true);
+        completeMazeColor('paint');
+        return;
+      }
+      if (!mazeColored.has('rosie') && c === mazeStops.rosie.c && r === mazeStops.rosie.r) {
+        mazePathQueue = [];
+        if (rosieShield) {
+          SFX.meow();
+          saySpanish('¡Gatita feliz!', 'Rosie Color Splash! 🐱', true, true);
+          completeMazeColor('rosie');
+        } else {
+          mazeModalLock = true;
+          rosieCompleteCallback = () => completeMazeColor('rosie');
+          openFeedRosieModal();
+        }
+        return;
+      }
+      if (!mazeColored.has('play') && c === mazeStops.play.c && r === mazeStops.play.r) {
+        mazePathQueue = [];
+        mazeModalLock = true;
+        const mode = activePlayer === 'luca' ? 'blaster' : 'wand';
+        openKidMiniGame(mode, () => completeMazeColor('play'));
+        return;
+      }
+
+      // Check Exit Door!
+      if (c === mazeExitCell.c && r === mazeExitCell.r) {
+        if (mazeColored.size >= 4) {
+          mazePathQueue = [];
+          SFX.fanfare();
+          spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 28);
+          if (mazeAnimFrame) { cancelAnimationFrame(mazeAnimFrame); mazeAnimFrame = null; }
+          houseStep = 1;
+          renderHouseChapter();
+        } else {
+          mazeDoorHintTimer = 90;
+          SFX.pop();
+        }
+      }
+    }
+
+    function bindMazeInputs() {
+      if (mazeInputsBound) return;
+      mazeInputsBound = true;
+      const canvas = document.getElementById('maze-canvas');
+
+      function handlePointer(ev, isDown) {
+        if (currentScreen !== 'house' || houseStep !== 0 || mazeModalLock) return;
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / Math.max(1, rect.width);
+        const scaleY = canvas.height / Math.max(1, rect.height);
+        const px = (ev.clientX - rect.left) * scaleX;
+        const py = (ev.clientY - rect.top) * scaleY;
+        const { cell, ox, oy } = getMazeMetrics(canvas);
+        const tc = Math.floor((px - ox) / cell);
+        const tr = Math.floor((py - oy) / cell);
+        if (tc < 0 || tc >= MAZE_COLS || tr < 0 || tr >= MAZE_ROWS) return;
+
+        // Rule of the house: Don't touch Sleeping Baby Lottie!
+        if (tc === mazeLottieCell.c && tr === mazeLottieCell.r) {
+          if (isDown || Math.abs(mazePlayer.c - tc) + Math.abs(mazePlayer.r - tr) <= 1) {
+            bumpSleepingLottie();
+          }
+          return;
+        }
+
+        if (tc === mazePlayer.c && tr === mazePlayer.r) return;
+        const path = mazeShortestPath({ c: mazePlayer.c, r: mazePlayer.r }, { c: tc, r: tr }, true);
+        if (path && path.length > 0) {
+          mazePathQueue = path;
+        }
+      }
+
+      canvas.addEventListener('pointerdown', (ev) => {
+        ev.preventDefault();
+        mazeDragging = true;
+        handlePointer(ev, true);
+      });
+      canvas.addEventListener('pointermove', (ev) => {
+        if (mazeDragging) {
+          ev.preventDefault();
+          handlePointer(ev, false);
+        }
+      });
+      window.addEventListener('pointerup', () => { mazeDragging = false; });
+      window.addEventListener('pointercancel', () => { mazeDragging = false; });
+    }
+
+    function startHouseMazeLoop() {
+      const canvas = document.getElementById('maze-canvas');
+      const wrap = document.getElementById('maze-board-wrap');
+      if (!canvas || !wrap) return;
+
+      function fitMaze() {
+        canvas.width = Math.max(360, wrap.clientWidth || 680);
+        canvas.height = Math.max(280, wrap.clientHeight || 460);
+      }
+      fitMaze();
+      window.addEventListener('resize', fitMaze);
+      bindMazeInputs();
+
+      const ctx = canvas.getContext('2d');
+      mazeTick = 0;
+
+      function loop() {
+        if (currentScreen !== 'house' || houseStep !== 0) return;
+        const paused =
+          document.getElementById('kid-mini-modal').classList.contains('open') ||
+          document.getElementById('feed-rosie-modal').classList.contains('open') ||
+          document.getElementById('pass-ipad-modal').classList.contains('open') ||
+          document.getElementById('turn-settings-modal').classList.contains('open');
+
+        if (!paused) {
+          mazeTick++;
+          if (mazeShhhTimer > 0) mazeShhhTimer--;
+          if (mazeDoorHintTimer > 0) mazeDoorHintTimer--;
+          if (mazeStepCooldown > 0) mazeStepCooldown--;
+
+          // Advance along path queue smoothly
+          if (mazePathQueue.length > 0 && mazeStepCooldown === 0 && !mazeModalLock) {
+            const next = mazePathQueue.shift();
+            if (next.c === mazeLottieCell.c && next.r === mazeLottieCell.r) {
+              bumpSleepingLottie();
+            } else {
+              if (next.c < mazePlayer.c) mazePlayer.facing = -1;
+              else if (next.c > mazePlayer.c) mazePlayer.facing = 1;
+              mazePlayer.c = next.c;
+              mazePlayer.r = next.r;
+              mazeStepCooldown = 9;
+              onEnterMazeCell(next.c, next.r);
+            }
+          }
+
+          mazePlayer.vx += (mazePlayer.c - mazePlayer.vx) * 0.28;
+          mazePlayer.vy += (mazePlayer.r - mazePlayer.vy) * 0.28;
+        }
+
+        const { W, H, cell, ox, oy, boardW, boardH } = getMazeMetrics(canvas);
+        ctx.clearRect(0, 0, W, H);
+
+        // Warm wooden cozy house floor
+        const floorGrad = ctx.createLinearGradient(0, 0, 0, H);
+        floorGrad.addColorStop(0, '#4a2f22');
+        floorGrad.addColorStop(1, '#342016');
+        ctx.fillStyle = floorGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Checkerboard cozy parquet floor tiles inside maze
+        for (let r = 0; r < MAZE_ROWS; r++) {
+          for (let c = 0; c < MAZE_COLS; c++) {
+            const x = ox + c * cell;
+            const y = oy + r * cell;
+            ctx.fillStyle = (c + r) % 2 === 0 ? '#6b4735' : '#613f2e';
+            ctx.fillRect(x, y, cell, cell);
+          }
+        }
+
+        // Glowing walked trail & upcoming breadcrumb preview
+        if (mazeTrail.length > 1) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255, 224, 130, 0.35)';
+          ctx.lineWidth = Math.max(8, cell * 0.16);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          mazeTrail.forEach((pt, idx) => {
+            const px = ox + (pt.c + 0.5) * cell;
+            const py = oy + (pt.r + 0.5) * cell;
+            if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.restore();
+        }
+        if (mazePathQueue.length > 0) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(105, 240, 174, 0.72)';
+          for (const pt of mazePathQueue) {
+            ctx.beginPath();
+            ctx.arc(ox + (pt.c + 0.5) * cell, oy + (pt.r + 0.5) * cell, 5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // Start Porch Mat
+        ctx.save();
+        ctx.fillStyle = 'rgba(129, 212, 250, 0.22)';
+        ctx.beginPath();
+        ctx.roundRect(ox + mazeStartCell.c * cell + 6, oy + mazeStartCell.r * cell + 6, cell - 12, cell - 12, 12);
+        ctx.fill();
+        ctx.restore();
+
+        // Exit Door (glows gold when 4/4 colors filled!)
+        const doorReady = mazeColored.size >= 4;
+        const dx = ox + (mazeExitCell.c + 0.5) * cell;
+        const dy = oy + (mazeExitCell.r + 0.5) * cell;
+        const doorPulse = 1 + Math.sin(mazeTick * 0.12) * 0.08;
+        ctx.save();
+        ctx.fillStyle = doorReady ? 'rgba(255, 213, 79, 0.42)' : 'rgba(255, 255, 255, 0.12)';
+        ctx.strokeStyle = doorReady ? '#ffd54f' : '#90a4ae';
+        ctx.lineWidth = doorReady ? 3.5 : 2;
+        ctx.beginPath();
+        ctx.arc(dx, dy, cell * 0.36 * (doorReady ? doorPulse : 1), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.font = `${Math.round(cell * 0.44)}px system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(doorReady ? '🚪' : '🔒', dx, dy);
+        if (doorReady) {
+          ctx.fillStyle = '#fff8e1';
+          ctx.font = '900 11px system-ui, sans-serif';
+          ctx.fillText('GO!', dx, dy - cell * 0.34);
+        } else if (mazeDoorHintTimer > 0) {
+          ctx.fillStyle = '#ffe082';
+          ctx.font = '900 11px system-ui, sans-serif';
+          ctx.fillText(`${4 - mazeColored.size} MORE!`, dx, dy - cell * 0.34);
+        }
+        ctx.restore();
+
+        // Draw the 4 Special Color-Fill Rooms!
+        const stopList = [
+          { key: 'nan', cell: mazeStops.nan, img: SPRITE_IMGS.nan, emo: '📖', ring: '#ffca28', label: 'Nan' },
+          { key: 'rosie', cell: mazeStops.rosie, img: SPRITE_IMGS.rosie, emo: '🐟', ring: '#4dd0e1', label: 'Rosie' },
+          { key: 'play', cell: mazeStops.play, img: activePlayer === 'luca' ? null : SPRITE_IMGS.unicorn, emo: activePlayer === 'luca' ? '🎯' : '🦄', ring: '#ff80ab', label: activePlayer === 'luca' ? 'Blast!' : 'Wand!' },
+          { key: 'paint', cell: mazeStops.paint, img: null, emo: '🎨', ring: '#69f0ae', label: 'Paint!' }
+        ];
+        stopList.forEach((st, idx) => {
+          const sx = ox + (st.cell.c + 0.5) * cell;
+          const sy = oy + (st.cell.r + 0.5) * cell;
+          const done = mazeColored.has(st.key);
+          const bob = Math.sin(mazeTick * 0.1 + idx * 1.4) * 3;
+          ctx.save();
+          if (!done) {
+            ctx.fillStyle = 'rgba(255, 224, 130, 0.22)';
+            ctx.strokeStyle = st.ring;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(sx, sy, cell * 0.36 + Math.sin(mazeTick * 0.12 + idx) * 2.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = 'rgba(105, 240, 174, 0.2)';
+            ctx.beginPath();
+            ctx.arc(sx, sy, cell * 0.3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          if (st.img && st.img.complete) {
+            const ih = cell * (done ? 0.52 : 0.64);
+            const iw = (st.img.naturalWidth / Math.max(1, st.img.naturalHeight)) * ih;
+            ctx.globalAlpha = done ? 0.6 : 1;
+            ctx.drawImage(st.img, sx - iw / 2, sy - ih / 2 + (done ? 0 : bob), iw, ih);
+            ctx.globalAlpha = 1;
+          } else {
+            ctx.font = `${Math.round(cell * (done ? 0.36 : 0.48))}px system-ui, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.globalAlpha = done ? 0.55 : 1;
+            ctx.fillText(st.emo, sx, sy + (done ? 0 : bob));
+            ctx.globalAlpha = 1;
+          }
+          if (done) {
+            ctx.font = '18px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('✅', sx + cell * 0.24, sy - cell * 0.24);
+          } else {
+            ctx.fillStyle = '#fff8e1';
+            ctx.font = '900 11px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText(st.label, sx, sy + cell * 0.44);
+          }
+          ctx.restore();
+        });
+
+        // Draw SLEEPING BABY LOTTIE (DON'T TOUCH — GO AROUND!)
+        const lx = ox + (mazeLottieCell.c + 0.5) * cell;
+        const ly = oy + (mazeLottieCell.r + 0.5) * cell;
+        const shhhShake = mazeShhhTimer > 0 ? Math.sin(mazeTick * 0.9) * 3 : 0;
+        ctx.save();
+        ctx.translate(lx + shhhShake, ly);
+        // Cozy nursery rug + pulsing quiet boundary
+        ctx.fillStyle = mazeShhhTimer > 0 ? 'rgba(255, 82, 82, 0.32)' : 'rgba(179, 157, 219, 0.28)';
+        ctx.beginPath();
+        ctx.arc(0, 0, cell * 0.42, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = mazeShhhTimer > 0 ? '#ff8a80' : '#ce93d8';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([6, 5]);
+        ctx.beginPath();
+        ctx.arc(0, 0, cell * 0.41 + Math.sin(mazeTick * 0.08) * 2, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        if (SPRITE_IMGS.lottie_sleep && SPRITE_IMGS.lottie_sleep.complete) {
+          const lh = cell * 0.62;
+          const lw = (SPRITE_IMGS.lottie_sleep.naturalWidth / Math.max(1, SPRITE_IMGS.lottie_sleep.naturalHeight)) * lh;
+          ctx.drawImage(SPRITE_IMGS.lottie_sleep, -lw / 2, -lh / 2 + Math.sin(mazeTick * 0.06) * 1.5, lw, lh);
+        }
+        // Floating Zzz
+        ctx.fillStyle = '#b3e5fc';
+        ctx.font = '900 13px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('💤', cell * 0.26, -cell * 0.22 + Math.sin(mazeTick * 0.08) * 3);
+        ctx.fillStyle = mazeShhhTimer > 0 ? '#ffeb3b' : '#f3e5f5';
+        ctx.font = '900 11px system-ui, sans-serif';
+        ctx.fillText(mazeShhhTimer > 0 ? '🤫 SHHH!' : '🤫 Shhh!', 0, cell * 0.43);
+        ctx.restore();
+
+        // Draw Cozy Walls with Twinkling Christmas Lights!
+        ctx.save();
+        ctx.strokeStyle = '#d7ccc8';
+        ctx.lineWidth = 6;
+        ctx.lineCap = 'round';
+        for (let r = 0; r < MAZE_ROWS; r++) {
+          for (let c = 0; c < MAZE_COLS; c++) {
+            const x = ox + c * cell;
+            const y = oy + r * cell;
+            const w = mazeGrid[r][c];
+            ctx.beginPath();
+            if (w.n) { ctx.moveTo(x, y); ctx.lineTo(x + cell, y); }
+            if (w.s) { ctx.moveTo(x, y + cell); ctx.lineTo(x + cell, y + cell); }
+            if (w.w) { ctx.moveTo(x, y); ctx.lineTo(x, y + cell); }
+            if (w.e) { ctx.moveTo(x + cell, y); ctx.lineTo(x + cell, y + cell); }
+            ctx.stroke();
+          }
+        }
+        // Festive fairy-light dots at wall intersections
+        const lightCols = ['#ffd54f', '#ff5252', '#69f0ae', '#4fc3f7'];
+        for (let r = 0; r <= MAZE_ROWS; r++) {
+          for (let c = 0; c <= MAZE_COLS; c++) {
+            if ((c + r) % 2 !== 0) continue;
+            ctx.fillStyle = lightCols[(c + r + Math.floor(mazeTick / 25)) % lightCols.length];
+            ctx.beginPath();
+            ctx.arc(ox + c * cell, oy + r * cell, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+
+        // Draw Active Kid (Isla or Luca!) with bouncy walk bob
+        const px = ox + (mazePlayer.vx + 0.5) * cell;
+        const py = oy + (mazePlayer.vy + 0.5) * cell;
+        const walking = mazePathQueue.length > 0;
+        const walkBob = walking ? Math.abs(Math.sin(mazeTick * 0.35)) * 6 : Math.sin(mazeTick * 0.09) * 2;
+        ctx.save();
+        ctx.translate(px, py - walkBob);
+        ctx.fillStyle = 'rgba(255, 224, 130, 0.34)';
+        ctx.beginPath();
+        ctx.arc(0, 4, cell * 0.34, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ffd54f';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        const pImg = SPRITE_IMGS[activePlayer];
+        if (pImg && pImg.complete) {
+          const ph = cell * 0.72;
+          const pw = (pImg.naturalWidth / Math.max(1, pImg.naturalHeight)) * ph;
+          ctx.drawImage(pImg, -pw / 2, -ph / 2, pw, ph);
+        }
+        ctx.restore();
+
+        // Maze Sparkle Particles
+        for (let i = mazeParticles.length - 1; i >= 0; i--) {
+          const p = mazeParticles[i];
+          p.x += p.vx; p.y += p.vy; p.life--;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          if (p.life <= 0) mazeParticles.splice(i, 1);
+        }
+
+        mazeAnimFrame = requestAnimationFrame(loop);
+      }
+
+      if (mazeAnimFrame) cancelAnimationFrame(mazeAnimFrame);
+      mazeAnimFrame = requestAnimationFrame(loop);
+    }
+
+    // =========================================================================
+    // PLAYROOM CANVAS MINI-GAMES (LUCA LASER BLASTER & ISLA UNICORN MAGIC WAND!)
+    // =========================================================================
+    let miniDoneCallback = null;
+
+    function openKidMiniGame(mode, onDone) {
+      miniDoneCallback = onDone;
+      const modal = document.getElementById('kid-mini-modal');
+      const canvas = document.getElementById('mini-game-canvas');
+      const title = document.getElementById('mini-title');
+      const prompt = document.getElementById('mini-prompt');
+      const scorePill = document.getElementById('mini-score-pill');
+      const doneRow = document.getElementById('mini-done-row');
+      const doneBtn = document.getElementById('btn-mini-done');
+
+      doneRow.style.display = 'none';
+      modal.classList.add('open');
+
+      const GOAL = 4;
+      let score = 0;
+      let completed = false;
+      let mTick = 0;
+      let aimAngle = -Math.PI / 2;
+      let recoil = 0;
+      const shots = [];
+      const particles = [];
+      const treeOrnaments = [];
+
+      const isBlaster = (mode === 'blaster');
+      if (isBlaster) {
+        title.textContent = '🎯 Luca\'s Laser Blaster!';
+        prompt.textContent = 'Tap the moving targets to fire your laser!';
+        scorePill.textContent = `🎯 0 / ${GOAL}`;
+        doneBtn.textContent = '🦖 Color Dino! Back to Maze ▶';
+        saySpanish('¡Dispara, Luca!', 'Blast 4 moving targets! 🎯', true, true);
+      } else {
+        title.textContent = '🦄 Isla\'s Unicorn Magic Wand!';
+        prompt.textContent = 'Tap floating bubbles to light up the Christmas Tree!';
+        scorePill.textContent = `✨ 0 / ${GOAL}`;
+        doneBtn.textContent = '🦄 Color Unicorn! Back to Maze ▶';
+        saySpanish('¡Varita mágica, Isla!', 'Pop 4 magic bubbles! ✨', true, true);
+      }
+
+      // Create moving targets (Luca) or floating magic ornament bubbles (Isla)
+      const items = isBlaster
+        ? [
+            { x: 110, y: 88, vx: 2.1, vy: 0, emo: '🦖', es: '¡Dinosaurio!', hit: false, spin: 0, flyVy: 0 },
+            { x: 420, y: 88, vx: -2.4, vy: 0, emo: '🥑', es: '¡Aguacate!', hit: false, spin: 0, flyVy: 0 },
+            { x: 200, y: 172, vx: 2.6, vy: 0, emo: '🛠️', es: '¡Herramientas!', hit: false, spin: 0, flyVy: 0 },
+            { x: 380, y: 172, vx: -2.0, vy: 0, emo: '🌟', es: '¡Estrella!', hit: false, spin: 0, flyVy: 0 }
+          ]
+        : [
+            { x: 115, y: 95, vx: 1.4, vy: 0.7, emo: '🦄', es: '¡Unicornio!', hit: false, bob: 0, color: '#ff80ab' },
+            { x: 430, y: 85, vx: -1.5, vy: 0.6, emo: '👑', es: '¡Corona!', hit: false, bob: 1.5, color: '#ffd54f' },
+            { x: 185, y: 175, vx: 1.6, vy: -0.6, emo: '🎀', es: '¡Lazo Rosa!', hit: false, bob: 3.0, color: '#ce93d8' },
+            { x: 390, y: 170, vx: -1.4, vy: -0.7, emo: '🌟', es: '¡Estrella!', hit: false, bob: 4.5, color: '#4fc3f7' }
+          ];
+
+      const treeSlots = [
+        { x: 280, y: 82 }, { x: 252, y: 132 }, { x: 308, y: 132 }, { x: 280, y: 176 }
+      ];
+
+      canvas.onpointerdown = (ev) => {
+        ev.preventDefault();
+        if (completed) return;
+        const rect = canvas.getBoundingClientRect();
+        const tx = ((ev.clientX - rect.left) / Math.max(1, rect.width)) * canvas.width;
+        const ty = ((ev.clientY - rect.top) / Math.max(1, rect.height)) * canvas.height;
+        const bx = canvas.width / 2;
+        const by = canvas.height - 30;
+        aimAngle = Math.atan2(ty - by, tx - bx);
+        recoil = 10;
+
+        if (isBlaster) SFX.laserPew();
+        else SFX.wandZap();
+
+        shots.push({
+          x1: bx, y1: by - 12,
+          x2: tx, y2: ty,
+          life: 16, maxLife: 16,
+          color: isBlaster ? '#00e676' : '#ff80ab'
+        });
+
+        // Generous toddler-friendly hit radius (56px!)
+        let hitItem = null;
+        let bestDist = 56;
+        for (const it of items) {
+          if (it.hit) continue;
+          const d = Math.hypot(it.x - tx, it.y - ty);
+          if (d < bestDist) { bestDist = d; hitItem = it; }
+        }
+
+        if (hitItem) {
+          hitItem.hit = true;
+          hitItem.flyVy = -5.5;
+          score++;
+          if (isBlaster) {
+            SFX.targetHit();
+            scorePill.textContent = `🎯 ${score} / ${GOAL}`;
+            saySpanish(hitItem.es, 'Bullseye! 🎯');
+          } else {
+            SFX.sparkle();
+            scorePill.textContent = `✨ ${score} / ${GOAL}`;
+            saySpanish(hitItem.es, 'Tree lit up! ✨');
+            const slot = treeSlots[score - 1] || { x: 280, y: 120 };
+            treeOrnaments.push({ sx: hitItem.x, sy: hitItem.y, tx: slot.x, ty: slot.y, t: 0, emo: hitItem.emo });
+          }
+          addStars(3, isBlaster ? 'dino' : 'unicornio');
+          for (let p = 0; p < 18; p++) {
+            particles.push({
+              x: hitItem.x, y: hitItem.y,
+              vx: (Math.random() - 0.5) * 7,
+              vy: (Math.random() - 0.5) * 7,
+              life: 28,
+              color: ['#ffd54f', '#ff4081', '#69f0ae', '#4fc3f7'][p % 4],
+              r: 4 + Math.random() * 3
+            });
+          }
+          if (score >= GOAL) {
+            completed = true;
+            SFX.fanfare();
+            spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 26);
+            doneRow.style.display = 'flex';
+          }
+        } else {
+          for (let p = 0; p < 6; p++) {
+            particles.push({
+              x: tx, y: ty,
+              vx: (Math.random() - 0.5) * 3.5,
+              vy: (Math.random() - 0.5) * 3.5,
+              life: 16,
+              color: isBlaster ? '#69f0ae' : '#ffe082',
+              r: 3
+            });
+          }
+        }
+      };
+
+      const ctx = canvas.getContext('2d');
+      function loop() {
+        if (!modal.classList.contains('open')) return;
+        mTick++;
+        recoil *= 0.8;
+        const W = canvas.width;
+        const H = canvas.height;
+
+        // Cozy Room Background
+        const bg = ctx.createLinearGradient(0, 0, 0, H);
+        if (isBlaster) {
+          bg.addColorStop(0, '#132043'); bg.addColorStop(1, '#263869');
+        } else {
+          bg.addColorStop(0, '#271447'); bg.addColorStop(1, '#4a1d6e');
+        }
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        if (isBlaster) {
+          // Two wooden toy shelves
+          [116, 200].forEach(sy => {
+            ctx.fillStyle = '#8d6e63';
+            ctx.fillRect(28, sy, W - 56, 12);
+            ctx.fillStyle = '#5d4037';
+            ctx.fillRect(28, sy + 9, W - 56, 4);
+          });
+        } else {
+          // Magical glowing Christmas Tree in center background!
+          ctx.save();
+          ctx.fillStyle = '#1b5e20';
+          ctx.beginPath(); ctx.moveTo(W / 2, 42); ctx.lineTo(W / 2 - 82, 224); ctx.lineTo(W / 2 + 82, 224); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = completed ? '#ffd54f' : 'rgba(255, 224, 130, 0.45)';
+          ctx.lineWidth = completed ? 4 : 2;
+          ctx.stroke();
+          ctx.fillStyle = '#5d4037';
+          ctx.fillRect(W / 2 - 14, 224, 28, 22);
+          ctx.font = completed ? '34px sans-serif' : '22px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('⭐', W / 2, 36);
+          // Ornaments flying onto & sparkling on the tree!
+          for (const orn of treeOrnaments) {
+            orn.t = Math.min(1, orn.t + 0.08);
+            const ox = orn.sx + (orn.tx - orn.sx) * orn.t;
+            const oy = orn.sy + (orn.ty - orn.sy) * orn.t;
+            ctx.fillStyle = 'rgba(255, 224, 130, 0.35)';
+            ctx.beginPath(); ctx.arc(ox, oy, 18, 0, Math.PI * 2); ctx.fill();
+            ctx.font = '24px sans-serif';
+            ctx.fillText(orn.emo, ox, oy);
+          }
+          ctx.restore();
+        }
+
+        // Update & draw moving targets / floating bubbles
+        for (const it of items) {
+          if (it.hit) {
+            if (isBlaster) {
+              it.y += it.flyVy;
+              it.flyVy += 0.45;
+              it.spin += 0.28;
+              if (it.y < H + 40) {
+                ctx.save();
+                ctx.translate(it.x, it.y);
+                ctx.rotate(it.spin);
+                ctx.font = '32px sans-serif';
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(it.emo, 0, 0);
+                ctx.restore();
+              }
+            }
+            continue;
+          }
+
+          it.x += it.vx;
+          if (it.x < 54 || it.x > W - 54) it.vx *= -1;
+          if (!isBlaster) {
+            it.y += it.vy;
+            if (it.y < 52 || it.y > 205) it.vy *= -1;
+          }
+
+          ctx.save();
+          ctx.translate(it.x, it.y + (isBlaster ? 0 : Math.sin(mTick * 0.08 + it.bob) * 5));
+          if (isBlaster) {
+            // Crisp bullseye target!
+            ctx.fillStyle = '#1e88e5'; ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, 0, 24, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#ff5252'; ctx.beginPath(); ctx.arc(0, 0, 17, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, 0, 9, 0, Math.PI * 2); ctx.fill();
+            ctx.font = '28px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(it.emo, 0, 1);
+          } else {
+            // Shimmering iridescent magic bubble!
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+            ctx.strokeStyle = it.color;
+            ctx.lineWidth = 3.5;
+            ctx.beginPath(); ctx.arc(0, 0, 31, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+            ctx.beginPath(); ctx.arc(-10, -11, 6, 0, Math.PI * 2); ctx.fill();
+            ctx.font = '28px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(it.emo, 0, 2);
+          }
+          ctx.restore();
+        }
+
+        // Draw Laser Beams / Rainbow Magic Wand Beams + Flying Dart
+        for (let i = shots.length - 1; i >= 0; i--) {
+          const s = shots[i];
+          s.life--;
+          const frac = 1 - s.life / s.maxLife;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, s.life / s.maxLife);
+          if (isBlaster) {
+            ctx.strokeStyle = '#69f0ae';
+            ctx.lineWidth = 7;
+            ctx.shadowColor = '#00e676'; ctx.shadowBlur = 14;
+            ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2); ctx.stroke();
+            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5; ctx.stroke();
+            // Flying orange foam dart tip!
+            const dx = s.x1 + (s.x2 - s.x1) * Math.min(1, frac * 2.2);
+            const dy = s.y1 + (s.y2 - s.y1) * Math.min(1, frac * 2.2);
+            ctx.fillStyle = '#ff6d00';
+            ctx.beginPath(); ctx.arc(dx, dy, 7, 0, Math.PI * 2); ctx.fill();
+          } else {
+            ['#ff4081', '#ffd54f', '#4fc3f7'].forEach((col, ci) => {
+              ctx.strokeStyle = col;
+              ctx.lineWidth = 5 - ci;
+              ctx.beginPath();
+              ctx.moveTo(s.x1 + (ci - 1) * 4, s.y1);
+              ctx.lineTo(s.x2 + (ci - 1) * 4, s.y2);
+              ctx.stroke();
+            });
+          }
+          ctx.restore();
+          if (s.life <= 0) shots.splice(i, 1);
+        }
+
+        // Draw Bottom Launcher: Luca's Blaster OR Isla's Princess Unicorn + Wand!
+        ctx.save();
+        ctx.translate(W / 2, H - 22);
+        if (isBlaster) {
+          ctx.save();
+          ctx.rotate(aimAngle + Math.PI / 2);
+          ctx.translate(0, recoil);
+          ctx.fillStyle = '#ff6d00'; ctx.strokeStyle = '#fff8e1'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.roundRect(-14, -42, 28, 46, 10); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#00e676';
+          ctx.fillRect(-6, -48, 12, 12);
+          ctx.restore();
+          if (SPRITE_IMGS.luca && SPRITE_IMGS.luca.complete) {
+            const lh = 64, lw = (SPRITE_IMGS.luca.naturalWidth / Math.max(1, SPRITE_IMGS.luca.naturalHeight)) * lh;
+            ctx.drawImage(SPRITE_IMGS.luca, -94 - lw / 2, -46, lw, lh);
+          }
+        } else {
+          if (SPRITE_IMGS.unicorn && SPRITE_IMGS.unicorn.complete) {
+            const uh = 70, uw = (SPRITE_IMGS.unicorn.naturalWidth / Math.max(1, SPRITE_IMGS.unicorn.naturalHeight)) * uh;
+            ctx.drawImage(SPRITE_IMGS.unicorn, -uw / 2, -52 - recoil * 0.5, uw, uh);
+          }
+          ctx.font = '26px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('🪄', 36, -24 - recoil);
+        }
+        ctx.restore();
+
+        // Particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx; p.y += p.vy; p.life--;
+          ctx.fillStyle = p.color;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+
+        miniAnimFrame = requestAnimationFrame(loop);
+      }
+
+      if (miniAnimFrame) cancelAnimationFrame(miniAnimFrame);
+      miniAnimFrame = requestAnimationFrame(loop);
+    }
+
+    function closeKidMiniModal() {
+      SFX.pop();
+      if (miniAnimFrame) { cancelAnimationFrame(miniAnimFrame); miniAnimFrame = null; }
+      document.getElementById('kid-mini-modal').classList.remove('open');
+      const cb = miniDoneCallback;
+      miniDoneCallback = null;
+      if (cb) cb();
+    }
+
+    // =========================================================================
+    // ENTER HOUSE CHAPTER (STEP 0: CHANGING MAZE -> STEP 1: AWAKE LOTTIE DOOR)
+    // =========================================================================
+    function enterHouseChapter(savedState = null) {
       stopChapterLoops();
       document.getElementById('mountain-boost-modal').classList.remove('open');
+      document.getElementById('kid-mini-modal').classList.remove('open');
       SFX.sparkle();
-      houseStep = (typeof savedStep === 'number' && savedStep >= 0 && savedStep <= 3) ? savedStep : 0;
+
+      if (savedState && typeof savedState === 'object' && savedState.screen === 'house') {
+        houseStep = savedState.houseStep === 1 ? 1 : 0;
+        mazeColored = new Set(Array.isArray(savedState.mazeColored) ? savedState.mazeColored : []);
+      } else {
+        houseStep = 0;
+        mazeColored = new Set();
+      }
       showScreen('house');
       renderHouseChapter();
     }
@@ -2388,358 +3761,133 @@
       footer.appendChild(btn);
     }
 
-    function renderLottieNurseryStep(card) {
-      if (houseQuietTimer) { clearInterval(houseQuietTimer); houseQuietTimer = null; }
+    function renderAwakeLottieDoor(card) {
+      let giggled = new Set();
+      let bonusGiven = false;
+      let smileResetTimer = null;
+      let lastMouthAt = 0;
+      let lastTummyAt = 0;
+      let lottieDown = false;
+      const carIcon = activePlayer === 'isla' ? '💖🚗' : '🦖🚗';
 
-      // STEP 1: BABY LOTTIE SLEEPING — ONE GENTLE BUTTON ONLY!
-      if (houseStep === 1) {
-        let quietPct = 0;
-        setHouseFooterButton(null);
-        saySpanish('¡Shhh! Lottie duerme', 'Be quiet for Baby Lottie!', true, true);
-        card.innerHTML = `
-          <h2>😴 Shhh! Baby Lottie is Sleeping!</h2>
-          <p id="lottie-sleep-msg">Tap <b>Shhh</b> gently to help Baby Lottie nap!</p>
-          <div class="treat-stage-row">
-            <div class="lottie-sleep-wrap" id="h-lottie-sleep">
-              <div class="zzz-float">Z z z 💤</div>
-              <img src="${ASSETS.lottie_sleep}" alt="Sleeping Baby Lottie" />
-              <span class="name-tag" id="h-lottie-sleep-tag">😴 0%</span>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:12px; align-items:center;">
-              <div class="quiet-meter-track"><div id="quiet-meter-fill" class="quiet-meter-fill"></div></div>
-              <button id="btn-shhh-pat" class="nursery-btn cta-pulse" style="padding:14px 28px; font-size:20px;">🤫 Shhh...</button>
-            </div>
-          </div>`;
+      saySpanish('¡Despertó Lottie!', 'Tickle Baby Lottie before we drive!', true, true);
+      card.innerHTML = `
+        <h2>😊 Baby Lottie Woke Up!</h2>
+        <p id="lottie-play-line">Touch her <b>mouth</b> 😊 &amp; tickle her <b>tummy</b> 🤭 for giggles!</p>
+        <div class="treat-stage-row" style="justify-content:center;">
+          <div class="lottie-touch-stage" id="lottie-touch-stage">
+            <img id="h-lottie-face" src="${ASSETS.lottie_curious}" alt="Baby Lottie" draggable="false" style="height:clamp(164px, 28vh, 224px);" />
+            <div id="lottie-zone-mouth" class="lottie-zone lottie-zone-mouth" title="Touch Lottie's mouth to smile"></div>
+            <div id="lottie-zone-tummy" class="lottie-zone lottie-zone-tummy" title="Tickle Lottie's tummy to giggle"></div>
+            <span id="hint-mouth" class="lottie-hint-tag lottie-hint-mouth">👆 Mouth! 😊</span>
+            <span id="hint-tummy" class="lottie-hint-tag lottie-hint-tummy">👆 Tummy! 🤭</span>
+            <span class="name-tag" id="h-lottie-smile-tag">🍼 Baby Lottie</span>
+          </div>
+        </div>`;
 
-        const fillEl = document.getElementById('quiet-meter-fill');
-        const tagEl = document.getElementById('h-lottie-sleep-tag');
-        let finished = false;
+      setHouseFooterButton(`${carIcon} Drive to Santiago! ▶`, () => goOutsideToPlaza(), false);
 
-        function bumpQuiet(amount) {
-          if (finished || currentScreen !== 'house' || houseStep !== 1) return;
-          quietPct = Math.min(100, quietPct + amount);
-          fillEl.style.width = `${quietPct}%`;
-          tagEl.textContent = quietPct >= 100 ? '🌟 Sweet Dreams!' : `😴 ${quietPct}%`;
-          if (quietPct >= 100) {
-            finished = true;
-            clearInterval(houseQuietTimer);
-            houseQuietTimer = null;
-            SFX.sparkle();
-            addStars(10, 'lottie');
-            saySpanish('¡Qué tranquilo!', 'Quiet Bonus +10 ⭐!', true, true);
-            const rect = fillEl.getBoundingClientRect();
-            spawnBurst(rect.left + rect.width / 2, rect.top, '😴 +10 ⭐!');
-            spawnConfetti(rect.left + rect.width / 2, rect.top, 20);
-            setTimeout(() => {
-              if (currentScreen === 'house' && houseStep === 1) {
-                houseStep = 2;
-                renderHouseChapter();
-              }
-            }, 950);
-          }
+      const faceImg = document.getElementById('h-lottie-face');
+      const touchStage = document.getElementById('lottie-touch-stage');
+      const lineEl = document.getElementById('lottie-play-line');
+      const tagEl = document.getElementById('h-lottie-smile-tag');
+      const mouthZone = document.getElementById('lottie-zone-mouth');
+      const tummyZone = document.getElementById('lottie-zone-tummy');
+
+      function recordGiggle(key, x, y, burstText) {
+        if (!giggled.has(key)) {
+          giggled.add(key);
+          addStars(4, 'lottie');
+          spawnBurst(x, y, `${burstText} +4 ⭐`);
+        } else {
+          spawnBurst(x, y, burstText);
         }
-
-        document.getElementById('btn-shhh-pat').onclick = (ev) => {
-          SFX.pop();
-          spawnBurst(ev.clientX, ev.clientY, '🤫 Zzz...');
-          bumpQuiet(26);
-        };
-
-        houseQuietTimer = setInterval(() => {
-          if (currentScreen !== 'house' || houseStep !== 1) {
-            clearInterval(houseQuietTimer);
-            houseQuietTimer = null;
-            return;
-          }
-          if (document.getElementById('feed-rosie-modal').classList.contains('open') ||
-              document.getElementById('pass-ipad-modal').classList.contains('open') ||
-              document.getElementById('turn-settings-modal').classList.contains('open')) return;
-          bumpQuiet(6);
-        }, 220);
-        return true;
+        if (giggled.size >= 1 && !bonusGiven) {
+          bonusGiven = true;
+          addStars(8, 'lottie');
+          spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 22);
+          setHouseFooterButton(`${carIcon} Drive to Santiago! ▶`, () => goOutsideToPlaza(), true);
+        }
       }
 
-      // STEP 2: PLAY WITH BABY LOTTIE ONLY (MOUTH & TUMMY — ZERO CLUTTER!)
-      if (houseStep === 2) {
-        let moments = new Set();
-        let bonusAwarded = false;
-        let nextShown = false;
-        let smileResetTimer = null;
-        let lastMouthAt = 0;
-        let lastTummyAt = 0;
-        let lottieDown = false;
-
-        setHouseFooterButton(null);
-        saySpanish('¡Toca a Lottie!', 'Touch mouth & tickle tummy!', true, true);
-        card.innerHTML = `
-          <h2>😊 Make Baby Lottie Smile &amp; Giggle!</h2>
-          <p id="lottie-play-line">Touch her <b>mouth</b> 😊 and tickle her <b>tummy</b> 🤭!</p>
-          <div class="treat-stage-row" style="justify-content:center;">
-            <div class="lottie-touch-stage" id="lottie-touch-stage">
-              <img id="h-lottie-face" src="${ASSETS.lottie_curious}" alt="Baby Lottie" draggable="false" style="height:clamp(164px, 28vh, 224px);" />
-              <div id="lottie-zone-mouth" class="lottie-zone lottie-zone-mouth" title="Touch Lottie's mouth to smile"></div>
-              <div id="lottie-zone-tummy" class="lottie-zone lottie-zone-tummy" title="Tickle Lottie's tummy to giggle"></div>
-              <span id="hint-mouth" class="lottie-hint-tag lottie-hint-mouth">👆 Mouth! 😊</span>
-              <span id="hint-tummy" class="lottie-hint-tag lottie-hint-tummy">👆 Tummy! 🤭</span>
-              <span class="name-tag" id="h-lottie-smile-tag">🍼 Baby Lottie</span>
-            </div>
-          </div>`;
-
-        const faceImg = document.getElementById('h-lottie-face');
-        const touchStage = document.getElementById('lottie-touch-stage');
-        const lineEl = document.getElementById('lottie-play-line');
-        const tagEl = document.getElementById('h-lottie-smile-tag');
-        const mouthZone = document.getElementById('lottie-zone-mouth');
-        const tummyZone = document.getElementById('lottie-zone-tummy');
-
-        function goToNanStep() {
-          SFX.pop();
-          houseStep = 3;
-          renderHouseChapter();
-        }
-
-        function recordTouch(key, x, y, burstText) {
-          if (!moments.has(key)) {
-            moments.add(key);
-            addStars(4, 'lottie');
-            spawnBurst(x, y, `${burstText} +4 ⭐`);
-          } else {
-            spawnBurst(x, y, burstText);
+      function scheduleCalmFace() {
+        clearTimeout(smileResetTimer);
+        smileResetTimer = setTimeout(() => {
+          if (currentScreen === 'house' && houseStep === 1 && faceImg) {
+            faceImg.src = ASSETS.lottie_curious;
           }
-          if (!nextShown) {
-            nextShown = true;
-            setHouseFooterButton('📖 Visit Nan! ▶', goToNanStep, false);
-          }
-          if (moments.size >= 2 && !bonusAwarded) {
-            bonusAwarded = true;
-            addStars(8, 'lottie');
-            SFX.fanfare();
-            spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 24);
-            setHouseFooterButton('📖 Visit Nan! ▶', goToNanStep, true);
-            saySpanish('¡Qué risa, Lottie!', 'Lottie Bonus +8 ⭐!', true, true);
-          }
-        }
-
-        function scheduleCalmFace() {
-          clearTimeout(smileResetTimer);
-          smileResetTimer = setTimeout(() => {
-            if (currentScreen === 'house' && houseStep === 2 && faceImg) {
-              faceImg.src = ASSETS.lottie_curious;
-            }
-          }, 3400);
-        }
-
-        function triggerMouthSmile(ev) {
-          const now = Date.now();
-          if (now - lastMouthAt < 420) return;
-          lastMouthAt = now;
-          faceImg.src = ASSETS.lottie_smile;
-          scheduleCalmFace();
-          touchStage.classList.remove('bouncing'); void touchStage.offsetWidth; touchStage.classList.add('bouncing');
-          mouthZone.classList.add('touched');
-          SFX.sparkle();
-          document.getElementById('hint-mouth').style.opacity = '0.4';
-          tagEl.textContent = '😊 Big Smile!';
-          lineEl.textContent = 'Look at Baby Lottie\'s giant smile! 💖';
-          saySpanish('¡Qué sonrisa, Lottie!', 'Baby Lottie smiled! 😊');
-          recordTouch('mouth', ev.clientX, ev.clientY, '😊💖');
-        }
-
-        function triggerTummyGiggle(ev) {
-          const now = Date.now();
-          if (now - lastTummyAt < 380) return;
-          lastTummyAt = now;
-          faceImg.src = ASSETS.lottie_smile;
-          scheduleCalmFace();
-          touchStage.classList.remove('tickling'); void touchStage.offsetWidth; touchStage.classList.add('tickling');
-          tummyZone.classList.add('touched');
-          SFX.tickleGiggle();
-          document.getElementById('hint-tummy').style.opacity = '0.4';
-          tagEl.textContent = '🤭 Hee-hee!';
-          lineEl.textContent = 'Tummy tickles make Lottie giggle! 🤭💕';
-          saySpanish('¡Cosquillas, Lottie!', 'Tummy tickles! 🤭');
-          recordTouch('tummy', ev.clientX, ev.clientY, '🤭💕');
-        }
-
-        mouthZone.addEventListener('pointerdown', (ev) => { lottieDown = true; triggerMouthSmile(ev); });
-        tummyZone.addEventListener('pointerdown', (ev) => { lottieDown = true; triggerTummyGiggle(ev); });
-        mouthZone.addEventListener('pointermove', (ev) => { if (lottieDown) triggerMouthSmile(ev); });
-        tummyZone.addEventListener('pointermove', (ev) => { if (lottieDown) triggerTummyGiggle(ev); });
-        window.addEventListener('pointerup', () => { lottieDown = false; });
-        return true;
+        }, 3200);
       }
 
-      // STEP 3: COZY CUDDLE & STORY WITH NAN — ONE JOYFUL TAP, THEN DRIVE!
-      if (houseStep === 3) {
-        let cuddled = false;
-        setHouseFooterButton(null);
-        saySpanish('¡Un abrazo, Nan!', 'Tap Nan for a story & cuddle!', true, true);
-        const carIcon = activePlayer === 'isla' ? '💖🚗' : '🦖🚗';
-        card.innerHTML = `
-          <h2>📖 Cozy Cuddle with Nan!</h2>
-          <p id="nan-only-msg">Tap Nan for a warm cuddle &amp; Christmas story!</p>
-          <div class="treat-stage-row" style="justify-content:center;">
-            <div class="nan-tap-stage" id="h-nan-stage">
-              <img src="${ASSETS.nan}" alt="Nan" />
-              <span class="name-tag" id="h-nan-tag">👆 Tap Nan! 🤗📖</span>
-            </div>
-          </div>`;
-
-        const nanStage = document.getElementById('h-nan-stage');
-        const msgEl = document.getElementById('nan-only-msg');
-        const tagEl = document.getElementById('h-nan-tag');
-
-        function doNanCuddle(ev) {
-          nanStage.classList.remove('bouncing');
-          void nanStage.offsetWidth;
-          nanStage.classList.add('bouncing');
-          const cx = ev ? ev.clientX : window.innerWidth / 2;
-          const cy = ev ? ev.clientY : window.innerHeight / 2;
-          if (!cuddled) {
-            cuddled = true;
-            addStars(10, 'nan');
-            SFX.fanfare();
-            spawnBurst(cx, cy, '🤗📖 +10 ⭐!');
-            spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 24);
-            tagEl.textContent = '💕 Warmest Cuddle & Story!';
-            msgEl.textContent = 'Nan reads: "Merry Christmas in Santiago!" Now let\'s drive!';
-            saySpanish('¡Te quiero mucho!', 'Time to drive to Santiago! 🚗', true, true);
-            setHouseFooterButton(`${carIcon} Drive to Santiago! ▶`, () => goOutsideToPlaza(), true);
-          } else {
-            SFX.sparkle();
-            spawnBurst(cx, cy, '🤗💕');
-          }
-        }
-
-        nanStage.onclick = doNanCuddle;
-        setHouseFooterButton('🤗 Cuddle Nan!', doNanCuddle, true);
-        return true;
+      function triggerMouthSmile(ev) {
+        const now = Date.now();
+        if (now - lastMouthAt < 420) return;
+        lastMouthAt = now;
+        faceImg.src = ASSETS.lottie_smile;
+        scheduleCalmFace();
+        touchStage.classList.remove('bouncing'); void touchStage.offsetWidth; touchStage.classList.add('bouncing');
+        mouthZone.classList.add('touched');
+        SFX.giggle();
+        document.getElementById('hint-mouth').style.opacity = '0.4';
+        tagEl.textContent = '😊 Hee-hee! Big Smile!';
+        lineEl.textContent = 'Look at Baby Lottie\'s giant smile! 💖';
+        saySpanish('¡Qué sonrisa, Lottie!', 'Baby Lottie smiled! 😊');
+        recordGiggle('mouth', ev.clientX, ev.clientY, '😊💖');
       }
 
-      return false;
+      function triggerTummyGiggle(ev) {
+        const now = Date.now();
+        if (now - lastTummyAt < 380) return;
+        lastTummyAt = now;
+        faceImg.src = ASSETS.lottie_smile;
+        scheduleCalmFace();
+        touchStage.classList.remove('tickling'); void touchStage.offsetWidth; touchStage.classList.add('tickling');
+        tummyZone.classList.add('touched');
+        SFX.babyGiggle();
+        document.getElementById('hint-tummy').style.opacity = '0.4';
+        tagEl.textContent = '🤭 Hee-hee-hee!';
+        lineEl.textContent = 'Tummy tickles make Lottie giggle! 🤭💕';
+        saySpanish('¡Cosquillas, Lottie!', 'Tummy tickles! 🤭');
+        recordGiggle('tummy', ev.clientX, ev.clientY, '🤭💕');
+      }
+
+      mouthZone.addEventListener('pointerdown', (ev) => { lottieDown = true; triggerMouthSmile(ev); });
+      tummyZone.addEventListener('pointerdown', (ev) => { lottieDown = true; triggerTummyGiggle(ev); });
+      mouthZone.addEventListener('pointermove', (ev) => { if (lottieDown) triggerMouthSmile(ev); });
+      tummyZone.addEventListener('pointermove', (ev) => { if (lottieDown) triggerTummyGiggle(ev); });
+      window.addEventListener('pointerup', () => { lottieDown = false; });
     }
 
     function renderHouseChapter() {
       if (houseQuietTimer) { clearInterval(houseQuietTimer); houseQuietTimer = null; }
+      if (mazeAnimFrame) { cancelAnimationFrame(mazeAnimFrame); mazeAnimFrame = null; }
       saveCurrentPlayerProgress();
-      const card = document.getElementById('house-card');
-      card.classList.remove('step-anim');
-      void card.offsetWidth;
-      card.classList.add('step-anim');
+
+      const mazeView = document.getElementById('house-maze-view');
+      const doorView = document.getElementById('house-door-view');
+      const banner = document.getElementById('spanish-banner');
       const whoLabel = TURN_PLAYERS[activePlayer].label;
-      document.getElementById('house-header-title').textContent = `🏠 Inside the House — ${whoLabel}`;
 
-      if (houseStep >= 1 && houseStep <= 3) {
-        if (renderLottieNurseryStep(card)) return;
-      }
-
-      // STEP 0: KID'S OWN ROOM (3 QUICK TAPS -> AUTO-ADVANCES!)
-      setHouseFooterButton(null);
-      if (activePlayer === 'isla') {
-        let shared = 0;
-        saySpanish('¡Vamos a compartir, Isla!', 'Share 3 gifts with Luca!', true, true);
-        card.innerHTML = `
-          <h2>🦄 Share with Luca &amp; Light the Tree!</h2>
-          <p>Tap all 3 sparkly gifts to share with Luca!</p>
-          <div class="treat-stage-row">
-            <div class="treat-char-col" id="h-uni-col"><img src="${ASSETS.unicorn}" alt="Princess Unicorn" /><span class="name-tag" id="h-uni-tag">🦄 Tree (0/3)</span></div>
-            <div class="tappable-items-wrap" id="h-deco-box" style="grid-template-columns:repeat(3, 76px);"></div>
-            <div class="treat-char-col" id="h-luca-col"><img src="${ASSETS.luca}" alt="Luca" /><span class="name-tag" id="h-luca-tag">🦖 Luca</span></div>
-          </div>`;
-        const box = document.getElementById('h-deco-box');
-        [['🦄', '¡Unicornio!'], ['🌟', '¡Estrella!'], ['🍪', '¡Galleta!']].forEach(([emo, es]) => {
-          const b = document.createElement('button');
-          b.className = 'tap-food-btn kid-bob';
-          b.style.background = 'linear-gradient(180deg, #f48fb1, #d81b60)';
-          b.textContent = emo;
-          b.onclick = (ev) => {
-            if (b.classList.contains('done')) return;
-            b.classList.add('done');
-            b.classList.remove('kid-bob');
-            shared++;
-            SFX.sparkle();
-            saySpanish(es, 'Sharing with Luca! 💖');
-            const uCol = document.getElementById('h-uni-col');
-            const lCol = document.getElementById('h-luca-col');
-            uCol.classList.remove('bouncing'); void uCol.offsetWidth; uCol.classList.add('bouncing');
-            lCol.classList.remove('bouncing'); void lCol.offsetWidth; lCol.classList.add('bouncing');
-            document.getElementById('h-uni-tag').textContent = `🎄 (${shared}/3)`;
-            document.getElementById('h-luca-tag').textContent = `💖 ¡Gracias!`;
-            spawnBurst(ev.clientX, ev.clientY, `${emo} ➡️ 💖`);
-            addStars(3, shared === 1 ? 'compartir' : 'unicornio');
-            if (shared >= 3) {
-              SFX.fanfare();
-              spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 20);
-              setTimeout(() => { if (currentScreen === 'house') { houseStep = 1; renderHouseChapter(); } }, 750);
-            }
-          };
-          box.appendChild(b);
-        });
-      } else if (activePlayer === 'luca') {
-        let hits = 0;
-        saySpanish('¡Diana de Luca!', 'Tap all 3 targets, Luca!', true, true);
-        card.innerHTML = `
-          <h2>🎯 Luca's Foam-Dart Targets!</h2>
-          <p>Tap all 3 targets on the shelf!</p>
-          <div class="treat-stage-row">
-            <div class="treat-char-col" id="h-luca-shooter"><img src="${ASSETS.luca}" alt="Luca" /><span class="name-tag" id="h-nerf-tag">🎯 (0/3)</span></div>
-            <div class="nerf-shelf-row" id="h-nerf-row"></div>
-          </div>`;
-        const row = document.getElementById('h-nerf-row');
-        [['🦖', '¡Dinosaurio!'], ['🥑', '¡Aguacate!'], ['🛠️', '¡Herramientas!']].forEach(([emo, es]) => {
-          const b = document.createElement('button');
-          b.className = 'shelf-target-btn kid-bob';
-          b.textContent = emo;
-          b.onclick = (ev) => {
-            if (b.classList.contains('hit')) return;
-            b.classList.add('hit');
-            b.classList.remove('kid-bob');
-            hits++;
-            SFX.thwip();
-            addStars(3, 'dino');
-            saySpanish(es, 'Bullseye! 🎯');
-            document.getElementById('h-nerf-tag').textContent = `🎯 (${hits}/3)`;
-            spawnBurst(ev.clientX, ev.clientY, `🎯 +3 ⭐`);
-            if (hits >= 3) {
-              SFX.fanfare();
-              spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 20);
-              setTimeout(() => { if (currentScreen === 'house') { houseStep = 1; renderHouseChapter(); } }, 750);
-            }
-          };
-          row.appendChild(b);
-        });
+      if (houseStep === 0) {
+        mazeView.style.display = 'flex';
+        doorView.style.display = 'none';
+        if (banner) banner.classList.add('bottom-mode');
+        const goalWord = activePlayer === 'luca' ? 'Color Your Dino!' : 'Color Your Unicorn!';
+        document.getElementById('house-header-title').textContent = `🏠 ${whoLabel} — House Maze: ${goalWord}`;
+        generateHouseMaze();
+        updateCompanionPanel();
+        startHouseMazeLoop();
+        saySpanish('¡En la casa!', 'Go around Lottie & color!', true, true);
       } else {
-        let packed = 0;
-        saySpanish('¡Regalos de Navidad, Pop!', 'Tap 3 Christmas gifts!', true, true);
-        card.innerHTML = `
-          <h2>🎁 Pop's Christmas Gifts!</h2>
-          <p>Tap all 3 gifts!</p>
-          <div class="treat-stage-row">
-            <div class="treat-char-col"><img src="${ASSETS.pop}" alt="Pop" /><span class="name-tag">😎 Pop</span></div>
-            <div class="tappable-items-wrap" id="h-pop-box" style="grid-template-columns:repeat(3, 76px);"></div>
-          </div>`;
-        const box = document.getElementById('h-pop-box');
-        [['🎁', '¡Regalo!'], ['🦄', '¡Unicornio!'], ['🦖', '¡Dinosaurio!']].forEach(([emo, es]) => {
-          const b = document.createElement('button');
-          b.className = 'tap-food-btn kid-bob';
-          b.textContent = emo;
-          b.onclick = (ev) => {
-            if (b.classList.contains('done')) return;
-            b.classList.add('done');
-            b.classList.remove('kid-bob');
-            packed++;
-            SFX.sparkle();
-            saySpanish(es, 'Packed! 🎁');
-            spawnBurst(ev.clientX, ev.clientY, `${emo} +3 ⭐`);
-            addStars(3, 'hola');
-            if (packed >= 3) {
-              SFX.fanfare();
-              spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 20);
-              setTimeout(() => { if (currentScreen === 'house') { houseStep = 1; renderHouseChapter(); } }, 700);
-            }
-          };
-          box.appendChild(b);
-        });
+        mazeView.style.display = 'none';
+        doorView.style.display = 'flex';
+        if (banner) banner.classList.remove('bottom-mode');
+        document.getElementById('house-header-title').textContent = `🏠 Goodbye, Baby Lottie! — ${whoLabel}`;
+        const card = document.getElementById('house-card');
+        card.classList.remove('step-anim');
+        void card.offsetWidth;
+        card.classList.add('step-anim');
+        renderAwakeLottieDoor(card);
       }
     }
 
@@ -2975,6 +4123,8 @@
         roadWon = true;
         stopChapterLoops();
         // Finished the full journey! Reset this kid back to Snowboarding for their next adventure!
+        rosieShield = false;
+        updateRosieHud();
         resetPlayerProgress(activePlayer);
         updateStartButtonLabel();
         SFX.fanfare();
@@ -3512,6 +4662,10 @@
       SFX.pop();
       document.getElementById('feed-rosie-modal').classList.remove('open');
       turnPaused = false;
+      mazeModalLock = false;
+      const cb = rosieCompleteCallback;
+      rosieCompleteCallback = null;
+      if (cb && rosieShield) cb();
     }
 
     function wipePopsGlasses() {
